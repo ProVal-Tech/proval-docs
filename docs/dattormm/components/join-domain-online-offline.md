@@ -23,6 +23,7 @@ Run it on demand, once per computer. If the computer is already joined to a doma
 ## Dependencies
 
 - [Agnostic script - Join Domain](/docs/fb3e4906-6520-4b5b-bc35-db7b79b45f7d)
+
 - For the offline method, an offline domain join file generated using the [Generate DJoin File [Domain Controller]](/docs/d1313948-cbd2-420e-b5af-f633b894edeb)
 
 ## Implementation

@@ -19,7 +19,7 @@ This component runs `djoin.exe /provision` on a domain controller to create an o
 Run it on demand, once for each computer that needs an offline join, and only against a domain controller. On a computer that is not a domain controller, the component logs an error and creates no file. Use it when a computer must be joined without line-of-sight to a domain controller, for example during imaging or for remote devices.
 
 :::note
-Run this component against a **domain controller**, not against the computer being joined. The file stays on the domain controller. Copy it to the target computer and apply it with the [Join Domain [Online/Offline]](/docs/3ee2c976-f35d-4a25-a834-38d94ae53933) component, then restart the target computer.
+Run this component against a **domain controller**, not against the computer being joined. The file stays on the domain controller. Copy it to the target computer and apply it with the [Join Domain [Online/Offline]](/docs/dbe46d40-6a95-4dcc-b1be-bae215076a67) component, then restart the target computer.
 
 The `/REUSE` switch is used, so if a computer account with the same name already exists in Active Directory, it is reused and its password is reset.
 
@@ -109,7 +109,7 @@ Expected output:
 
 ## Attachments
 
-- [Generate DJoin File [Domain Controller]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/generate-new-djoinfile.cpt)
+- [Generate DJoin File [Domain Controller]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/generate-djoin-file-domain-controllers.cpt)
 
 ## Changelog
 
