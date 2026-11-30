@@ -51,7 +51,7 @@ For detailed instructions on importing a Datto component, see [Workflow for Impl
   - Leave `DJoinFilePath` blank.
   - Make sure the target computer can reach a domain controller over the network and through DNS.
 - **Offline Domain Join:**
-  - Run the [Generate DJoin File [Domain Controller]](/docs/e9711d73-37dd-4de7-afd8-8b7a3b647a0f) component on a domain controller, with the target computer name as `TargetName`.
+  - Run the [Generate DJoin File Domain Controller](/docs/e9711d73-37dd-4de7-afd8-8b7a3b647a0f) component on a domain controller, with the target computer name as `TargetName`.
   - Collect the generated file from the domain controller at `C:\ProgramData\_Automation\Script\New-DJoinFile\<TargetName>-OfflineJoin.txt`.
   - Place the file on the target computer, or attach it to the component.
   - Run this component on the target computer with `DJoinFilePath` set to the file's full path, or to its file name only if the file is attached to the component.
@@ -121,7 +121,7 @@ None of the variables are mandatory because each join method needs a different s
 
 ## Attachments
 
-- [Join Domain [Online/Offline]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/join-domain-online-offline.cpt)
+- [Join Domain - [Online-Offline]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/join-domain-online-offline.cpt)
 
 ## Changelog
 
