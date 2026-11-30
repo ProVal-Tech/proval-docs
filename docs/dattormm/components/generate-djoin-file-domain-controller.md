@@ -53,7 +53,7 @@ For detailed instructions on importing a Datto component, see [Workflow for Impl
 
 1. Run the component against a domain controller with `TargetName` set to the computer name of the machine to be joined.
 2. Collect the file from the domain controller at `C:\ProgramData\_Automation\Script\New-DJoinFile\<TargetName>-OfflineJoin.txt`. The path is also printed in the Activity Log.
-3. Copy the file to the target computer, or attach it to the [Join Domain [Online/Offline]](/docs/3ee2c976-f35d-4a25-a834-38d94ae53933) component.
+3. Copy the file to the target computer, or attach it to the [Join Domain [Online/Offline]](/docs/dbe46d40-6a95-4dcc-b1be-bae215076a67) component.
 4. Run the Join Domain [Online/Offline] component on the target computer with `DJoinFilePath` set to the file, then restart the target computer.
 
 ## Sample Run
