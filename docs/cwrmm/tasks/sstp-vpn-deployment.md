@@ -162,7 +162,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 1 Function: Set Pre-defined Variable ( @endpointLevelEnable@ = SSTP_Enable_Endpoint )
 
-- **Notes:** `endpointLevelEnable`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelEnable`
@@ -172,7 +172,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 2 Function: Set Pre-defined Variable ( @endpointLevelConnectionName@ = SSTP_Connection_Endpoint )
 
-- **Notes:** `endpointLevelConnectionName`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelConnectionName`
@@ -182,7 +182,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 3 Function: Set Pre-defined Variable ( @endpointLevelServerAddress@ = SSTP_Server_Endpoint )
 
-- **Notes:** `endpointLevelServerAddress`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelServerAddress`
@@ -192,7 +192,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 4 Function: Set Pre-defined Variable ( @endpointLevelDnsSuffix@ = SSTP_DNS_Suffix_Endpoint )
 
-- **Notes:** `endpointLevelDnsSuffix`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelDnsSuffix`
@@ -202,7 +202,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 5 Function: Set Pre-defined Variable ( @endpointLevelAuthMethod@ = SSTP_Auth_Endpoint )
 
-- **Notes:** `endpointLevelAuthMethod`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelAuthMethod`
@@ -212,7 +212,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 6 Function: Set Pre-defined Variable ( @endpointLevelRadiusServer1@ = SSTP_RADIUS_1_Endpoint )
 
-- **Notes:** `endpointLevelRadiusServer1`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelRadiusServer1`
@@ -222,7 +222,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 7 Function: Set Pre-defined Variable ( @endpointLevelRadiusServer2@ = SSTP_RADIUS_2_Endpoint )
 
-- **Notes:** `endpointLevelRadiusServer2`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelRadiusServer2`
@@ -232,7 +232,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 8 Function: Set Pre-defined Variable ( @endpointLevelSplitTunnel@ = SSTP_Split_Endpoint )
 
-- **Notes:** `endpointLevelSplitTunnel`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelSplitTunnel`
@@ -242,7 +242,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 9 Function: Set Pre-defined Variable ( @endpointLevelRoutes@ = SSTP_Routes_Endpoint )
 
-- **Notes:** `endpointLevelRoutes`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelRoutes`
@@ -252,7 +252,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 10 Function: Set Pre-defined Variable ( @endpointLevelTicket@ = SSTP_Ticket_Endpoint )
 
-- **Notes:** `endpointLevelTicket`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelTicket`
@@ -262,7 +262,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 11 Function: Set Pre-defined Variable ( @locationLevelEnable@ = SSTP_Enable_Site )
 
-- **Notes:** `locationLevelEnable`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelEnable`
@@ -272,7 +272,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 12 Function: Set Pre-defined Variable ( @locationLevelConnectionName@ = SSTP_Connection_Site )
 
-- **Notes:** `locationLevelConnectionName`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelConnectionName`
@@ -282,7 +282,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 13 Function: Set Pre-defined Variable ( @locationLevelServerAddress@ = SSTP_Server_Site )
 
-- **Notes:** `locationLevelServerAddress`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelServerAddress`
@@ -292,7 +292,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 14 Function: Set Pre-defined Variable ( @locationLevelDnsSuffix@ = SSTP_DNS_Suffix_Site )
 
-- **Notes:** `locationLevelDnsSuffix`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelDnsSuffix`
@@ -302,7 +302,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 15 Function: Set Pre-defined Variable ( @locationLevelAuthMethod@ = SSTP_Auth_Site )
 
-- **Notes:** `locationLevelAuthMethod`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelAuthMethod`
@@ -312,7 +312,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 16 Function: Set Pre-defined Variable ( @locationLevelRadiusServer1@ = SSTP_RADIUS_1_Site )
 
-- **Notes:** `locationLevelRadiusServer1`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelRadiusServer1`
@@ -322,7 +322,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 17 Function: Set Pre-defined Variable ( @locationLevelRadiusServer2@ = SSTP_RADIUS_2_Site )
 
-- **Notes:** `locationLevelRadiusServer2`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelRadiusServer2`
@@ -332,7 +332,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 18 Function: Set Pre-defined Variable ( @locationLevelSplitTunnel@ = SSTP_Split_Site )
 
-- **Notes:** `locationLevelSplitTunnel`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelSplitTunnel`
@@ -342,7 +342,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 19 Function: Set Pre-defined Variable ( @locationLevelRoutes@ = SSTP_Routes_Site )
 
-- **Notes:** `locationLevelRoutes`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelRoutes`
@@ -352,7 +352,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 20 Function: Set Pre-defined Variable ( @locationLevelTicket@ = SSTP_Ticket_Site )
 
-- **Notes:** `locationLevelTicket`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelTicket`
@@ -362,7 +362,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 21 Function: Set Pre-defined Variable ( @clientLevelEnable@ = SSTP_Enable )
 
-- **Notes:** `clientLevelEnable`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelEnable`
@@ -372,7 +372,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 22 Function: Set Pre-defined Variable ( @clientLevelConnectionName@ = SSTP_Connection )
 
-- **Notes:** `clientLevelConnectionName`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelConnectionName`
@@ -382,7 +382,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 23 Function: Set Pre-defined Variable ( @clientLevelServerAddress@ = SSTP_Server )
 
-- **Notes:** `clientLevelServerAddress`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelServerAddress`
@@ -392,7 +392,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 24 Function: Set Pre-defined Variable ( @clientLevelDnsSuffix@ = SSTP_DNS_Suffix )
 
-- **Notes:** `clientLevelDnsSuffix`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelDnsSuffix`
@@ -402,7 +402,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 25 Function: Set Pre-defined Variable ( @clientLevelAuthMethod@ = SSTP_Auth )
 
-- **Notes:** `clientLevelAuthMethod`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelAuthMethod`
@@ -412,7 +412,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 26 Function: Set Pre-defined Variable ( @clientLevelRadiusServer1@ = SSTP_RADIUS_1 )
 
-- **Notes:** `clientLevelRadiusServer1`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelRadiusServer1`
@@ -422,7 +422,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 27 Function: Set Pre-defined Variable ( @clientLevelRadiusServer2@ = SSTP_RADIUS_2 )
 
-- **Notes:** `clientLevelRadiusServer2`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelRadiusServer2`
@@ -432,7 +432,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 28 Function: Set Pre-defined Variable ( @clientLevelSplitTunnel@ = SSTP_Split )
 
-- **Notes:** `clientLevelSplitTunnel`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelSplitTunnel`
@@ -442,7 +442,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 29 Function: Set Pre-defined Variable ( @clientLevelRoutes@ = SSTP_Routes )
 
-- **Notes:** `clientLevelRoutes`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelRoutes`
@@ -452,7 +452,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 30 Function: Set Pre-defined Variable ( @clientLevelTicket@ = SSTP_Ticket )
 
-- **Notes:** `clientLevelTicket`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelTicket`
@@ -462,7 +462,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 31 Function: Set Pre-defined Variable ( @clientLevelTicketMgmtWebhookUrl@ = Ticket_Mgmt_Webhook_Url )
 
-- **Notes:** `clientLevelTicketMgmtWebhookUrl`
+- **Notes:** ` `
 - **Continue on Failure:** `True`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelTicketMgmtWebhookUrl`
@@ -472,7 +472,7 @@ Add the rows in this order. Rows 1 to 31 load the custom fields into the variabl
 
 #### Row 32 Function: PowerShell script
 
-- **Notes:** `<Leave it Blank>`
+- **Notes:** ` `
 - **Use Generative AI Assist for script creation:** `False`
 - **Expected time of script execution in seconds:** `1800`
 - **Continue on Failure:** `False`
@@ -488,7 +488,7 @@ For detailed instructions on creating the task, see [Workflow for Implementing E
 
 #### Row 33 Function: Script Log
 
-- **Notes:** `<Leave it Blank>`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Script Log Message:** `%Output%`
@@ -530,8 +530,8 @@ https://content.provaltech.com/docs/11eb7169-75d8-456d-a28d-fe9aff517ac7
 - **Trigger:** `Time` `At` `<Current Time>`
 - **Recurrence:** `Every day`
 - **Execute at next agent check-in:** `True`
-- **Stop After:** `15`
-- **Unit:** `Day(s)`
+- **Stop After:** `22`
+- **Unit:** `Hour(s)`
 
 ![Image38](../../../static/img/docs/11eb7169-75d8-456d-a28d-fe9aff517ac7/image38.webp)
 

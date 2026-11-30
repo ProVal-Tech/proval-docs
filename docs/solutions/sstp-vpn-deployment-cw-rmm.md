@@ -252,9 +252,9 @@ Install the 30 custom fields from the `ProVal - Content` Community, selecting th
 - [Custom Field: SSTP_Ticket_Site](/docs/5cca5370-e9c6-4c17-83dc-89d8f028de2f)
 - [Custom Field: SSTP_Ticket_Endpoint](/docs/9dc62dce-b999-40ad-adea-b1cfd9d6808f)
 
-### Step 2: Install the Group
+### Step 2: Create the Group
 
-Install the group from the `ProVal - Content` Community, selecting the **Groups** repository.
+Create the group by hand, as described in its document. Create the custom fields first, because the group's criteria use them.
 
 - [Group: SSTP VPN Deployment](/docs/9848ce15-c56b-4ccd-a80f-95b21e5a4f75)
 

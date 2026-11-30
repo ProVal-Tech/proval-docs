@@ -167,9 +167,9 @@ Install the 6 custom fields from the `ProVal - Content` Community, selecting the
 - [Custom Field: EPP_Ticket_Site](/docs/96899194-d7e8-4302-aa6a-110ecc1b8cb9)
 - [Custom Field: EPP_Ticket_Endpoint](/docs/d80dd799-f481-4ae4-9a8f-85ef90dbe7c0)
 
-### Step 2: Install the Group
+### Step 2: Create the Group
 
-Install the group from the `ProVal - Content` Community, selecting the **Groups** repository.
+Create the group by hand, as described in its document. Create the custom fields first, because the group's criteria use them.
 
 - [Group: Entra Password Protection Proxy Health](/docs/c114a048-e3f7-4fdf-8cb5-047311bdb66c)
 
@@ -189,9 +189,9 @@ Skip this step if you don't want tickets. If the ticket content is already insta
 4. Install the [Ticket_Mgmt_Webhook_Url](/docs/8e55deb6-bef8-4501-9e64-7b25e7fcd1ab) custom field from the **Custom Fields** repository if it isn't there yet, and set the URL as its **Default Value**.
 5. Open the **Bot** node on the workflow's `toCreate` branch and set **ServiceBoard**, **Priority** and **Team** to match your environment.
 
-### Step 5: Install the Monitor
+### Step 5: Create the Monitor
 
-Install the monitor from the `ProVal - Content` Community, selecting the **Monitors** repository.
+Create the monitor by hand, as described in its document. It targets the group, so create that first.
 
 - [Monitor: Entra Password Protection Proxy Health](/docs/de5d3a2a-085c-4150-8469-a9efdea0b3c2)
 

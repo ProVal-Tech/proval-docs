@@ -96,10 +96,9 @@ Checks every hour whether the ConnectSecure agent service (CyberCnsAgent) is ins
 
 ## Implementation
 
-1. Create the [Deploy ConnectSecure Agent [Windows]](/docs/f525e770-2d55-4de5-af7e-0a95e8a825ce) task first. The monitor runs it as its automation.
-2. Install the monitor from the `ProVal - Content` Community, selecting the **Monitors** repository.
-3. Open the monitor and check that **Add Automation** runs the `Deploy ConnectSecure Agent [Windows]` task. Select the task if it's missing.
-4. Make sure the monitor is enabled, then save.
+1. Create the [Deploy ConnectSecure Agent [Windows]](/docs/762539d7-6380-4703-b3c7-5daccb53de7f) group first. The monitor targets it.
+2. Create the [Deploy ConnectSecure Agent [Windows]](/docs/f525e770-2d55-4de5-af7e-0a95e8a825ce) task. The monitor runs it as its automation.
+3. Create the monitor by hand, as described in this document, and make sure it's enabled.
 
 ## Changelog
 

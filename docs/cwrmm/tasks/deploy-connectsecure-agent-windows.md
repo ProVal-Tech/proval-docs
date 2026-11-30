@@ -235,9 +235,8 @@ For detailed instructions on creating the task, see [Workflow for Implementing E
 
 The [Deploy ConnectSecure Agent [Windows]](/docs/1478e5e2-97a5-435e-aba4-970f33ef598b) monitor runs this task on devices whose agent is missing.
 
-1. Create this task before you import the monitor.
-2. Install the monitor from the `ProVal - Content` Community, selecting the **Monitors** repository.
-3. Open the monitor and check that **Add Automation** runs the `Deploy ConnectSecure Agent [Windows]` task. Select the task if it's missing, then save.
+1. Create this task before you create the monitor.
+2. When you create the monitor, select the `Deploy ConnectSecure Agent [Windows]` task under **Add Automation**, as described in the monitor's document.
 
 ## Output
 

@@ -159,10 +159,10 @@ The ticket is also closed automatically, with a note saying why, when the proxy 
 
 ## Implementation
 
-1. Create and schedule the [Entra Password Protection Proxy Monitoring Configuration Writer](/docs/af137ce1-f349-4067-ae66-aebfaf5e08bd) task first, so the configuration file is in place.
-2. For tickets, install the ticket management content and set the webhook URL, as described in the [Entra Password Protection Proxy Health](/docs/d588fdb2-344a-451e-8941-1d011fc21e80) solution.
-3. Install the monitor from the `ProVal - Content` Community, selecting the **Monitors** repository.
-4. Make sure the monitor is enabled, then save.
+1. Create the [Entra Password Protection Proxy Health](/docs/c114a048-e3f7-4fdf-8cb5-047311bdb66c) group first. The monitor targets it.
+2. Create and schedule the [Entra Password Protection Proxy Monitoring Configuration Writer](/docs/af137ce1-f349-4067-ae66-aebfaf5e08bd) task, so the configuration file is in place.
+3. For tickets, install the ticket management content and set the webhook URL, as described in the [Entra Password Protection Proxy Health](/docs/d588fdb2-344a-451e-8941-1d011fc21e80) solution.
+4. Create the monitor by hand, as described in this document, and make sure it's enabled.
 
 ## Changelog
 

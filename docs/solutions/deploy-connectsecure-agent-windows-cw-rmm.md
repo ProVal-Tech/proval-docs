@@ -156,9 +156,9 @@ Under **SETTINGS** ➞ **Custom Fields**, set your ConnectSecure Tenant ID as th
 
 Set [CS_Company_ID](/docs/c93bfacb-1e95-42f1-88a2-358ef12de48e) on each company that should get the agent, to the Company ID of that client in ConnectSecure. Set [CS_Company_ID_Site](/docs/0755e964-3e42-4132-900e-3889a8c4fc93) on any site that registers to a different ConnectSecure company.
 
-### Step 4: Install the Group
+### Step 4: Create the Group
 
-Install the group from the `ProVal - Content` Community, selecting the **Groups** repository.
+Create the group by hand, as described in its document. Create the custom fields first, because the group's criteria use them.
 
 - [Group: Deploy ConnectSecure Agent [Windows]](/docs/762539d7-6380-4703-b3c7-5daccb53de7f)
 
@@ -168,9 +168,9 @@ Create the task by hand, as described in its document. The task isn't scheduled.
 
 - [Task: Deploy ConnectSecure Agent [Windows]](/docs/f525e770-2d55-4de5-af7e-0a95e8a825ce)
 
-### Step 6: Install the Monitor
+### Step 6: Create the Monitor
 
-Install the monitor from the `ProVal - Content` Community, selecting the **Monitors** repository. Then open it and check that **Add Automation** runs the `Deploy ConnectSecure Agent [Windows]` task, as described in the monitor's document.
+Create the monitor by hand, as described in its document. It targets the group and runs the task, so create those first.
 
 - [Monitor: Deploy ConnectSecure Agent [Windows]](/docs/1478e5e2-97a5-435e-aba4-970f33ef598b)
 

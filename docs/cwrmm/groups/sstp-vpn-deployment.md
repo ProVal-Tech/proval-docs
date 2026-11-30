@@ -81,12 +81,6 @@ A device matches the group if it meets **ALL** criteria in **Block 1**, **OR** *
 
 ![Image3](../../../static/img/docs/9848ce15-c56b-4ccd-a80f-95b21e5a4f75/image3.webp)
 
-## Implementation
-
-Install the group from the `ProVal - Content` Community, selecting the **Groups** repository. Install the three SSTP_Enable custom fields first, because the criteria use them.
-
-![Image4](../../../static/img/docs/9848ce15-c56b-4ccd-a80f-95b21e5a4f75/image4.webp)
-
 ## Changelog
 
 ### 2026-11-27

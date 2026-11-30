@@ -72,12 +72,6 @@ A device matches the group if it meets **ALL** criteria in **Block 1**, **OR** *
 
 ![Image3](../../../static/img/docs/c114a048-e3f7-4fdf-8cb5-047311bdb66c/image3.webp)
 
-## Implementation
-
-Install the group from the `ProVal - Content` Community, selecting the **Groups** repository. Install the three EPP_Monitoring custom fields first, because the criteria use them.
-
-![Image4](../../../static/img/docs/c114a048-e3f7-4fdf-8cb5-047311bdb66c/image4.webp)
-
 ## Changelog
 
 ### 2026-11-27
