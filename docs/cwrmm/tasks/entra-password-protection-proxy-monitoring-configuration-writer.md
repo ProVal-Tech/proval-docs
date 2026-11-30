@@ -258,8 +258,8 @@ https://content.provaltech.com/docs/af137ce1-f349-4067-ae66-aebfaf5e08bd
 - **Trigger:** `Time` `At` `<Current Time>`
 - **Recurrence:** `Every day`
 - **Execute at next agent check-in:** `True`
-- **Stop After:** `15`
-- **Unit:** `Day(s)`
+- **Stop After:** `22`
+- **Unit:** `Hour(s)`
 
 ![Image14](../../../static/img/docs/af137ce1-f349-4067-ae66-aebfaf5e08bd/image14.webp)
 

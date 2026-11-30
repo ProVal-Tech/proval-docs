@@ -31,11 +31,11 @@ The [Deploy ConnectSecure Agent [Windows]](/docs/1478e5e2-97a5-435e-aba4-970f33e
 
 ## Sample Run
 
-**Install:** leave `Force` unchecked. Installs the agent when it's missing, and skips the device when it's already installed.
+**Install:** leave `Force` disabled. Installs the agent when it's missing, and skips the device when it's already installed.
 
 ![Image1](../../../static/img/docs/f525e770-2d55-4de5-af7e-0a95e8a825ce/image1.webp)
 
-**Reinstall:** check `Force`. Downloads and installs the agent again even though it's already installed, for example to repair an agent that stopped reporting.
+**Reinstall:** enable `Force`. Downloads and installs the agent again even though it's already installed, for example to repair an agent that stopped reporting.
 
 ![Image2](../../../static/img/docs/f525e770-2d55-4de5-af7e-0a95e8a825ce/image2.webp)
 
@@ -134,7 +134,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 1 Function: Set Pre-defined Variable ( @endpointLevelDeployment@ = CS_Deployment_Endpoint )
 
-- **Notes:** `endpointLevelDeployment`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `endpointLevelDeployment`
@@ -144,7 +144,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 2 Function: Set Pre-defined Variable ( @locationLevelDeployment@ = CS_Deployment_Site )
 
-- **Notes:** `locationLevelDeployment`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelDeployment`
@@ -154,7 +154,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 3 Function: Set Pre-defined Variable ( @locationLevelCompanyId@ = CS_Company_ID_Site )
 
-- **Notes:** `locationLevelCompanyId`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `locationLevelCompanyId`
@@ -164,7 +164,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 4 Function: Set Pre-defined Variable ( @clientLevelDeployment@ = CS_Deployment )
 
-- **Notes:** `clientLevelDeployment`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelDeployment`
@@ -174,7 +174,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 5 Function: Set Pre-defined Variable ( @clientLevelCompanyId@ = CS_Company_ID )
 
-- **Notes:** `clientLevelCompanyId`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelCompanyId`
@@ -184,7 +184,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 6 Function: Set Pre-defined Variable ( @clientLevelTenantId@ = CS_Tenant_ID )
 
-- **Notes:** `clientLevelTenantId`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelTenantId`
@@ -194,7 +194,7 @@ Add the rows in this order. Rows 1 to 7 load the custom fields into the variable
 
 #### Row 7 Function: Set Pre-defined Variable ( @clientLevelUserSecret@ = CS_User_Secret )
 
-- **Notes:** `clientLevelUserSecret`
+- **Notes:** ` `
 - **Continue on Failure:** `False`
 - **Operating System:** `Windows`
 - **Variable Name:** `clientLevelUserSecret`
