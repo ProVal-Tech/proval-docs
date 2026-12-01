@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-01
 ---
 
 ## Description
@@ -38,7 +38,10 @@ This script does not require any additional parameters for its execution. To use
 - Deploy-MSTeams-log.txt
 - Deploy-MSTeams-Error.txt
 
-## Changelog
+## Changelog  
+
+### 2026-12-01  
+- The newer version now works with the API method to download the application
 
 ### 2025-04-10
 
