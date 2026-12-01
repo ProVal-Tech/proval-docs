@@ -9,7 +9,7 @@ tags: ['domain', 'active-directory', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-30
+  date: 2026-12-01
 ---
 
 ## Overview
@@ -126,6 +126,6 @@ None of the variables are mandatory because each join method needs a different s
 
 ## Changelog
 
-### 2026-11-30
+### 2026-12-01
 
 - Initial version of the document

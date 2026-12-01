@@ -9,7 +9,7 @@ tags: ['domain', 'active-directory', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-30
+  date: 2026-12-01
 ---
 
 ## Overview
@@ -113,6 +113,6 @@ Expected output:
 
 ## Changelog
 
-### 2026-11-30
+### 2026-12-01
 
 - Initial version of the document
