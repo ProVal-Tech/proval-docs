@@ -9,7 +9,7 @@ tags: ['patching', 'windows', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-25
+  date: 2026-12-02
 ---
 
 ## Overview
@@ -505,7 +505,7 @@ The scheduled tasks are removed when the cycle ends.
 
 ## Changelog
 
-### 2026-11-25
+### 2026-12-02
 
 - Added `Desktop_reboot_schedule_window_hours` (default `48`) to set how far ahead users can pick the restart time on the final prompt. The built-in final prompt message now shows it through the new `%ScheduleWindowHours%` value.
 - Added `Desktop_reboot_strict_date` to show the final prompt's date as a list that only offers times inside that window. The calendar stays the default.

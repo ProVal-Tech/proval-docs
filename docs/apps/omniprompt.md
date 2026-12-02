@@ -9,7 +9,7 @@ tags: ['notifications', 'windows', 'macos']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-25
+  date: 2026-12-02
 ---
 
 <br />
@@ -750,7 +750,7 @@ OK
 
 ## Changelog
 
-### 2026-11-25
+### 2026-12-02
 
 - Added `--strictdate`/`-sd`. It shows the date as a list instead of a calendar and only offers dates and times inside the `-y`/`-z` window, so a date outside the window can't be picked or typed in. The calendar stays the default.
 - Added `--taskbaricon`/`-tb` to show the `--icon` image as the taskbar icon on Windows.

@@ -9,7 +9,7 @@ tags: ['reboot', 'windows', 'automation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-25
+  date: 2026-12-02
 ---
 
 ## Description
@@ -441,7 +441,7 @@ By default, the taskbar button of each prompt shows the OmniPrompt icon. With `-
 
 ## Changelog
 
-### 2026-11-25
+### 2026-12-02
 
 - Added `-ScheduleWindowHours` (default `48`, `1` to `720`) to set how far ahead the user can schedule the reboot on the final prompt. The built-in final prompt message now shows it through the new `%ScheduleWindowHours%` variable.
 - Added `-StrictDate` to show the final prompt's date as a list that only offers times inside the scheduling window. The calendar stays the default.
