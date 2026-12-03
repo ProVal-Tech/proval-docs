@@ -6,7 +6,7 @@ title_meta: 'SojiGo (Disk Cleanup Utility)'
 keywords: ['sojigo', 'soji', 'disk-cleanup', 'drive', 'space', 'ninjaone']
 description: 'Downloads, verifies and runs SojiGo to free up drive space on Windows devices with the arguments set in the Arguments script variable, then writes the files removed and the space freed to the cPVAL Soji Result custom field.'
 tags: ['disk', 'disk-cleanup', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-03
