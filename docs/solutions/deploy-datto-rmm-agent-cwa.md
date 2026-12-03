@@ -16,7 +16,7 @@ last_update:
 
 This solution installs the Datto RMM agent on Windows and macOS computers managed by ConnectWise Automate, for example when a client moves to Datto RMM or uses both platforms. Each Automate client is linked to its Datto RMM site, and deployment is turned on per client and per operating system.
 
-The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) internal monitor finds online computers that should have the agent but don't. Its alert template runs the [Install Datto RMM Agent [Windows, Mac]](/docs/a0b92c01-176c-462b-95ac-0b4200cc1a16) script on them, which downloads the installer for the client's Datto RMM site and installs it silently. The [Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145) dataview shows the result for every computer.
+The [Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) internal monitor finds online computers that should have the agent but don't. Its alert template runs the [Install Datto RMM Agent [Windows, Mac]](/docs/a0b92c01-176c-462b-95ac-0b4200cc1a16) script on them, which downloads the installer for the client's Datto RMM site and installs it silently. The [Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145) dataview shows the result for every computer.
 
 **Platform:** `ConnectWise Automate`
 
@@ -40,7 +40,7 @@ The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-
 
 ## How It Works
 
-1. The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) monitor runs every hour. It detects online computers where deployment is turned on for the client and operating system, the client has a valid platform and Site ID, the computer is not excluded, and the agent is not installed.
+1. The [Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) internal monitor runs every hour. It detects online computers where deployment is turned on for the client and operating system, the client has a valid platform and Site ID, the computer is not excluded, and the agent is not installed.
 2. The alert template `△ Custom - Execute Script - Install Datto RMM Agent` runs the [Install Datto RMM Agent [Windows, Mac]](/docs/a0b92c01-176c-462b-95ac-0b4200cc1a16) script on each detected computer.
 3. The script downloads the installer for the computer's Datto RMM site, installs it silently, and checks that the agent is present.
 4. The script writes the result to the computer-level `Datto RMM Agent - Install Status` EDF, and the [Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145) dataview displays it.
@@ -63,22 +63,22 @@ The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-
 
 ### Extra Data Fields (EDFs)
 
-| Name | Level | Type | Purpose |
-|---|---|---|---|
-| Datto RMM Agent - Deploy Windows | Client | Dropdown | Turns on deployment for the client's Windows computers: `Workstations and Servers`, `Workstations Only`, `Servers Only`, or `Disabled`. |
-| Datto RMM Agent - Deploy Mac | Client | Checkbox | Turns on deployment for the client's Macs. |
-| Datto RMM - Platform | Client | Dropdown | The Datto RMM platform: `Pinotage`, `Merlot`, `Concord`, `Vidal`, `Zinfandel`, or `Syrah`. Set it once as the Additional Field Default; a value on a client overrides it. |
-| Datto RMM - Site ID | Client | Text | The Site ID of the client's Datto RMM site. |
-| Datto RMM - Site ID | Location | Text | The Site ID for a location that is a separate Datto RMM site. Overrides the client-level Site ID. |
-| Exclude - Install Datto RMM Agent | Location | Checkbox | Excludes every computer at the location. |
-| Exclude - Install Datto RMM Agent | Computer | Checkbox | Excludes the computer. |
-| Datto RMM Agent - Install Status | Computer | Text | The result of the last script run, written by the script. |
+| Name | Level | Section | Type | Purpose |
+|---|---|---|---|---|
+| `Datto RMM Agent - Deploy Windows` | Client | Datto RMM | Dropdown | Turns on deployment for the client's Windows computers: `Workstations and Servers`, `Workstations Only`, `Servers Only`, or `Disabled`. |
+| `Datto RMM Agent - Deploy Mac` | Client | Datto RMM | Checkbox | Turns on deployment for the client's Macs. |
+| `Datto RMM - Platform` | Client | Datto RMM | Dropdown | The Datto RMM platform: `Pinotage`, `Merlot`, `Concord`, `Vidal`, `Zinfandel`, or `Syrah`. Set it once as the Additional Field Default; a value on a client overrides it. |
+| `Datto RMM - Site ID` | Client |  Datto RMM |Text | The Site ID of the client's Datto RMM site. |
+| `Datto RMM - Site ID` | Location | Datto RMM | Text | The Site ID for a location that is a separate Datto RMM site. Overrides the client-level Site ID. |
+| `Exclude - Install Datto RMM Agent` | Location | Exclusions | Checkbox | Excludes every computer at the location. |
+| `Exclude - Install Datto RMM Agent` | Computer | Exclusions | Checkbox | Excludes the computer. |
+| `Datto RMM Agent - Install Status` | Computer | Datto RMM |Text | The result of the last script run, written by the script. |
 
 ### Monitor
 
 | Name | Type | Purpose |
 |---|---|---|
-| [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) | Internal Monitor | Detects online Windows and macOS computers where deployment is turned on and the agent is not installed, every hour, and runs the script through its alert template at most once a day per computer. |
+| [Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) | Internal Monitor | Detects online Windows and macOS computers where deployment is turned on and the agent is not installed, every hour, and runs the script through its alert template at most once a day per computer. |
 
 ### Alert Template
 
@@ -99,7 +99,7 @@ The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-
 Import the script, the internal monitor, the alert template, and the dataview from the ProSync plugin.
 
 - [Script: Install Datto RMM Agent [Windows, Mac]](/docs/a0b92c01-176c-462b-95ac-0b4200cc1a16)
-- [Internal Monitor: ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
+- [Internal Monitor: Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
 - Alert Template: `△ Custom - Execute Script - Install Datto RMM Agent`
 - [Dataview: Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145)
 
@@ -134,11 +134,11 @@ Set `Datto RMM Agent - Deploy Windows` and check `Datto RMM Agent - Deploy Mac` 
 ### Step 7: Turn on the monitor
 
 1. Go to `Automation` > `Monitors` > `Internal Monitors` in the Automate Control Center.
-2. Open [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de).
+2. Open the internal monitor [Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de).
 3. Set the alert template to `△ Custom - Execute Script - Install Datto RMM Agent`.
 4. Right-click the monitor and select **Run Now**.
 
-- [Internal Monitor: ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
+- [Internal Monitor: Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
 
 ### Step 8: Track the deployment
 

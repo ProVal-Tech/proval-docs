@@ -16,7 +16,7 @@ last_update:
 
 This script installs the Datto RMM agent on Windows and macOS computers. It downloads the installer for the computer's Datto RMM site from the Datto RMM platform, installs it silently, and confirms that the agent is present afterwards. The platform comes from the client-level `Datto RMM - Platform` EDF, and the site from the `Datto RMM - Site ID` EDF of the computer's location or, when that is empty, its client.
 
-The result of every run is written to the script log and to the computer-level `Datto RMM Agent - Install Status` EDF, which the [Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145) dataview displays. The [ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) internal monitor runs the script automatically on the computers of clients where deployment is turned on.
+The result of every run is written to the script log and to the computer-level `Datto RMM Agent - Install Status` EDF, which the [Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145) dataview displays. The [Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de) internal monitor runs the script automatically on the computers of clients where deployment is turned on.
 
 The script does not check the client-level deployment EDFs, so a technician can run it manually on any computer whose client or location has a Site ID. The location-level and computer-level exclusion EDFs still apply.
 
@@ -46,7 +46,7 @@ The script does not check the client-level deployment EDFs, so a technician can 
 
 ## Dependencies
 
-- [Internal Monitor - ProVal Production - Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
+- [Internal Monitor: Install Datto RMM Agent [Windows, Mac]](/docs/b810e730-fa76-4648-a8ac-e101d1d340de)
 - [Dataview: Datto RMM Installation Audit [Script]](/docs/04e6acf1-f8fe-4103-befb-dc1a8ae36145)
 - [Solution: Deploy Datto RMM Agent (ConnectWise Automate)](/docs/fdfd5b69-12ca-4cdf-ae68-f423257bbcc4)
 
@@ -113,7 +113,7 @@ The script writes the result to the computer-level `Datto RMM Agent - Install St
 | `Installed -- 2026-12-03 05:49` | The agent was installed. |
 | `Already Installed -- 2026-12-03 05:49` | The agent was already present. Nothing was changed. |
 | `Installation Failed -- 2026-12-03 05:49` | The installation failed. The script log shows the reason. |
-| `Failed due to blocking -- 2026-12-03 05:49` | The installation failed due to security application blocking the installer execution. |
+| `Failed due to blocking -- 2026-12-03 05:49` | The installation failed because a security application blocked the installer. |
 | `Not Configured - Platform not set -- 2026-12-03 05:49` | No valid platform on the client or as the Additional Field Default. |
 | `Not Configured - Site ID not set -- 2026-12-03 05:49` | No Site ID on the location or the client. |
 | `Not Configured - Site ID invalid -- 2026-12-03 05:49` | The Site ID used is not a GUID. |
@@ -125,11 +125,11 @@ Excluded computers and unsupported operating systems are logged in the script lo
 | Problem | Cause | Solution |
 | ------- | ----- | -------- |
 | `Not Configured` in the status | The platform or the Site ID is missing or invalid. | Set the platform as the Additional Field Default or on the client, and copy the Site ID from the site's settings in Datto RMM. |
-| 'The downloaded file is not a valid installer' or 'not a valid zip archive' | Datto RMM returned an error page instead of the installer, usually because of a wrong Site ID or platform. | Check that the Site ID belongs to a site on the selected platform. |
-| 'Failed to download the installer' or 'Download failed' | The computer cannot reach the Datto RMM platform. | Check the firewall, proxy, and web filter against Datto's allow list for the platform. |
-| 'TLS 1.2 is not available on this computer' | An older Windows version without TLS 1.2 support in .NET. | Install the .NET and Windows updates that add TLS 1.2. |
-| 'The agent service CagService was not found after the install' | The installer did not finish the installation, often because security software blocked it. | Check the antivirus or EDR console, allow the agent, and run the script again. |
-| 'The installer did not finish within 600 seconds' | The installer stopped responding. | Restart the computer and run the script again. |
+| `The downloaded file is not a valid installer` or `not a valid zip archive` | Datto RMM returned an error page instead of the installer, usually because of a wrong Site ID or platform. | Check that the Site ID belongs to a site on the selected platform. |
+| `Failed to download the installer` or `Download failed` | The computer cannot reach the Datto RMM platform. | Check the firewall, proxy, and web filter against Datto's allow list for the platform. |
+| `TLS 1.2 is not available on this computer` | An older Windows version without TLS 1.2 support in .NET. | Install the .NET and Windows updates that add TLS 1.2. |
+| `The agent service CagService was not found after the install` | The installer did not finish the installation, often because security software blocked it. | Check the antivirus or EDR console, allow the agent, and run the script again. |
+| `The installer did not finish within 600 seconds` | The installer stopped responding. | Restart the computer and run the script again. |
 | The Mac output shows `command not found` with `$'\r'` | The script file has Windows line endings and the step that removes them did not run. | Run the script again. If it repeats, check the Shell step that runs `tr -d` before Bash. |
 | The Mac agent is installed but is missing data or remote control fails | The macOS privacy permissions are not granted. | Deploy a PPPC profile for `AEM Agent` from the MDM, or approve the permissions on the Mac. |
 
