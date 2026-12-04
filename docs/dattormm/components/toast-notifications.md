@@ -9,7 +9,7 @@ tags: ['notifications', 'reboot', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-03
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -224,10 +224,10 @@ HideDismissButton   = True
 
 ## Attachments
 
-- [Toast Notification](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/toast-notifications.cpt)
+- [Toast Notification](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/toast-notification.cpt)
 
 ## Changelog
 
-### 2026-12-03
+### 2026-12-04
 
 - Initial version of the document
