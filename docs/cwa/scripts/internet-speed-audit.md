@@ -67,10 +67,15 @@ Save the result to the database and email it to both [ram.kishor@provaltech.com]
 
 ## Changelog
 
-### 2025-04-10
+### 2026-04-12
 
-- Initial version of the document
+- Added the ProVal code signature.
+- Removed the empty function Write-Host {} that gives as a Warning: 'Write-Host' is a cmdlet that is included with PowerShell (version core-6.1.0-windows) whose definition should not be overridden
 
 ### 2025-03-12
 
 - Added the write file function in the script to provide a file hash for whitelisting.
+
+### 2025-04-10
+
+- Initial version of the document
