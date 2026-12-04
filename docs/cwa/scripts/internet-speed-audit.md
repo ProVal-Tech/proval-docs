@@ -9,23 +9,12 @@ tags: ['database', 'email', 'networking', 'performance', 'setup']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-08-26
+  date: 2026-12-04
 ---
 
 ## Summary
 
 This document outlines how to run an internet speed test via the Ookla SpeedTest CLI application.
-
-## File Hash
-
-- **File Path:** `C:\ProgramData\_automation\Script\Test-InternetSpeed\Test-InternetSpeed.ps1`  
-    - **File Hash (Sha256):** `2D70C5A612F8C8165FD0A5B47A24239306A83B489C930261C767873E553211E9`  
-    - **File Hash (MD5):** `33998CAE3EA48E30B2045BD1995BF129`  
-
-
-- **File Path:** `C:\ProgramData\_automation\Script\Test-InternetSpeed\Test-InternetSpeedAI.ps1`  
-    - **File Hash (Sha256):** `2279B5673CE633C7CBC5448833473332D02ED33DB3E9A9EFFB6DDBD231E57403`  
-    - **File Hash (MD5):** `5FF7C683388CC6B45875035BC8C4ACD7`  
 
 ## Sample Run
 
@@ -67,10 +56,15 @@ Save the result to the database and email it to both [ram.kishor@provaltech.com]
 
 ## Changelog
 
-### 2025-04-10
+### 2026-12-04
 
-- Initial version of the document
+- Added the ProVal code signature.
+- Removed the empty function Write-Host {} that gives as a Warning: 'Write-Host' is a cmdlet that is included with PowerShell (version core-6.1.0-windows) whose definition should not be overridden
 
 ### 2025-03-12
 
 - Added the write file function in the script to provide a file hash for whitelisting.
+
+### 2025-04-10
+
+- Initial version of the document
