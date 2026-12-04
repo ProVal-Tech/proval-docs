@@ -1,0 +1,62 @@
+---
+id: '1cce13d9-6bdb-4877-b88d-91d8f8179f4d'
+slug: /1cce13d9-6bdb-4877-b88d-91d8f8179f4d
+title: 'cPVAL ImmyBot Required Apps Location'
+title_meta: 'cPVAL ImmyBot Required Apps Location'
+keywords: ['immybot', 'required-apps', 'rules', 'location', 'override']
+description: 'Adds, removes or replaces required app rules for the Windows devices of one location in the ImmyBot Required Apps solution.'
+tags: ['custom-fields', 'windows']
+draft: false
+unlisted: false
+last_update:
+  date: 2026-12-01
+---
+
+## Summary
+
+Changes the required apps of the [ImmyBot Required Apps - NinjaOne](/docs/415d205d-a94d-466d-b6f5-9465329aa9a4) solution for the Windows devices of one location. It holds one rule per line, in the same format as [cPVAL ImmyBot Required Apps System](/docs/783d695e-453a-4b67-a163-e4698c72f887):
+
+```text
+App name (regex) => ImmyBot software or task name => Wks/Svr/Win
+```
+
+- Each line adds a rule, or replaces the system or organization rule with the same app name.
+- A line ending in `=> Remove` removes the rule with the same app name from the levels above. Only the app name has to match.
+- A first line of `override` discards every system and organization rule for this location.
+
+:::note
+
+- Set it at the location level only. The device reads the value without inheritance.
+- [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a) can change these rules again for a single device.
+
+:::
+
+## Details
+
+| Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
+| ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
+| cPVAL ImmyBot Required Apps Location | cpvalImmyBotRequiredAppsLocation | `override`, then `^HeidiSQL => HeidiSQL => Wks` | `Location` | Multi-line | No | |  | Yes | `ImmyBot Required Apps` (Location) |
+
+## Dependencies
+
+- [Automation: ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842)
+- [Custom Field: cPVAL ImmyBot Required Apps System](/docs/783d695e-453a-4b67-a163-e4698c72f887)
+- [Custom Field: cPVAL ImmyBot Required Apps Organization](/docs/30fa7fa7-ace5-46be-9fb1-a18c8615cf21)
+- [Custom Field: cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a)
+- [Compound Condition: ImmyBot Required Apps - Autofix [Windows Servers]](/docs/a96cb819-c09a-4bad-8fc6-a00ce58af6a4)
+- [Compound Condition: ImmyBot Required Apps - Autofix [Windows Workstations]](/docs/1066f20b-b049-4bc9-9e07-f4eedad08c93)
+- [Solution: ImmyBot Required Apps - NinjaOne](/docs/415d205d-a94d-466d-b6f5-9465329aa9a4)
+
+## Custom Field Creation
+
+- [Custom Field Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/custom-fields/cpval-immybot-required-apps-location.toml)
+
+## Sample Screenshot
+
+![cPVAL ImmyBot Required Apps Location](../../../static/img/docs/1cce13d9-6bdb-4877-b88d-91d8f8179f4d/image1.webp)
+
+## Changelog
+
+### 2026-12-01
+
+- Initial version of the document
