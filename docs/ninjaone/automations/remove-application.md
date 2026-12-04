@@ -18,8 +18,8 @@ Silently uninstalls one or more applications from a Windows device. It removes s
 
 Use it to remove unwanted or unapproved software from one device or many.
 
-:::warning
-The automation removes every application you list, without asking for confirmation. Enter each name exactly as it appears in **Programs and Features**. If no application has that exact name, a partial name removes the first application whose name contains it. Test on one device before running it on many.
+:::warning  
+The automation removes every application you list, without asking for confirmation. Enter each name exactly as it appears in **Programs and Features**. If no application has that exact name, a partial name removes the first application whose name contains it. Test on one device before running it on many.  
 :::
 
 ## Requirements
@@ -89,4 +89,4 @@ You'll know it worked when the activity details show a success message for each 
 
 ### 2026-12-02
 
-- Initial version of the document
+- Initial version of the document.
