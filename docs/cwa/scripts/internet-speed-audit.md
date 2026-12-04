@@ -9,7 +9,7 @@ tags: ['database', 'email', 'networking', 'performance', 'setup']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-08-26
+  date: 2026-12-04
 ---
 
 ## Summary
@@ -56,7 +56,7 @@ Save the result to the database and email it to both [ram.kishor@provaltech.com]
 
 ## Changelog
 
-### 2026-04-12
+### 2026-12-04
 
 - Added the ProVal code signature.
 - Removed the empty function Write-Host {} that gives as a Warning: 'Write-Host' is a cmdlet that is included with PowerShell (version core-6.1.0-windows) whose definition should not be overridden
