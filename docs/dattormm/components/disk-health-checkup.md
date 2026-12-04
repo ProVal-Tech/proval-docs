@@ -9,7 +9,7 @@ tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-09-17
+  date: 2026-12-04
 ---
 
 ## Overview  
@@ -65,7 +65,11 @@ To implement the `component` over a policy, follow these steps:
 ## Attachments  
 [Disk Health Checkup](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/disk-health-checkup.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2025-12-02
 

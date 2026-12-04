@@ -9,7 +9,7 @@ tags: ['windows','datto']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-03-25
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -30,7 +30,7 @@ The script is designed to ensure the DattoRMM Agent service remains operational 
 
 ## Implementation  
 
-1. Download the component [Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/schedule-task-creation-cagservice.cpt) from the attachments.
+1. Download the component [Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/scheduled-task-creation-cagservice.cpt) from the attachments.
 
 2. After downloading the attached file, click on the `Import` button
 
@@ -41,7 +41,7 @@ The script is designed to ensure the DattoRMM Agent service remains operational 
 
 To execute the `component` over a specific machine, follow these steps:  
 
-1. Select the machine you want to run the [Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/schedule-task-creation-cagservice.cpt) on from the Datto RMM.  
+1. Select the machine you want to run the [Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/scheduled-task-creation-cagservice.cpt) on from the Datto RMM.  
 
 2. Click on the `Quick Job` button.
 
@@ -60,9 +60,13 @@ Activity Log
 
 ## Attachments
 
-[Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/schedule-task-creation-cagservice.cpt)
+[Scheduled Task Creation - CagService](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/scheduled-task-creation-cagservice.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2026-03-25
 
