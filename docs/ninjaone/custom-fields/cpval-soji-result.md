@@ -3,106 +3,60 @@ id: '0d8c8069-8883-4135-b322-da61e1a932e0'
 slug: /0d8c8069-8883-4135-b322-da61e1a932e0
 title: 'cPVAL Soji Result'
 title_meta: 'cPVAL Soji Result'
-keywords: ['custom-fields','disk','cleanup']
-description: 'This custom field stores the most recent results of the Soji automation'
-tags: ['custom-fields']
+keywords: ['soji', 'sojigo', 'disk-cleanup', 'drive-space', 'cleanup-result']
+description: 'Shows the result of the last Soji or SojiGo disk cleanup on the device: when it ran, how many files were removed and how much space was freed.'
+tags: ['custom-fields', 'disk', 'disk-cleanup', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-06-24
+  date: 2026-12-03
 ---
 
 ## Summary
-This custom field stores the most recent results of the Soji automation.
+
+Shows the result of the last disk cleanup on the device: when it ran, how many files were removed and how much space was freed. The [SojiGo (Disk Cleanup Utility)](/docs/1e293384-a9e1-4d51-96e7-815b555e58e6) and [Soji (Disk Cleanup Utility)](/docs/ef289b50-fe18-4114-93d0-680437f7c480) automations write it at the end of each run, and the [Disk Cleanup](/docs/41011192-bcb7-4acc-b4f1-61486b7998f1) task shows it to the end user as a toast notification.
+
+The field holds one of these values. The time is the device's local time.
+
+```plaintext
+Soji last run (12/03/2026 08:00) - Results: Removed 56103 files, returned 14.44 GB to the device.
+Soji last run (12/03/2026 08:00) - Results: No summary CSV found, check Soji logs for details.
+```
+
+The second value means the cleanup saved no summary report, so the result is unknown. For SojiGo, make sure `--csv` is in the arguments.
+
+:::note
+
+- Each run replaces the previous value.
+- The field is script-managed and read only for technicians.
+
+:::
 
 ## Details
 
-| Label | Field Name | Definition Scope | Type | Required | Technician Permission | Automation Permission | API Permission | Description | Tool Tip | Footer Text |
-| ----- | ---------- | ---------------- | ---- | -------- |  -------------------- | --------------------- | -------------- | ----------- | -------- | ----------- |
-| cPVAL Soji Result | cpvalSojiResult | Device | Text | No | Read Only | Read/Write | Read/Write | This custom field stores the most recent results of the Soji automation | Result of the latest disk cleanup | Disk cleanup result |
+| Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
+| ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
+| cPVAL Soji Result | cpvalSojiResult | `Soji last run (12/03/2026 08:00) - Results: Removed 56103 files, returned 14.44 GB to the device.` | `Device` | Text | No | | | No | SojiGO Disk Cleanup |
 
 ## Dependencies
 
-[Soji Disk Cleanup](/docs/ef289b50-fe18-4114-93d0-680437f7c480)
+- [Automation: SojiGo (Disk Cleanup Utility)](/docs/1e293384-a9e1-4d51-96e7-815b555e58e6)
+- [Task: Disk Cleanup](/docs/41011192-bcb7-4acc-b4f1-61486b7998f1)
 
 ## Custom Field Creation
 
-### Step 1
+- [Custom Field Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/custom-fields/cpval-soji-result.toml)
 
-Navigate to the `Administration` menu, then proceed to `Devices` and select `Global Custom Fields`.  
-![Step1](../../../static/img/docs/3ce9e690-2bf1-4e78-9e66-04960f3f1b25/step1.webp)
+## Sample Screenshot
 
-### Step 2
-
-Locate the `Add` button on the right-hand side of the screen and click on it.  
-![AddButton](../../../static/img/docs/3ce9e690-2bf1-4e78-9e66-04960f3f1b25/addbutton.webp)  
-
-### Step 3
-
-After clicking the `Add` button, select the `Field` button that appears.  
-![FieldButton](../../../static/img/docs/3ce9e690-2bf1-4e78-9e66-04960f3f1b25/fieldbutton.webp)
-
-The following Pop-up screen will appear:  
-![InitialCustomFieldPopup](../../../static/img/docs/3ce9e690-2bf1-4e78-9e66-04960f3f1b25/initialcustomfieldpopup.webp)
-
-### Step 4
-
-Select the `Text` custom field type from the dropdown menu.
-
-![Image](../../../static/img/docs/cpval-soji-result/image.png)
-
-Click the `Continue` button to continue with the custom field creation.
-
-![Image](../../../static/img/docs/cpval-soji-result/image-1.png)
-
-The following Pop-up screen will appear:
-
-![Image](../../../static/img/docs/cpval-soji-result/image-2.png)
-
-### Step 5
-
-Set the following details in the `Overview` section and click the `Next` button.
-
-- Label: `cPVAL Soji Results`
-- Name: `cpvalSojiResults`
-- Definition Scope: `Device`  
-- Custom field is required: `<Leave it unchecked>`
-
-![Image](../../../static/img/docs/cpval-soji-result/image-3.png)
-
-The following Pop-up screen will appear:
-
-![Image](../../../static/img/docs/cpval-soji-result/image-4.png)
-
-### Step 6
-
-Set the following details in the `Permission` section and click the `Next` button.
-
-- Technician: `Read Only`
-- Automation: `Read/Write`
-- API: `Read/Write`
-
-![Image](../../../static/img/docs/cpval-soji-result/image-5.png)
-
-The following Pop-up screen will appear:
-
-![Image](../../../static/img/docs/cpval-soji-result/image-6.png)
-
-### Step 7
-
-Set the following details in the `Details` section and click the `Create` button to complete the creation of custom field.
-
-- Description: `This custom field stores the most recent results of the Soji automation.`
-- Tooltip text: `Result of the latest disk cleanup.`
-- Footer text: `Disk cleanup result`
-
-![Image](../../../static/img/docs/cpval-soji-result/image-7.png)
-
-### Example
-
-![Image](../../../static/img/docs/cpval-soji-result/image-8.png)
+![cPVAL Soji Result](../../../static/img/docs/0d8c8069-8883-4135-b322-da61e1a932e0/image1.webp)
 
 ## Changelog
+
+### 2026-12-03
+
+- Updated the document to the new custom field template.
+- Added the SojiGo (Disk Cleanup Utility) automation, which also writes this field.
 
 ### 2025-06-19
 
