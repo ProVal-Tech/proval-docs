@@ -9,7 +9,7 @@ tags: ['auditing', 'patching', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-10-09
+  date: 2026-12-04
 ---
 
 ## Overview  
@@ -66,7 +66,11 @@ StdErr is not expected.
 ## Attachments  
 [Cumulative Update Audit Script](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/cumulative-update-audit-script.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2026-01-07
 

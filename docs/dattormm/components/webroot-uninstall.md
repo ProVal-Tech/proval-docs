@@ -9,7 +9,7 @@ tags: ['security', 'software', 'uninstallation', 'windows']
 draft: False
 unlisted: false
 last_update:
-  date: 2025-12-04
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -48,7 +48,11 @@ To execute the `component` over a specific machine, follow these steps:
 ## Attachments
 [Webroot Uninstall](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/webroot-uninstall.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2025-12-01
 
