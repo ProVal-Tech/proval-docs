@@ -9,7 +9,7 @@ tags: ['api', 'automation', 'ticketing']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-07
+  date: 2026-11-30
 ---
 
 ## Summary
@@ -108,6 +108,13 @@ Install the bot from the `ProVal - Content` Community, selecting the **Bots** re
 Progress and failure detail are written to the result log, which is what appears when bot logs are directed to a ticket. Every resolution step is logged with the value it received and the GUID it resolved to, so a failure shows exactly how far the run progressed. If a run fails with no detail beyond the exception, the form data itself did not arrive — the first logged line reports every value the form delivered.
 
 ## Changelog
+
+### 2026-11-30
+
+- The bot now reads the ticket back after creating it, to confirm the device is attached. Earlier versions reported the device as attached as soon as the create request was accepted.
+- When the device is missing from the ticket, the bot attaches it with a follow-up update. If that fails too, the run fails with the ticket number, so a ticket the workflow can't close shows up in the workflow log.
+- A `DeviceId` that isn't a UUID is now reported in the result log before the ticket is created.
+- The result log now lists the asset IDs the platform returned at each step.
 
 ### 2026-09-07
 
