@@ -89,4 +89,4 @@ You'll know it worked when the activity details show a success message for each 
 
 ### 2026-12-02
 
-- Initial version of the document.
+- Initial version of the document
