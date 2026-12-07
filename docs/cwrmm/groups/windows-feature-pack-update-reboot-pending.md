@@ -7,7 +7,8 @@ keywords: ['windows', 'reboot', 'feature', 'update', 'pending', 'dynamic', 'grou
 description: 'This document outlines the process for categorizing Windows 10 and 11 computers where the Feature Update Install with Tracking script has been completed but a reboot is still pending. It includes dependencies, criteria for selection, and steps to create a dynamic group for better management.'
 tags: ['reboot', 'update', 'windows']
 draft: false
-unlisted: truelast_update:
+unlisted: true
+last_update:
   date: 2025-05-09
 ---
 

@@ -5,7 +5,7 @@ title: 'Windows Feature Pack Update Failure Volume Health Error'
 title_meta: 'Windows Feature Pack Update Failure Volume Health Error'
 keywords: ['windows', 'feature', 'update', 'failure', 'volume', 'health', 'error']
 description: 'This document provides a comprehensive guide to categorizing Windows 10 and 11 computers where the Feature Update Install with Tracking script failed due to a Volume Health Error. It includes dependencies, criteria for grouping, and visual aids to assist in the process.'
-tags: []
+tags: ['reboot', 'update', 'windows']
 draft: false
 unlisted: true
 last_update:
