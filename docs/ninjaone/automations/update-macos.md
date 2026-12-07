@@ -57,7 +57,7 @@ On Apple silicon devices, run [Create Mac Patch Service Account](/docs/d5b4ea83-
 
 ## Automation Setup/Import
 
-[Automation Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/scripts/update-macos.sh)
+[Automation Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/scripts/update-macos.toml)
 
 ## Output
 
