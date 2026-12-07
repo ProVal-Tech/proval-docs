@@ -486,9 +486,6 @@ Click the `Save` button at the top-right corner of the screen to save the script
 ## Completed Script
 
 ![Completed Script 1](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_65.webp)  
-![Completed Script 2](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_66.webp)  
-![Completed Script 3](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_67.webp)  
-![Completed Script 4](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_68.webp)  
 
 ## Deployment
 
