@@ -51,7 +51,7 @@ Before running, fill in `cPVAL Token Admin User` and `cPVAL Token Admin Password
 
 ## Automation Setup/Import
 
-[Automation Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/scripts/create-mac-patch-service-account.sh)
+[Automation Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/scripts/create-mac-patch-service-account.toml)
 
 ## Output
 
