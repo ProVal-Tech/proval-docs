@@ -7,7 +7,7 @@ keywords: ['windows', 'tracking', 'upgrade', 'feature', 'custom', 'field', 'scri
 description: 'This document outlines a subscript for tracking the number of times the Windows Feature Upgrade solution has been executed, storing that count in the WinFeatUpgradeAttempts custom field. It includes step-by-step instructions for creating and implementing the script within the ConnectWise RMM platform.'
 tags: ['windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -248,6 +248,10 @@ Click the `Save` button to save the task.
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

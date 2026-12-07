@@ -7,7 +7,7 @@ keywords: ['windows', 'upgrade', 'installation', 'compatibility', 'customfield',
 description: 'This document outlines a solution for identifying Windows 10 computers that are compatible with Windows 11 and facilitating their upgrade. It includes details on custom fields, device groups, tasks, and policies necessary for the upgrade process, as well as backup options in case of policy failure.'
 tags: ['installation', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -117,6 +117,10 @@ The solution has been updated to use a policy for the Windows 10 to Windows 11 u
    - The end goal here is to apply an `OS Upgrade` enabled policy against the [Upgrade Enabled Windows 11 Compatible Machines](/docs/9c422249-e949-4bcd-83ea-2c91b8365a96) group.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

@@ -7,7 +7,7 @@ keywords: ['windows', 'build', 'update', 'group', 'criteria', 'dynamic', 'automa
 description: 'This document outlines the process for organizing computers running on older build versions of Windows 10 and 11 by creating a dynamic group that categorizes these systems based on their OS build numbers and other criteria. It includes step-by-step instructions and dependencies for effective implementation.'
 tags: ['update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -64,6 +64,10 @@ Click the Save button to save the group.
 ![Image](../../../static/img/docs/b9c9e1fe-57af-4816-befb-f2701ba009ba/image_13.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

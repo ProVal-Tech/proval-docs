@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'failure', 'compatibility', 'check', 
 description: 'This document outlines the process for categorizing Windows 11 computers where the Feature Update Install with Tracking script has failed due to a Compatibility Check Error. It includes criteria for selection and steps for creating a dynamic group in ConnectWise RMM.'
 tags: ['security', 'update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -51,6 +51,10 @@ Click the `Save` button to save the group.
 ![Image 7](../../../static/img/docs/2eff2df6-a435-433a-8664-79cdda6fdedc/image_7.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

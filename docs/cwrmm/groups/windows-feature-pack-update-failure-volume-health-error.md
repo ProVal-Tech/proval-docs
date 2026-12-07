@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'failure', 'volume', 'health', 'error
 description: 'This document provides a comprehensive guide to categorizing Windows 10 and 11 computers where the Feature Update Install with Tracking script failed due to a Volume Health Error. It includes dependencies, criteria for grouping, and visual aids to assist in the process.'
 tags: []
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -53,6 +53,10 @@ Click the `Save` button to save the group.
 ![Image](../../../static/img/docs/891dd514-bfc7-4dba-b09c-7597145bb3e2/image_10.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

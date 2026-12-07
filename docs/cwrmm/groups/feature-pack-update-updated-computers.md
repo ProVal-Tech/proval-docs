@@ -7,7 +7,7 @@ keywords: ['windows', 'update', 'group', 'criteria', 'custom', 'field', 'install
 description: 'This document outlines the process to classify Windows 10 and 11 computers that are on the latest build version while still having values in associated custom fields. It includes dependencies, criteria setup, and group creation steps for effective management in ConnectWise RMM.'
 tags: ['software', 'update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -91,6 +91,10 @@ Click the Save button to save the group.
 ![Image](../../../static/img/docs/72490aca-9d0d-47b9-88a9-437279e21d7a/image_14.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

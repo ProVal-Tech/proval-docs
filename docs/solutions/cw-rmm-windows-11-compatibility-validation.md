@@ -13,6 +13,7 @@ last_update:
 ---
 
 ## Purpose
+
 This solution provides a comprehensive guide to verify if a Windows 10/11 PC is compatible with Windows 11, including sample runs, dependencies, task creation steps, and deployment instructions.
 
 ## Associated Content

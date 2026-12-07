@@ -7,7 +7,7 @@ keywords: ['windows', 'upgrade', 'group', 'installation', 'compatible']
 description: 'This document outlines the process for creating a dynamic group in ConnectWise RMM that includes Windows 10 machines compatible with the Windows 11 installation. It details the necessary criteria and custom fields required to ensure proper group configuration and management.'
 tags: ['installation', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -103,6 +103,10 @@ This document houses the computers where the Windows 11 Installer (Beta) task ha
 ![Completed Group 2](../../../static/img/docs/9c422249-e949-4bcd-83ea-2c91b8365a96/image_24.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

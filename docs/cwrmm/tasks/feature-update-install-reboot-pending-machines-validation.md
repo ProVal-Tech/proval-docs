@@ -7,7 +7,7 @@ keywords: ['feature', 'update', 'install', 'reboot', 'pending', 'machines', 'val
 description: 'This document outlines a script that monitors computers with pending reboots after executing the Feature Update Install with Tracking task. It verifies whether the update was successful and updates relevant custom fields accordingly.'
 tags: ['patching', 'update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-12
 ---
@@ -311,6 +311,10 @@ Click the `Save` button to save the Task.
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

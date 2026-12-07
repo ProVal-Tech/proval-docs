@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'install', 'failure', 'health', 'chec
 description: 'This document provides a guide to categorize Windows 10 and 11 computers where the Feature Update Install with Tracking script failed due to a Health Check Error. It outlines the necessary criteria and steps to effectively filter and save the group of affected computers.'
 tags: ['update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -41,6 +41,10 @@ Click the `Save` button to save the group.
 ![Image](../../../static/img/docs/1b9f901e-ea4e-4ed0-9b62-01d667196d48/image_7.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

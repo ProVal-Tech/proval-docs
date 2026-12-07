@@ -7,7 +7,7 @@ keywords: ['dynamic', 'group', 'endpoint', 'custom', 'field', 'agent', 'windows'
 description: 'This document outlines the process for creating a dynamic group based on the endpoint custom field "Prompter_RebootPending". It details the dependencies, group creation steps, and criteria required for the group to function effectively.'
 tags: ['reboot', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---
@@ -43,6 +43,10 @@ This dynamic group depends on the endpoint custom field `Prompter_RebootPending`
    - `Exclude Reboot` custom field equals `False`.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 
