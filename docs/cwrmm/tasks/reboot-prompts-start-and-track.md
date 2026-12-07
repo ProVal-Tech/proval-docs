@@ -795,7 +795,7 @@ The Parse function reads the JSON returned by Row 28. The later rows use its val
 
 ![Image69](../../../static/img/docs/4637f69e-5c11-4d67-b070-d6a0fcf406d5/image69.webp)
 
-#### Row 32 Logic: If
+#### Row 32 Logic: If/Then
 
 - **Logic Setup:** `Value` `@rebootPrompt:status@` `Contains` `Completed`
 

@@ -1,15 +1,15 @@
 ---
 id: 'b397d199-6675-451a-b2fc-eba5fd57031a'
 slug: /b397d199-6675-451a-b2fc-eba5fd57031a
-title: 'Install Windows 11 Feature Update [Beta, Reboot]'
-title_meta: 'Install Windows 11 Feature Update [Beta, Reboot]'
+title: 'Install Windows 11 Feature Update [Troubleshooting, Reboot]'
+title_meta: 'Install Windows 11 Feature Update [Troubleshooting, Reboot]'
 keywords: ['install', 'feature update', 'upgrade', 'windows', 'windows 11', 'troubleshooting', 'reboot']
 description: 'The script automates the installation of the latest Windows 11 Feature Update. It performs comprehensive pre-checks, maintenance, and validation to ensure a smooth upgrade process.'
 tags: ['installation', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-09-04
+  date: 2026-12-07
 ---
 
 ## Summary
@@ -48,8 +48,6 @@ This helps ensure that the update process runs smoothly without being blocked or
 ## Sample Run
 
 ![Image5](../../../static/img/docs/b397d199-6675-451a-b2fc-eba5fd57031a/image5.webp)  
-![Image6](../../../static/img/docs/b397d199-6675-451a-b2fc-eba5fd57031a/image6.webp)  
-![Image7](../../../static/img/docs/b397d199-6675-451a-b2fc-eba5fd57031a/image7.webp)
 
 ## Dependencies
 
@@ -76,7 +74,7 @@ The `New Script` page will appear on clicking the `Script Editor` button:
 
 Fill in the following details in the `Description` section:  
 
-**Name:** `Install Windows 11 Feature Update [Beta, Reboot]`  
+**Name:** `Install Windows 11 Feature Update [Troubleshooting, Reboot]`  
 **Description:** `The script automates the installation of the latest Windows 11 Feature Update. It performs comprehensive pre-checks, maintenance, and validation to ensure a smooth upgrade process. The script can restart the computer up to seven times.`  
 **Category:** `Custom`
 
@@ -94,8 +92,6 @@ The following function will pop up on the screen:
 Paste in the following PowerShell script and set the `Expected time of script execution in seconds` to `7200` seconds. Click the `Save` button.
 
 [PowerShell Script](https://github.com/ProVal-Tech/cw-rmm/blob/main/tasks/install-windows-11-feature-update/script.ps1)
-
-
 
 ![Image3](../../../static/img/docs/b397d199-6675-451a-b2fc-eba5fd57031a/image3.webp)
 
@@ -132,6 +128,10 @@ Click the `Save` button at the top-right corner of the screen to save the script
 
 ## Changelog
 
+### 2026-12-07
+
+- Renamed the task from `Install Windows 11 Feature Update [Beta, Reboot]` to `Install Windows 11 Feature Update [Troubleshooting, Reboot]`. It is now the troubleshooting option of the [Windows 11 Enablement Package Upgrade](/docs/9f4e5abb-f533-456c-944f-0af960278681) solution.
+
 ### 2025-09-08
 
 - Added `Security Application Guidance` section in the document.
@@ -143,4 +143,3 @@ Click the `Save` button at the top-right corner of the screen to save the script
 ### 2025-04-21
 
 - Initial version of the document
-

@@ -258,6 +258,27 @@ Only set the field to `Enable` from other solutions. The [Reboot Prompts - Start
 
 :::
 
+## Deprecated Content
+
+The following content from the [Reboot Prompter](/docs/5b376f62-e977-4feb-b523-b133d2ef5722) solution is replaced by this solution and should no longer be used. Remove it from your environment once Reboot Prompts is fully deployed.
+
+Solutions that turned on Reboot Prompter now set [OP_Enable_Reboot_Prompts](/docs/6bd5c64a-50da-4679-9ab1-dd1b5382fed8) instead. For example, the [Autofix - Out of Date Cumulative Update](/docs/6a70396e-c7cc-49d4-9a06-620e2bd462e9) solution sets it after installing a Cumulative Update, and the [Windows 11 Enablement Package Upgrade](/docs/9f4e5abb-f533-456c-944f-0af960278681) solution sets it when EP_Reboot_Option is `Reboot Prompts`.
+
+| Type | Name | Replaced By |
+| ---- | ---- | ----------- |
+| Solution | [Reboot Prompter](/docs/5b376f62-e977-4feb-b523-b133d2ef5722) | [Reboot Prompts](/docs/134a5ffb-0162-459f-b261-a1f0824e0863) solution |
+| Task | [Reboot Prompter](/docs/8d171849-b417-4ce7-a75f-c9294aca045b) | [Reboot Prompts - Start and Track](/docs/4637f69e-5c11-4d67-b070-d6a0fcf406d5) |
+| Task | [Reboot Pending Check Automation](/docs/509ed97f-105b-47d7-8a66-f7da58da8138) | [OP_Enable_Reboot_Prompts](/docs/6bd5c64a-50da-4679-9ab1-dd1b5382fed8), set to Enable by the solution or technician that needs the restart |
+| Custom Field | [RebootPromptCount](/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5) | [OP_Max_Postpone](/docs/6eadee07-9850-4dee-8a3f-96f3623f6853) |
+| Custom Field | [RebootForceTimeDelayMinutes](/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5) | [OP_Delay_After_Final_Secs](/docs/f728529c-2ab3-45c2-a2a9-f61992430f00) |
+| Custom Field | [Prompter_RebootPending](/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5) | [OP_Enable_Reboot_Prompts](/docs/6bd5c64a-50da-4679-9ab1-dd1b5382fed8) |
+| Custom Field | [Auto_RebootPendingCheck](/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5) | [OP_Enable_Reboot_Prompts](/docs/6bd5c64a-50da-4679-9ab1-dd1b5382fed8) |
+| Dynamic Group | [Reboot Prompter Deployment - Manual](/docs/284c0ff4-381a-45c0-8282-aa6ac4c3da20) | [Reboot Prompts Enabled](/docs/384f5044-5801-469b-be2d-6ad5b576fc31) |
+| Dynamic Group | [Reboot Prompter Deployment - Auto](/docs/93faad94-8731-4fd5-afd0-0ae2a669fc05) | [Reboot Prompts Enabled](/docs/384f5044-5801-469b-be2d-6ad5b576fc31) |
+| Dynamic Group | [Automatic Reboot Pending Check](/docs/1c798d37-8ff8-4e73-ba39-027e025a3551) | [Reboot Prompts Enabled](/docs/384f5044-5801-469b-be2d-6ad5b576fc31) |
+| Dynamic Group | [Reboot Pending Servers](/docs/d6235892-7f62-4a75-83ef-c6c01cc43898) | None. The Reboot Prompts solution covers workstations only. |
+| Monitor | [Reboot Pending - Servers](/docs/b456d0ae-a456-4a35-85c2-c9b44eef2844) | None. The Reboot Prompts solution covers workstations only. |
+
 ## FAQ
 
 ### Q: How do I turn on the prompts for one endpoint?
