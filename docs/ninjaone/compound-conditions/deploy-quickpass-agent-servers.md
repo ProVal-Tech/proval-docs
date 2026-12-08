@@ -28,7 +28,7 @@ Triggers the [Automation - QuickPass Agent Deployment](/docs/c9c32433-a31f-4740-
 
 ## Compound Condition Creation 
 
-- [Compound Condition Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/compound-conditions/deploy-quickpass-agent-Servers.toml)
+- [Compound Condition Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/compound-conditions/deploy-quickpass-agent-servers.toml)
 
 ## Changelog
 
