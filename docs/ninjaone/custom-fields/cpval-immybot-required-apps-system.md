@@ -21,7 +21,7 @@ App name (regex) => ImmyBot software or task name => Wks/Svr/Win
 ```
 
 - The app name is a regular expression matched, without regard to case, against the names of the installed programs. Escape special characters, for example `Notepad\+\+`.
-- The ImmyBot name is the software or task, as ImmyBot shows it, that installs the app through its deployment.
+- The ImmyBot name is the software or task, as ImmyBot shows it, that installs the app. Enter it as plain text, without backslashes. ImmyBot needs a deployment of it under **Deployments** that applies to the device. Having it in the ImmyBot Library isn't enough.
 - `Wks` is workstations, `Svr` is servers including domain controllers, and `Win` is both.
 
 [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) combines these rules with [cPVAL ImmyBot Required Apps Organization](/docs/30fa7fa7-ace5-46be-9fb1-a18c8615cf21), [cPVAL ImmyBot Required Apps Location](/docs/1cce13d9-6bdb-4877-b88d-91d8f8179f4d) and [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a), which can add, remove or replace them.

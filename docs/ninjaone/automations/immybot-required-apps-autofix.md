@@ -16,7 +16,7 @@ last_update:
 
 This automation installs the missing apps for the [ImmyBot Required Apps - NinjaOne](/docs/415d205d-a94d-466d-b6f5-9465329aa9a4) solution. The [ImmyBot Required Apps - Autofix [Windows Servers]](/docs/a96cb819-c09a-4bad-8fc6-a00ce58af6a4) and [ImmyBot Required Apps - Autofix [Windows Workstations]](/docs/1066f20b-b049-4bc9-9e07-f4eedad08c93) compound conditions run it when [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) has written missing apps to [cPVAL ImmyBot Missing Apps](/docs/f8aef85d-ddc9-43a0-9c76-44b32b46caa3). It signs in to the ImmyBot API with the credentials in the four ImmyBot credential fields and finds the device among the ImmyBot computers. Then, for each missing app, it:
 
-1. Looks up the ImmyBot software or task named in the rule among the ImmyBot deployments.
+1. Looks up the ImmyBot software or task named in the rule in the ImmyBot library, and checks that it has a deployment that can apply to the device: one that targets the device, its tenant, a parent tenant or every tenant.
 2. Starts an ImmyBot session that runs only that item on the device, with the deployment that applies to it, and waits up to 30 minutes for the result.
 3. Checks that the app is installed.
 4. Records `Success` or `Failed` with the time in [cPVAL ImmyBot Remediation Result](/docs/7182229d-abb6-4e49-9d5b-6ba5e8c2ad6b).
@@ -41,7 +41,7 @@ The compound conditions run this automation, so you don't need to run it yoursel
 ## Scenarios
 
 - **App installed:** ImmyBot reports success and a program matching the app name is installed. The app is recorded as `Success`.
-- **No applicable deployment:** ImmyBot has no deployment of a software or task with that name, or the session ends without running it. The app is recorded as `Failed` with the reason `No applicable deployment`.
+- **No applicable deployment:** ImmyBot has no software or task with that name and a deployment, its deployments only target other tenants or devices, or the session ends without running it. The app is recorded as `Failed` with the reason `No applicable deployment`.
 - **Install failed in ImmyBot:** ImmyBot reports that the item failed. The app is recorded as `Failed`, and the activity output shows ImmyBot's reason.
 - **Installed but not found:** ImmyBot reports success, but no installed program matches the app name. The app is recorded as `Failed`, and the activity output asks you to check the app name.
 - **Device not in ImmyBot:** no ImmyBot computer has the device's name or serial number, or several do. Every missing app is recorded as `Failed`.

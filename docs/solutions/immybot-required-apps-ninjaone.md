@@ -34,7 +34,7 @@ ImmyBot doesn't need scheduled maintenance for this. It runs only the missing it
 
 - **ImmyBot credentials reach every device** – The autofix reads the ImmyBot API credentials from secure custom fields while it runs on a device. They're never written to disk or to the output, but a compromised device could capture them during a run. Use an app registration dedicated to this solution, so you can rotate or revoke its secret on its own, and rotate the secret regularly.
 - **ImmyBot API rate limit** – The ImmyBot API allows 120 requests per minute for the whole instance, shared with every other integration that uses it. Each autofix makes a few requests when it starts and about one a minute while ImmyBot works, so roughly 100 devices installing at once reach the limit. Throttled requests are retried, and a device that still fails waits 24 hours. Add a new app for one organization first rather than at the system level.
-- **A deployment is required** – An app is only installed through an ImmyBot deployment that applies to the device. Without one, the app is recorded as failed with the reason `No applicable deployment`.
+- **A deployment is required** – Having the software or task in the ImmyBot Library isn't enough. An app is only installed through a deployment under **Deployments** in ImmyBot that applies to the device, by tenant, tag, filter or the computer itself. Without one, the app is recorded as failed with the reason `No applicable deployment`.
 - **One app at a time** – The apps missing on a device install one after another, and the autofix waits up to 30 minutes for each.
 - **No restarts** – Reboots are suppressed. An app that needs a restart finishes setting up at the device's next restart.
 - **Machine-wide installs only** – An app installed for a single user isn't detected.
@@ -71,7 +71,7 @@ App name (regex) => ImmyBot software or task name => Wks/Svr/Win
 | Column | What to Enter |
 | ------ | ------------- |
 | App name | A regular expression matched, without regard to case, against the names of the installed programs as Programs and Features shows them. Escape special characters, for example `Notepad\+\+`. |
-| ImmyBot software or task name | The name of the software or task as ImmyBot shows it. When a local and a global item share the name, the local one is used. When a software and a task share it, the software is used. |
+| ImmyBot software or task name | The name of the software or task as ImmyBot shows it, entered as plain text without backslashes. It needs a deployment in ImmyBot, as described in [Step 4](#step-4-check-the-immybot-deployments). When a local and a global item share the name, the local one is used. When a software and a task share it, the software is used. |
 | Wks/Svr/Win | `Wks` for workstations, `Svr` for servers including domain controllers, `Win` for both. |
 
 The characters `=>` separate the columns, so they can't be used inside a column. Blank lines are ignored.
@@ -99,7 +99,7 @@ With these rules:
 ## Prerequisites
 
 - An ImmyBot instance, with the ImmyBot agent installed on the devices to check.
-- An ImmyBot deployment for each required app, targeting the devices that need it by tenant, tag or filter.
+- An ImmyBot deployment for each required app under **Deployments**, targeting the devices that need it by tenant, tag, filter or computer. A software or task that's only in the ImmyBot Library isn't enough.
 - A Microsoft Entra ID app registration added to ImmyBot as an admin user, created in [Step 1](#step-1-create-the-immybot-api-app-registration).
 - HTTPS access from the devices to `login.microsoftonline.com` and to your ImmyBot instance.
 - ConnectWise Manage connected to NinjaOne, for tickets only.
@@ -201,8 +201,8 @@ The ten custom fields appear on these tabs, in this order.
 
 ![Client secret](../../static/img/docs/415d205d-a94d-466d-b6f5-9465329aa9a4/image6.webp)
 
-:::note  
-The secret stops working when it expires. Before then, create a new secret and update [cPVAL ImmyBot Client Secret](/docs/0725caf9-f327-41a0-82cd-8f0eca37fe07). Set a reminder for the expiry date.  
+:::note
+The secret stops working when it expires. Before then, create a new secret and update [cPVAL ImmyBot Client Secret](/docs/0725caf9-f327-41a0-82cd-8f0eca37fe07). Set a reminder for the expiry date.
 :::
 
 #### Copy the enterprise application object ID
@@ -212,8 +212,8 @@ The secret stops working when it expires. Before then, create a new secret and u
 
 ![Enterprise application](../../static/img/docs/415d205d-a94d-466d-b6f5-9465329aa9a4/image7.webp)
 
-:::note  
-ImmyBot needs the Object ID of the enterprise application. The Object ID shown on the app registration page and the Application (client) ID don't work.  
+:::note
+ImmyBot needs the Object ID of the enterprise application. The Object ID shown on the app registration page and the Application (client) ID don't work.
 :::
 
 #### Add the application to ImmyBot as an admin user
@@ -243,7 +243,7 @@ The [NinjaRMM Field Sync](https://ninjafields.provaltech.com/) portal creates ev
 
 ![NinjaRMM Field Sync](../../static/img/docs/415d205d-a94d-466d-b6f5-9465329aa9a4/image10.webp)
 
-:::note  
+:::note
 **Check the result before moving on.** Confirm that all 10 fields are present and that each tab matches its reference screenshot:
 
 - [System Tab](#system-tab)
@@ -251,7 +251,7 @@ The [NinjaRMM Field Sync](https://ninjafields.provaltech.com/) portal creates ev
 - [Location Tab](#location-tab)
 - [Device Tab](#device-tab)
 
-Each field exists at one level only. A field created at the wrong level, or with inheritance to other levels, can't be read the way the solution expects.  
+Each field exists at one level only. A field created at the wrong level, or with inheritance to other levels, can't be read the way the solution expects.
 :::
 
 #### Option B: Create the Fields Manually
@@ -282,7 +282,9 @@ Set the four credential fields at the system level with the values from Step 1.
 
 ### Step 4: Check the ImmyBot deployments
 
-For each app you'll require, make sure ImmyBot has its software or task and a deployment that targets the devices that need it, by tenant, tag or filter. Every install uses the settings of that deployment, such as license keys and site tokens. Note the exact name ImmyBot shows for each software or task, because the rules use it.
+For each app you'll require, open **Deployments** in ImmyBot and make sure a deployment of its software or task targets the devices that need it, by tenant, tag, filter or computer. A software or task that's only in the ImmyBot **Library** isn't installed, and the app is recorded as failed with the reason `No applicable deployment`.
+
+Every install uses the settings of that deployment, such as license keys and site tokens. Note the exact name ImmyBot shows for each software or task, because the rules use it.
 
 ### Step 5: Create the automations
 
@@ -306,8 +308,8 @@ Add the Autofix compound conditions to the agent policies your Windows servers a
 - [Compound Condition: ImmyBot Required Apps - Install Failure [Windows Servers]](/docs/92075cc4-d2c4-4d04-bef0-3c5fc959e951) (optional)
 - [Compound Condition: ImmyBot Required Apps - Install Failure [Windows Workstations]](/docs/5d907931-3dad-4918-8af5-48437539e765) (optional)
 
-:::note  
-The autofix waits for ImmyBot, up to 30 minutes for each missing app, so a run on a device with several missing apps can take well over an hour.  
+:::note
+The autofix waits for ImmyBot, up to 30 minutes for each missing app, so a run on a device with several missing apps can take well over an hour.
 :::
 
 ### Step 8: Add the required apps
@@ -342,7 +344,11 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 ### Q: What should the ImmyBot name be?
 
-> The name of the software or task exactly as ImmyBot shows it, and it needs a deployment in ImmyBot. When a local and a global item share the name, the local one is used, and when a software and a task share it, the software is used.
+> The name of the software or task exactly as ImmyBot shows it, as plain text without backslashes, for example `Adobe Acrobat/Reader`. Only the app name is a regular expression. When a local and a global item share the name, the local one is used, and when a software and a task share it, the software is used.
+
+### Q: Is the software or task in the ImmyBot Library enough?
+
+> No. It also needs a deployment under **Deployments** in ImmyBot that applies to the device, by tenant, tag, filter or the computer itself. The install uses that deployment's settings, so an app is never installed without the license keys or parameters it needs.
 
 ### Q: How do I remove a system rule for one client?
 
@@ -359,6 +365,12 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 ### Q: Which ImmyBot deployment is used?
 
 > The deployment that ImmyBot picks for the device, the same one it would apply during maintenance. Its settings, such as license keys and site tokens, are used for the install.
+
+### Q: What if an app has several deployments, for example a cross-tenant, a single-tenant and a computer deployment?
+
+> The app is installed once, with the deployment that wins for the device in ImmyBot. A computer or person deployment wins over a single-tenant deployment, which wins over a cross-tenant deployment, so here the computer deployment's version, parameters and license are used. Deployments that target other tenants or other computers are ignored.
+>
+> If the winning deployment uninstalls the app or excludes the device, ImmyBot doesn't install it, and the app is recorded as `Failed` with ImmyBot's reason. The ImmyBot session of the install shows which deployment was used.
 
 ### Q: What happens when no deployment applies to the device?
 
