@@ -8,6 +8,8 @@ description: 'Removes Sophos Endpoint Agent and all related modules from the sys
 tags: ['cleanup', 'security', 'software', 'uninstallation']
 draft: false
 unlisted: false
+last_update:
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -50,7 +52,11 @@ To execute the `component` over a specific machine, follow these steps:
 
 [Uninstall Sophos](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/uninstall-sophos.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2026-03-05
 

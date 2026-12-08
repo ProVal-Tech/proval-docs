@@ -9,7 +9,7 @@ tags: ['datto', 'update', 'patching']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-09-01
+  date: 2026-12-04
 ---
 
 ## Overview  
@@ -54,7 +54,11 @@ To execute the `component` over a specific machine, follow these steps:
 ## Attachments  
 [Hide-Unhide Windows Update](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/hide-unhide-windows-update.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2025-08-13
 

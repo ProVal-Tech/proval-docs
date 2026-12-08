@@ -9,7 +9,7 @@ tags: ['patching', 'windows', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-03-30
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -81,7 +81,11 @@ Additionally, the script provides flexibility to exclude specific KBs by using t
 
 [Install-WindowsUpdates](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-windowsupdates.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2026-03-30
 

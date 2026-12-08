@@ -9,7 +9,7 @@ tags: ['antivirus','security']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-12-04
+  date: 2026-12-04
 ---
 
 ## Overview
@@ -47,7 +47,11 @@ To execute the `component` over a specific machine, follow these steps:
 
 [Uninstall Symantec DCS Antivirus](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/uninstall-symantec-dcs-antivirus.cpt)
 
-## Changelog
+## Changelog  
+
+### 2026-12-04  
+
+- Signed the component 
 
 ### 2025-12-03
 

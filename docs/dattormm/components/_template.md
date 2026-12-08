@@ -46,7 +46,7 @@ last_update:
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/<New GUID>/image1.webp)
 
-For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
 
 ## Sample Run
 
@@ -79,7 +79,9 @@ Expected output:
 
 ## Output
 
-- Activity Log
+- Activity Log  
+   - (Make sure to attach a snapshot of the output)
+
 - Script logs on the device:
   - `C:\ProgramData\_Automation\Script\<Agnostic Script Name>\<Agnostic Script Name>-log.txt`
   - `C:\ProgramData\_Automation\Script\<Agnostic Script Name>\<Agnostic Script Name>-error.txt`
