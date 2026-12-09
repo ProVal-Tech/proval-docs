@@ -18,6 +18,8 @@ This solution collects Volume Shadow Copy statistics from Windows servers and wo
 
 Use it to confirm that shadow copies are being created, to see how far back the restore points go, and to find drives whose shadow storage is close to its limit. It is the NinjaOne version of the ConnectWise Automate solution [Windows - Shadow Copy - Statistics](/docs/f6f9a30f-1310-4f65-8daa-3609e9f8510f).
 
+**Platform:** `NinjaRMM`
+
 ## How It Works
 
 **Collect:** Two automations run on Windows devices:
