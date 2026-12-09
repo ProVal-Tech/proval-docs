@@ -67,11 +67,11 @@ Values used in the [WYSIWYG Custom Field Report - Organization and Global KB](/d
 | Report Scope | All Organizations and Global |
 | Organization KB Article Name | Shadow Copy Audit |
 | Organization KB Folder Name | Dataviews/Shadow Copy |
-| Organization Additional Columns | |
+| Organization Additional Columns | Location, Device, LastContact, OS |
 | Organization Exclude Columns | |
 | Global KB Article Name | Shadow Copy Audit |
 | Global KB Folder Name | Dataviews/Shadow Copy |
-| Global Additional Columns | |
+| Global Additional Columns | Organization, Location, Device, LastContact, OS |
 | Global Exclude Columns | |
 | Local Folder Name | Shadow Copy |
 | Local File Name | Shadow Copy Audit |
@@ -80,7 +80,7 @@ Values used in the [WYSIWYG Custom Field Report - Organization and Global KB](/d
 | Multipart | True |
 | Instance Url | The NinjaOne instance of the partner, for example us2.ninjarmm.com |
 
-![Report Settings](../../../static/img/docs/shadow-copy-audit/image.png)
+![Report Setting](../../../static/img/docs/e3bebe91-2998-430b-ba38-5ea55ca2fad7/image-4.webp)
 
 ## Dependencies
 
@@ -91,17 +91,17 @@ Values used in the [WYSIWYG Custom Field Report - Organization and Global KB](/d
 
 ## Global Article Sample Screenshot
 
-![Global Article](../../../static/img/docs/shadow-copy-audit/image-2.png)
+![Global Article](../../../static/img/docs/e3bebe91-2998-430b-ba38-5ea55ca2fad7/image-5.webp)
 
 ## Organization Article Sample Screenshot
 
-![Organization Article](../../../static/img/docs/shadow-copy-audit/image-1.png)
+![Organization Article](../../../static/img/docs/e3bebe91-2998-430b-ba38-5ea55ca2fad7/image-6.webp)
 
 ## CSV Folder Sample Screenshot
 
 The global CSV file, and the `Organization_Level_Reports` folder with one CSV file per organization.
 
-![CSV Folder](../../../static/img/docs/shadow-copy-audit/image-3.png)
+![CSV Folder](../../../static/img/docs/e3bebe91-2998-430b-ba38-5ea55ca2fad7/image-3.webp)
 
 ## Changelog
 
