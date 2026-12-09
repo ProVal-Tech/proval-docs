@@ -20,7 +20,7 @@ Select the Windows endpoints of the company on which the ConnectSecure agent sho
 
 | Name | Description | Level | Type | Option Type | Options | Help Text | Default Value | Editable |
 | ---- | ----------- | ----- | ---- | ----------- | ------- | --------- | ------------- | -------- |
-| cPVAL_ConnectSecure_Deployment | Select the Windows endpoints of the company on which the ConnectSecure agent should be deployed automatically. | Company | Dropdown | String | `Disabled`, `Windows Workstations and Servers`, `Windows Workstations`, `Windows Servers` | Select the Windows endpoints on which the ConnectSecure agent should be deployed.<br />`Windows Workstations and Servers` : Deploys on all Windows workstations and servers of the company.<br />`Windows Workstations` : Deploys on Windows workstations only.<br />`Windows Servers` : Deploys on Windows servers only.<br />`Disabled` : Disables the deployment. | `Disabled` | `Yes` |
+| cPVAL_ConnectSecure_Deployment | Select the Windows endpoints of the company on which the ConnectSecure agent should be deployed automatically. | Company | Dropdown | String | `Disabled`, `Windows Workstations and Servers`, `Windows Workstations Only`, `Windows Servers Only` | Select the Windows endpoints on which the ConnectSecure agent should be deployed.<br />`Windows Workstations and Servers` : Deploys on all Windows workstations and servers of the company.<br />`Windows Workstations` : Deploys on Windows workstations only.<br />`Windows Servers` : Deploys on Windows servers only.<br />`Disabled` : Disables the deployment. | `Disabled` | `Yes` |
 
 ## Dependencies
 
@@ -29,7 +29,7 @@ Select the Windows endpoints of the company on which the ConnectSecure agent sho
 
 ## Completed Custom Field
 
-![Image](../../../static/img/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d/image.webp)
+![Image](../../../static/img/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d/image-1.webp)
 
 ## Changelog
 

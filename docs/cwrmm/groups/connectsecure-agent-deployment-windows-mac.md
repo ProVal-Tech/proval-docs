@@ -47,26 +47,29 @@ The group is defined by the following **criteria blocks**, joined by an **OR**. 
 
 | Block | Criteria Name | Operator | Value(s) |
 | ----- | ------------- | -------- | -------- |
-| 1 | cPVAL_ConnectSecure_Deployment | Contains any of | `Windows Workstations and Servers`, `Windows Workstations` |
+| 1 | cPVAL_ConnectSecure_Deployment | Contains any of | `Windows Workstations and Servers`, `Windows Workstations Only` |
 | 1 | cPVAL_ConnectSecure_Exclude_Site | Equal | `False` |
 | 1 | cPVAL_ConnectSecure_Exclude_Comp | Equal | `False` |
 | 1 | OS Type | Contains any of | `Windows` |
 | 1 | Endpoint Type | Not Equal | `Server` |
-| 1 | Installed Software Name | Does Not Contain any of | `ConnectSecure`, `CyberCNS` |
-| 2 | cPVAL_ConnectSecure_Deployment | Contains any of | `Windows Workstations and Servers`, `Windows Servers` |
+| 1 | Installed Software Name | Does Not Contain any of | `ConnectSecure` |
+| 1 | Installed Software Name | Does Not Contain any of | `CyberCNS` |
+| 2 | cPVAL_ConnectSecure_Deployment | Contains any of | `Windows Workstations and Servers`, `Windows Servers Only` |
 | 2 | cPVAL_ConnectSecure_Exclude_Site | Equal | `False` |
 | 2 | cPVAL_ConnectSecure_Exclude_Comp | Equal | `False` |
 | 2 | OS Type | Contains any of | `Windows` |
 | 2 | Endpoint Type | Equal | `Server` |
-| 2 | Installed Software Name | Does Not Contain any of | `ConnectSecure`, `CyberCNS` |
+| 2 | Installed Software Name | Does Not Contain any of | `ConnectSecure` |
+| 2 | Installed Software Name | Does Not Contain any of | `CyberCNS` |
 | 3 | cPVAL_ConnectSecure_Deploy_Mac | Equal | `True` |
 | 3 | cPVAL_ConnectSecure_Exclude_Site | Equal | `False` |
 | 3 | cPVAL_ConnectSecure_Exclude_Comp | Equal | `False` |
 | 3 | OS Type | Equal | `Darwin` |
-| 3 | Service Display Name | Does Not Contain any of | `cybercns`, `CyberCNS` |
+| 3 | Service Display Name | Does Not Contain any of | `cybercns` |
+| 3 | Service Display Name | Does Not Contain any of | `CyberCNS` |
 
-- **Block 1:** Targets Windows workstations whose company has [cPVAL_ConnectSecure_Deployment](/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d) set to `Windows Workstations and Servers` or `Windows Workstations`, provided that deployment is not excluded at the site level ([cPVAL_ConnectSecure_Exclude_Site](/docs/d3011b27-4a78-4aab-a4ff-e1b7d66baca7)) or the endpoint level ([cPVAL_ConnectSecure_Exclude_Comp](/docs/8977074d-aa7b-4498-9a23-350023b74365)), and the ConnectSecure agent is not installed.  
-- **Block 2:** Targets Windows servers whose company has [cPVAL_ConnectSecure_Deployment](/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d) set to `Windows Workstations and Servers` or `Windows Servers`, provided that deployment is not excluded at the site level or the endpoint level, and the ConnectSecure agent is not installed.  
+- **Block 1:** Targets Windows workstations whose company has [cPVAL_ConnectSecure_Deployment](/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d) set to `Windows Workstations and Servers` or `Windows Workstations Only`, provided that deployment is not excluded at the site level ([cPVAL_ConnectSecure_Exclude_Site](/docs/d3011b27-4a78-4aab-a4ff-e1b7d66baca7)) or the endpoint level ([cPVAL_ConnectSecure_Exclude_Comp](/docs/8977074d-aa7b-4498-9a23-350023b74365)), and the ConnectSecure agent is not installed.  
+- **Block 2:** Targets Windows servers whose company has [cPVAL_ConnectSecure_Deployment](/docs/41217fff-ae20-40e1-8c35-f0dc86aa740d) set to `Windows Workstations and Servers` or `Windows Servers Only`, provided that deployment is not excluded at the site level or the endpoint level, and the ConnectSecure agent is not installed.  
 - **Block 3:** Targets macOS machines whose company has [cPVAL_ConnectSecure_Deploy_Mac](/docs/23cc7dc9-453b-45f4-acca-3e8c9cbe7c2a) flagged, provided that deployment is not excluded at the site level or the endpoint level, and no ConnectSecure agent service is detected.  
 
 **Logic:**  
@@ -77,8 +80,8 @@ A machine matches the group if it meets **ALL** criteria in **Block 1**, **OR** 
 | Company setting | Windows Workstations | Windows Servers | macOS |
 | --------------- | -------------------- | --------------- | ----- |
 | cPVAL_ConnectSecure_Deployment = `Windows Workstations and Servers` | Included | Included | Per Deploy_Mac flag |
-| cPVAL_ConnectSecure_Deployment = `Windows Workstations` | Included | Not included | Per Deploy_Mac flag |
-| cPVAL_ConnectSecure_Deployment = `Windows Servers` | Not included | Included | Per Deploy_Mac flag |
+| cPVAL_ConnectSecure_Deployment = `Windows Workstations Only` | Included | Not included | Per Deploy_Mac flag |
+| cPVAL_ConnectSecure_Deployment = `Windows Servers Only` | Not included | Included | Per Deploy_Mac flag |
 | cPVAL_ConnectSecure_Deployment = `Disabled` or not set | Not included | Not included | Per Deploy_Mac flag |
 | cPVAL_ConnectSecure_Deploy_Mac = `Yes` | No effect | No effect | Included |
 | cPVAL_ConnectSecure_Deploy_Mac = `No` | No effect | No effect | Not included |
