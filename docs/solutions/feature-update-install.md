@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'monitoring', 'automation']
 description: 'This document outlines the procedures for executing, overseeing, and monitoring Windows 10 and 11 Feature Pack updates through ConnectWise RMM. It includes associated content, implementation steps, and FAQs to assist users in managing feature updates effectively.'
 tags: ['update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -70,6 +70,10 @@ This document provides details on the contents and the procedure for executing, 
 **A:** Certainly, to confine the solution to Windows 10, the individual creating the solution should ensure that the associated groups are limited to Windows 10 only or exclude Windows 11 from the groups.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

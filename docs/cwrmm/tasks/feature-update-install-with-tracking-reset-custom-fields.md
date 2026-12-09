@@ -7,7 +7,7 @@ keywords: ['feature', 'update', 'install', 'custom', 'fields', 'reset', 'trackin
 description: 'This document provides a comprehensive guide on resetting custom fields for Windows 10 and Windows 11 computers after a successful feature update installation. It includes sample runs, dependencies, script creation, and deployment instructions to ensure proper automation and monitoring.'
 tags: ['patching', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -128,6 +128,10 @@ Click the `Save` button to save the task.
 ## Output
 
 - Custom Field
+
+### 2026-12-07
+
+- Deprecated
 
 ## Changelog
 

@@ -9,7 +9,7 @@ tags: ['windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-08-26
+  date: 2026-12-07
 ---
 
 ## Summary
@@ -23,7 +23,7 @@ Verify if a Windows 10/11 PC is compatible with Windows 11 upgrade.
 
 ## Dependencies
 
-- [Device Group - Upgrade Enabled Windows 11 Compatible Machines](/docs/9c422249-e949-4bcd-83ea-2c91b8365a96)  
+- [Custom Field - Endpoint - Windows 11 Compatible](/docs/99719e54-ce8f-4b76-93f4-cc832a3b88cf)  
 - [Custom Field - Endpoint - Windows 11 incompatible](/docs/7894870c-b7e8-44e0-806c-c948f151fc49)  
 - [Device Group - Windows 10 Machines](/docs/8d5c2d6a-5bb8-4720-bd11-4fa7396fbf7a)  
 - [Device Group - Windows 11 machines](/docs/a3cdc948-d650-413e-8c02-3b549403f88f)
@@ -196,6 +196,10 @@ It is suggested to run the Task once per month against [Windows 10 Machines](/do
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Removed the deprecated Upgrade Enabled Windows 11 Compatible Machines group from the dependencies, and added the Windows 11 Compatible custom field that the task sets.
 
 ### 2025-06-30
 

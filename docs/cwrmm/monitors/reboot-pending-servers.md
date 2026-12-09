@@ -7,7 +7,7 @@ keywords: ['monitor', 'ticket', 'reboot', 'windows', 'servers']
 description: 'This document provides a detailed guide on creating a monitor that generates tickets for Windows servers with pending reboots. It covers the implementation process, dependencies, and configuration steps necessary to ensure proper functionality within the ConnectWise RMM environment.'
 tags: ['ticketing', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---

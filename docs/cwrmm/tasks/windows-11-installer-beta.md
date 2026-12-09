@@ -7,7 +7,7 @@ keywords: ['windows', 'upgrade', 'installer', 'script', 'deployment']
 description: 'This document provides a comprehensive guide on installing Windows 11 on compatible Windows 10 computers using a script that includes options for reboot suppression. It covers requirements, dependencies, task creation, and detailed parameters for execution.'
 tags: ['installation', 'setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-07-22
 ---
@@ -136,6 +136,10 @@ It is suggested to run this task manually for the time being.
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-07-23
 

@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'drive', 'space', 'error']
 description: 'This document provides a detailed guide on categorizing Windows 10 and 11 computers where the Feature Update Install with Tracking script failed due to a Low Drive Space Error. It outlines the necessary criteria and steps for creating a dynamic group to manage these failures effectively.'
 tags: ['update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -52,6 +52,10 @@ Click the `Save` button to save the group.
 ![Image](../../../static/img/docs/f7cf60a6-9107-4188-9993-41ed9ed243d1/image_10.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

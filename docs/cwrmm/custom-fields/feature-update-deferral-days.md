@@ -7,7 +7,7 @@ keywords: ['windows-11', 'feature-update', 'feature-update-deferral', 'defer-fea
 description: 'The currently active number of days Windows feature updates are deferred on this specific endpoint. A value of 0 indicates the deferral policy is currently disabled or unconfigured.'
 tags: ['windows', 'patching', 'registry']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2026-03-11
 ---
@@ -35,6 +35,10 @@ The currently active number of days Windows feature updates are deferred on this
 ![Image1](../../../static/img/docs/c3d64c06-6c83-4d50-b0aa-71ae018d4c22/image1.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2026-03-11
 

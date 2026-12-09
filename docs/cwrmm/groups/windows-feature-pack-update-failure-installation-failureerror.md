@@ -7,7 +7,7 @@ keywords: ['windows', 'feature', 'update', 'failure', 'tracking', 'os', 'build',
 description: 'This document provides a detailed guide on how to categorize Windows 10 and 11 computers where the Feature Update Install with Tracking script has failed. It outlines the criteria for selection and the steps to create a group based on installation failures.'
 tags: ['report', 'update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -37,6 +37,10 @@ Click the `Save` button to save the group.
 ![Image 7](../../../static/img/docs/998b5859-608f-4c0c-abd2-75356b272102/image_7.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

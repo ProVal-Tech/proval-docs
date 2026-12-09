@@ -7,7 +7,7 @@ keywords: ['reboot', 'servers', 'windows', 'dynamic', 'group', 'endpoint']
 description: 'This document outlines the configuration and details for the Reboot Pending Servers group within ConnectWise RMM. It specifies the criteria for detecting supported Windows servers that require a reboot and the dependencies necessary for its functionality.'
 tags: ['reboot', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---
@@ -45,6 +45,10 @@ This group contains the server endpoints where a reboot is pending. It detects o
 - The `Exclude reboot` custom field equals `False`.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

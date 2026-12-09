@@ -7,7 +7,7 @@ keywords: ['notifications', 'feature', 'update', 'install', 'reboot', 'pending',
 description: 'This document outlines the steps to create a monitor for notifications regarding computers where the Feature Update Install with Tracking script has completed, but a restart is still pending. It includes dependencies and detailed instructions for setting up the monitor in Alert Management.'
 tags: []
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -56,6 +56,10 @@ Notifications for computers where the `Feature Update Install with Tracking` scr
     ![Step 10](../../../static/img/docs/94a786f8-dfa2-416c-aa3b-e57acbba1cb2/image_10.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

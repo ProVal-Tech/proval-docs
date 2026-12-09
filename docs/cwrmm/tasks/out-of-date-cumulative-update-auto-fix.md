@@ -9,7 +9,7 @@ tags: ['patching', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-14
+  date: 2026-12-07
 ---
 
 ## Summary
@@ -29,7 +29,8 @@ Installs the latest available Cumulative Update on the machines where a CU has n
 - [Custom Field - EndPoint - Out_of_Date_CU_Autofix_Result](/docs/2d24daab-16cb-4b2d-b7e6-0e757b4f2523)
 - [Custom Field - EndPoint - Out_of_Date_CU_Autofix_Date](/docs/044210c4-14ae-4996-ab9f-009290bf05e4)
 - [Device Group - Out of Date CU _ Autofix Required](/docs/7ef49988-2b75-441e-9373-bda734a03ea1)
-- [Custom Fields - Reboot Prompter](/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5)
+- [Custom Field - EndPoint - OP_Enable_Reboot_Prompts](/docs/6bd5c64a-50da-4679-9ab1-dd1b5382fed8)
+- [Solution - Reboot Prompts](/docs/134a5ffb-0162-459f-b261-a1f0824e0863)
 - [Solution - Autofix - Out of Date Cumulative Update](/docs/6a70396e-c7cc-49d4-9a06-620e2bd462e9/)
 
 ## Variables
@@ -472,7 +473,7 @@ Search and select `Set Custom Field` Function.
 ![Image](../../../static/img/docs/5170978d-feb6-455c-8806-20224e27d923/image_90.webp)  
 ![Image](../../../static/img/docs/5170978d-feb6-455c-8806-20224e27d923/image_91.webp)
 
-Search and select `Prompter_RebootPending` in the `Search Custom Field` field and set `True` in the `Value` field and click the `Save` button.  
+Search and select `OP_Enable_Reboot_Prompts` in the `Search Custom Field` field and set `Enable` in the `Value` field and click the `Save` button.  
 ![Image](../../../static/img/docs/5170978d-feb6-455c-8806-20224e27d923/image_92.webp)  
 ![Image](../../../static/img/docs/5170978d-feb6-455c-8806-20224e27d923/image_94.webp)
 
@@ -485,9 +486,6 @@ Click the `Save` button at the top-right corner of the screen to save the script
 ## Completed Script
 
 ![Completed Script 1](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_65.webp)  
-![Completed Script 2](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_66.webp)  
-![Completed Script 3](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_67.webp)  
-![Completed Script 4](../../../static/img/docs/1d9dbd69-f735-4129-8c9d-e72430313371/image_68.webp)  
 
 ## Deployment
 
@@ -524,6 +522,10 @@ It is suggested to run the Task once per week against the [Out of Date CU _ Auto
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Replaced the Reboot Prompter custom field `Prompter_RebootPending` with `OP_Enable_Reboot_Prompts` from the Reboot Prompts solution at Row 7d(v){2}. Reboot Prompter is deprecated.
 
 ### 2026-09-14
 

@@ -7,7 +7,7 @@ keywords: ['reboot', 'prompt', 'automation', 'ticket', 'monitoring', 'dynamic', 
 description: 'This document outlines the Reboot Prompter Solution designed to send reboot prompts to users on workstations, enforce automatic reboots after a specified number of attempts, and generate tickets for servers with pending reboots. It includes both automatic and manual reboot features to ensure OS patching stability.'
 tags: ['reboot', 'setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---
@@ -61,6 +61,10 @@ The script popup screenshot:
 ![Screenshot](../../static/img/docs/7876f32c-a5ec-4b58-9f7e-b60b710e19d5/image_69.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

@@ -7,7 +7,7 @@ keywords: ['windows', 'installation', 'upgrade', 'policy', 'device', 'group']
 description: 'This document provides a step-by-step guide to enable the installation of Windows 11 on compatible Windows 10 computers through the ConnectWise RMM platform. It includes necessary dependencies, package creation instructions, and how to assign policies to device groups.'
 tags: ['setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -61,6 +61,10 @@ Enable Windows 11 installation for compatible Windows 10 computers.
 ![](../../../static/img/docs/27f8240b-603a-4af2-b9d9-480a560f8747/image_13.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

@@ -7,7 +7,7 @@ keywords: ['custom', 'field', 'exclude', 'windows', 'upgrade']
 description: 'This document explains how to mark a custom field to exclude the endpoints of a site from the Windows 10 to 11 upgrade process. It provides details on the field name, type, default value, and editable status, along with screenshots for better understanding.'
 tags: ['setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -28,6 +28,10 @@ Mark this custom field to exclude the endpoints of this site from the Windows 10
 ![Screenshot 2](../../../static/img/docs/bb84e821-38c5-4b39-ad4c-894eef47bf79/image_2.webp)
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

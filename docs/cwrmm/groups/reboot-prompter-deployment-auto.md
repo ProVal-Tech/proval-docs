@@ -7,7 +7,7 @@ keywords: ['dynamic', 'group', 'check', 'agent', 'custom', 'field', 'windows', '
 description: 'This document outlines the process for creating a dynamic group that detects agents with the custom field Auto_RebootPendingCheck checked, ensuring that the agents are available for the group and managed by the Reboot Pending Check Automation task.'
 tags: ['reboot', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---
@@ -48,6 +48,10 @@ This dynamic group depends on the endpoint custom field `Auto_RebootPendingCheck
    - `Exclude Reboot` custom field equals `False`.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

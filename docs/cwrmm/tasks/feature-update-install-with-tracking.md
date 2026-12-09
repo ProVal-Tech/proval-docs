@@ -7,7 +7,7 @@ keywords: ['feature', 'update', 'install', 'tracking', 'windows', 'upgrade']
 description: 'This document provides a comprehensive guide on how to create a script for installing the latest Windows feature updates while tracking the installation attempts and handling potential errors. It covers parameters, dependencies, and the step-by-step process to implement the script effectively.'
 tags: ['installation', 'patching', 'update', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -783,6 +783,10 @@ The `Suspend` option can be used to `suspend/stop` the schedule.
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

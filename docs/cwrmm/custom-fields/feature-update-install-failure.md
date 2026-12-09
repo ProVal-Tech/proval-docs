@@ -7,7 +7,7 @@ keywords: ['feature', 'update', 'install', 'tracking', 'failure', 'custom', 'fie
 description: 'This document explains how to create a custom field for tracking the reasons for failure during the installation of the latest feature update for Windows 10/11. It includes details on field configuration and usage.'
 tags: ['setup', 'software', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -29,6 +29,10 @@ The `Feature Update Install With Tracking` task utilizes this custom field to st
 **Editable:** Yes
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

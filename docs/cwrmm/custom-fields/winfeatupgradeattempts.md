@@ -7,7 +7,7 @@ keywords: ['windows', 'upgrade', 'tracking', 'feature', 'endpoint']
 description: 'This document provides a guide on creating a custom field to track the number of attempts a Windows 10/11 device has made to install a feature upgrade using the Feature Update Install With Tracking task. The default value for this custom field is set to 0.'
 tags: ['setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---
@@ -32,6 +32,10 @@ This document will keep a record of how many times a Windows 10/11 device has at
 **Editable:** Yes
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

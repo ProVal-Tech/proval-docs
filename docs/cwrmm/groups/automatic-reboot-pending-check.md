@@ -7,7 +7,7 @@ keywords: ['reboot', 'automation', 'custom', 'dynamic', 'group']
 description: 'This document outlines the setup and dependencies for the Automatic Reboot Pending Check task in ConnectWise RMM. It explains how to create a dynamic group that schedules the task based on the custom field Auto_RebootPendingCheck, ensuring efficient management of reboot automation.'
 tags: ['windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-08-18
 ---
@@ -44,6 +44,10 @@ This group is designed to schedule the task 'Automatic Reboot Pending Check' to 
    - The `OS` contains any of `Windows 10`, `Windows 11`, `Windows 2016 Server`, `Windows 2019 Server`, and `Windows 2022 Server`.
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-04-10
 

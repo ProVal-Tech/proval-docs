@@ -7,7 +7,7 @@ keywords: ['reboot', 'check', 'automation', 'custom', 'field', 'dynamic', 'group
 description: 'This document outlines the steps to implement an automation task that detects reboot pending status on endpoints and updates a custom field in ConnectWise RMM. The task ensures that devices are properly categorized for reboot management, enhancing system reliability and performance.'
 tags: ['reboot']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-10-30
 ---
@@ -150,6 +150,10 @@ The task will start appearing in the Scheduled Tasks.
 - Task log
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2025-10-30
 

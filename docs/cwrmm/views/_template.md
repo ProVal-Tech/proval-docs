@@ -9,12 +9,12 @@ tags: []
 draft: true
 unlisted: false
 last_update:
-  date: 2025-08-01
+  date: 2026-12-07
 ---
 
 ## Summary
 
->**Note:** Views are user-specific and cannot be shared. Each user must create their own view.
+>**Note:** Create the view once and share it with **Everyone**, so every technician can select it under **Shared Views** without creating their own.
 
 ## Details
 
@@ -25,37 +25,59 @@ last_update:
 
 ## View Setup Path
 
-- **Tasks Path:** `ENDPOINTS` ➞ `Devices (Preview)`  
+- **View Path:** `ENDPOINTS` ➞ `Devices`
+- **Action:** Open the view list next to the search bar (it shows `System Default` until another view is selected), then click `Create new view`.
+
+![Image1](../../../static/img/docs/<GUID>/image1.webp)
 
 ## View Creation
 
-### Instructions
+### Name and Description
 
-[Devices (Preview) Page - Custom View](https://docs.connectwise.com/ConnectWise_RMM/Devices_Page/Devices_(Preview)_Page/Devices_(Preview)_Page_-_Custom_View)
+- **Page View Name:** `Name of the View`
+- **Make default:** `Checked or Unchecked`
+- **Description:** `Description of the view, up to 100 characters`
 
-### View Name
+### Settings
 
-- `Name of the View`
+| Setting | Value |
+| ------- | ----- |
+| Row Density | `Comfortable or Standard or Compact` |
+| Items Per Page | `Number of items per page` |
+| Sorting Default: Column | `Column Name` |
+| Sorting Default: Sort Order | `Ascending or Descending` |
+| Auto Refresh: Refresh Rate | `Not Set or Refresh Interval` |
 
-### Row Density
-
-- `Comfortable or Standard or Compact`
+![Image2](../../../static/img/docs/<GUID>/image2.webp)
 
 ### Columns
 
-- Column 1
-- Column 2
+The view starts with the default columns selected. Clear every selected column that isn't in the list below, then search for and select the remaining ones. Drag the selected columns into this order:
 
-### Filters
+1. Column 1
+2. Column 2
+
+![Image3](../../../static/img/docs/<GUID>/image3.webp)
+
+### Conditions
+
+Click `Add filter` and add the following conditions:
 
 | Columns | Operator | Value |
 | ------- | -------- | ----- |
 
-### Sort
+![Image4](../../../static/img/docs/<GUID>/image4.webp)
 
-| Columns | Value |
-| ------- | ----- |
+### Shared With
+
+- **Shared with:** `Only Me or Everyone`
+
+![Image5](../../../static/img/docs/<GUID>/image5.webp)
+
+Click `Save View` to save the view.
 
 ## Completed Screenshot
+
+![Image6](../../../static/img/docs/<GUID>/image6.webp)
 
 ## Changelog

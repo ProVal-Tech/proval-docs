@@ -7,7 +7,7 @@ keywords: ['reboot', 'prompter', 'windows', 'script', 'automation']
 description: 'This document provides a comprehensive guide on implementing a Reboot Prompter script that prompts users to reboot their systems. It includes step-by-step instructions for setting up the script, managing dependencies, and scheduling tasks in ConnectWise RMM to ensure timely prompts for system reboots.'
 tags: ['setup', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2026-03-23
 ---
@@ -429,6 +429,10 @@ It is suggested to schedule the Task to the groups [CW RMM - Dynamic Group - Reb
 - Custom Field
 
 ## Changelog
+
+### 2026-12-07
+
+- Deprecated
 
 ### 2026-03-23
 
