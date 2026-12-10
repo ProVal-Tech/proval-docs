@@ -9,7 +9,7 @@ tags: ['auditing', 'custom-fields', 'report', 'knowledge-base', 'smb']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-23
+  date: 2026-12-10
 ---
 
 ## Overview
@@ -52,6 +52,10 @@ Schedule the automation on Windows devices with Run As set to System. The automa
 - Custom Field: [cPVAL SMB Share Details](/docs/751a00ed-8de0-4146-8722-75629788411b)
 
 ## Changelog
+
+### 2026-12-10
+
+- Fixed typographical error
 
 ### 2026-10-23
 

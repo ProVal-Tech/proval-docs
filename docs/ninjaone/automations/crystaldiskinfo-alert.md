@@ -9,7 +9,7 @@ tags: ['performance', 'report', 'software', 'hardware']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-06
+  date: 2026-12-10
 ---
 
 ## Overview
@@ -52,6 +52,10 @@ This script does not accept any runtime parameters. It relies entirely on readin
 - **Exit Code:** Returns `1` when a ticket is required, and `0` when no ticket is needed or if a read error occurs.
 
 ## Changelog
+
+### 2026-12-10
+
+- Fixed the agnostic script implementation.
 
 ### 2026-08-06
 
