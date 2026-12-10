@@ -93,11 +93,11 @@ Values used in the [WYSIWYG Custom Field Report - Organization and Global KB](/d
 
 ## Global Article Sample Screenshot
 
-![Global Article](../../../static/img/docs/f10bfe10-b26c-4831-b8bf-788a358b797c/image-5.webp)
+![Global Article](../../../static/img/docs/f10bfe10-b26c-4831-b8bf-788a358b797c/image-1.webp)
 
 ## Organization Article Sample Screenshot
 
-![Organization Article](../../../static/img/docs/f10bfe10-b26c-4831-b8bf-788a358b797c/image-6.webp)
+![Organization Article](../../../static/img/docs/f10bfe10-b26c-4831-b8bf-788a358b797c/image.webp)
 
 ## CSV Folder Sample Screenshot
 
