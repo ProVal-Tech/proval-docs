@@ -9,7 +9,7 @@ tags: ['windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-22
+  date: 2026-12-10
 ---
 
 ## Overview
@@ -46,6 +46,10 @@ This Script audits all certificates in the local machine's personal certificate 
 - Custom Field
 
 ## Changelog
+
+### 2026-12-10
+
+- Updated self signature validation logic
 
 ### 2026-07-22
 
