@@ -9,7 +9,7 @@ tags: ['performance', 'report', 'software', 'hardware']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-06
+  date: 2026-12-10
 ---
 
 ## Overview
@@ -74,6 +74,10 @@ Instead of hardcoding defaults, the script relies on NinjaRMM Script Variables a
 - **Custom Fields:** Updates all associated CrystalDiskInfo custom fields on the device record.
 
 ## Changelog
+
+### 2026-12-10
+
+- Fixed the agnostic script implementation.
 
 ### 2026-08-06
 

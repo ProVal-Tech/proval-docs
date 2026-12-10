@@ -9,7 +9,7 @@ tags: ['auditing', 'custom-fields', 'report', 'knowledge-base', 'smb']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-23
+  date: 2026-12-10
 ---
 
 ## Summary
@@ -20,7 +20,7 @@ Displays SMB share audit data in HTML format for easy viewing.
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| `cPVAL SMB Share Details` | `cpvalSmbShareDetailss` | `HTML table` | `Organization`, `Location`, `Device`, `System` | `WYSIWYG` | `False` | - | - | `Yes` | SMB Shares Audit |
+| `cPVAL SMB Share Details` | `cpvalSmbShareDetails` | `HTML table` | `Organization`, `Location`, `Device`, `System` | `WYSIWYG` | `False` | - | - | `No` | SMB Shares Audit |
 
 ## Dependencies
 
@@ -36,6 +36,10 @@ Displays SMB share audit data in HTML format for easy viewing.
 ![Image1](../../../static/img/docs/751a00ed-8de0-4146-8722-75629788411b/custom-field.webp)
 
 ## Changelog
+
+### 2026-12-10
+
+- Fixed typographical error
 
 ### 2026-10-23
 
