@@ -30,9 +30,6 @@ The field holds a table with one row per volume that has at least one shadow cop
 
 | Column | Description |
 | ------ | ----------- |
-| Organization | The NinjaOne organization of the device. |
-| Location | The NinjaOne location of the device. |
-| Device | The computer name. |
 | Drive | The volume that holds the shadow copies, for example `C:`. A mount point shows its path in capitals, for example `D:\MOUNT`. A volume with no drive letter or mount path shows its volume GUID path. On a status row, this column holds the message. |
 | SizeGB | The total size of the drive in GB, rounded to two decimals. `N/A` for a volume without a drive letter. |
 | FreeSpaceGB | The free space on the drive in GB, rounded to two decimals. `N/A` for a volume without a drive letter. |
@@ -58,7 +55,7 @@ When the field cannot list any volume, it shows a single status row instead:
 
 ## Sample Screenshot
 
-![Image](../../../static/img/docs/016b96aa-2868-4565-bf2d-a3b9802b6a0e/image.webp)
+![Image](../../../static/img/docs/016b96aa-2868-4565-bf2d-a3b9802b6a0e/image-1.webp)
 
 ## Changelog
 

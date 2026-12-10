@@ -30,9 +30,6 @@ The field holds a table with one row per local fixed drive that has shadow stora
 
 | Column | Description |
 | ------ | ----------- |
-| Organization | The NinjaOne organization of the device. |
-| Location | The NinjaOne location of the device. |
-| Device | The computer name. |
 | DriveLetter | The drive letter, for example `C:`. On a status row, this column holds the message. |
 | CapacityGB | The total size of the drive in GB, rounded to two decimals. |
 | FreeSpaceGB | The free space on the drive in GB, rounded to two decimals. |
@@ -60,7 +57,7 @@ When the field cannot list any drive, it shows a single status row instead:
 
 ## Sample Screenshot
 
-![Image](../../../static/img/docs/016b96aa-2868-4565-bf2d-a3b9802b6a0e/image.webp)
+![Image](../../../static/img/docs/016b96aa-2868-4565-bf2d-a3b9802b6a0e/image-1.webp)
 
 ## Changelog
 
