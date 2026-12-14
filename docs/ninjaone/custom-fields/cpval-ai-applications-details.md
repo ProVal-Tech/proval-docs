@@ -6,7 +6,7 @@ title_meta: 'cpval-ai-applications-details'
 keywords: ['ai', 'ai applications', 'custom field', 'multi-line', 'audit', 'copilot', 'browser extensions']
 description: 'Device multi-line custom field that stores the names of the AI applications, AI browser extensions and built-in browser AI features found by the Get - Installed AI Applications automation.'
 tags: ['auditing', 'software', 'custom-fields']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-14
