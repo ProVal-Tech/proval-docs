@@ -14,7 +14,7 @@ last_update:
 
 ## Summary
 
-The cPVAL AI Applications Audit custom field stores the results of the [Get - Installed AI Applications](/docs/a9c4a45f-c174-406d-a369-325f3decc6dc) automation as an HTML table. Each row is one detected AI application, AI command-line tool, AI browser extension or built-in browser AI feature, with its version, publisher, install date, data source and scan time. When nothing is detected, a single row named No AI applications detected is written, so the device still shows when it was last audited. The automation needs Automations set to Read/Write on this field, and API access must be Read Only or Read/Write for the WYSIWYG Custom Field Report - Organization and Global KB automation to read it.
+The cPVAL AI Applications Audit custom field stores the results of the [Get - Installed AI Applications](/docs/a9c4a45f-c174-406d-a369-325f3decc6dc) automation as an HTML table. Each row is one detected AI application, AI command-line tool, AI browser extension or built-in browser AI feature, with its version, publisher, install date, data source and scan time. When nothing is detected, a single row named No AI applications detected is written, so the device still shows when it was last audited. The automation needs Automation set to Read/Write on this field, and API access must be Read Only or Read/Write for the WYSIWYG Custom Field Report - Organization and Global KB automation to read it.
 
 ## Details
 
