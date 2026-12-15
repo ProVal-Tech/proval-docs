@@ -25,20 +25,20 @@ The [Get - Installed AI Applications](/docs/a9c4a45f-c174-406d-a369-325f3decc6dc
 - **Finds installed AI apps** – Checks the programs installed for the whole device and for each user, and Microsoft Store apps, for well-known AI tools such as ChatGPT, Claude, Copilot, Gemini, Ollama, LM Studio and Cursor.
 - **Finds AI command-line tools** – Detects Claude Code, OpenAI Codex, Gemini CLI and similar tools installed for any user, including installs that don't appear in the installed programs list.
 - **Finds AI browser extensions** – Checks every user profile in Google Chrome, Microsoft Edge, Brave, Vivaldi, Opera and Mozilla Firefox, and records the user, browser profile and extension ID for each extension.
-- **Reports built-in browser AI features** – Lists features such as Copilot in Microsoft Edge, Gemini in Chrome, Leo AI in Brave, the AI features in Firefox and Aria in Opera, and shows whether a policy has turned each one off.
+- **Reports built-in browser AI features** – Lists features such as Copilot in Microsoft Edge, Gemini in Chrome, Leo AI in Brave, the AI features in Firefox and Aria in Opera, and, where the browser offers a policy for the feature, shows whether that policy has turned it off.
 - **Finds downloaded AI models** – Reports any Gemini Nano model that Google Chrome has downloaded to a user's profile.
 - **Two views of the results** – A detailed table for review and reporting, and a list of names that is easy to filter and search.
-- **Read-only** – The scan changes nothing on the device. The only changes are the custom field updates.
+- **Changes no settings** – The scan only reads the device. It changes no settings and removes nothing. The only things it adds are its results file and the supporting PowerShell module it needs.
 
 ### Important Caveats & Behavior
 
 - **Built-in browser features show on almost every device** – Microsoft Edge is part of Windows, so Copilot in Microsoft Edge and the on-device AI model in Microsoft Edge are listed on nearly every device. The policy status in the table tells you whether they are turned off. The names list is therefore rarely empty.
 - **Matching is by name** – Software is found by matching its name against a list of AI keywords, so an unrelated program with a matching word can be listed. For example, CrowdStrike Falcon Sensor matches the keyword Falcon. Review the results before acting on them.
-- **Finding AI software does not fail the automation** – The automation shows as failed only when a custom field cannot be updated. Use the cPVAL AI Applications Details field, not the automation result, to find devices with AI software.
+- **Finding AI software does not fail the automation** – The automation shows as failed only when it cannot finish, for example when the supporting module cannot be downloaded, the results file cannot be saved or a custom field cannot be updated. Use the cPVAL AI Applications Details field, not the automation result, to find devices with AI software.
 - **Results appear after the next sync** – NinjaOne updates the custom fields after the device's next sync, usually within a few minutes of the run.
 - **Results are a snapshot** – The fields show what was found at the last run. Schedule the automation so the results stay current.
 - **Very long lists are shortened** – If a device has more results than a field can hold, the last results are left out and a final line says how many are shown. The full list is always kept on the device in `C:\ProgramData\_Automation\Script\Get-InstalledAIApplications\Get-InstalledAIApplications.json`.
-- **Internet access is needed** – Each run downloads a supporting PowerShell module from `contentrepo.net` and the PowerShell Gallery. A device without this access cannot complete the scan.
+- **Internet access is needed** – Each run loads a supporting PowerShell module from `contentrepo.net` and the PowerShell Gallery. A device without this access cannot complete the scan, and the automation shows as failed.
 
 ## How It Works
 
@@ -61,8 +61,8 @@ The [Get - Installed AI Applications](/docs/a9c4a45f-c174-406d-a369-325f3decc6dc
 
 | Name | Level | Type | Purpose |
 |---|---|---|---|
-| [cPVAL AI Applications Audit](/docs/dca4a48c-525c-4ec5-ab92-6587218aed45) | `Device`, `Location`, `Organization`, `System` | `WYSIWYG` | Stores a table of every AI item found on the device, with its version, publisher or policy status, install date, where it was found and when the scan ran. |
-| [cPVAL AI Applications Details](/docs/245b8f39-1a05-468b-bb1f-fe33875fdaa0) | `Device`, `Location`, `Organization`, `System` | `Multi-line` | Stores the names of the AI items found on the device, one per line. Empty when nothing is found. |
+| [cPVAL AI Applications Audit](/docs/dca4a48c-525c-4ec5-ab92-6587218aed45) | `Device` | `WYSIWYG` | Stores a table of every AI item found on the device, with its version, publisher or policy status, install date, where it was found and when the scan ran. |
+| [cPVAL AI Applications Details](/docs/245b8f39-1a05-468b-bb1f-fe33875fdaa0) | `Device` | `Multi-line` | Stores the names of the AI items found on the device, one per line. Empty when nothing is found. |
 
 ### Automation
 
@@ -113,7 +113,11 @@ You'll know it worked when, a few minutes after the run, the device's custom fie
 
 ### Q: Why did the automation fail?
 
-> It fails only when a custom field could not be updated. The activity log shows a FAIL line with the field name and the reason. The most common causes are a field name that doesn't match and Automations not being set to Read/Write.
+> It fails only when it cannot finish. The last lines of the activity log give the reason. The most common causes are:
+>
+> - A custom field could not be updated. The log shows a FAIL line with the field name and the reason, usually a field name that doesn't match or Automations not being set to Read/Write.
+> - The supporting module could not be downloaded, because the device can't reach `contentrepo.net` or the PowerShell Gallery.
+> - The automation is not set to run as System.
 
 ### Q: A program that isn't AI software is listed. Why?
 
@@ -125,7 +129,7 @@ You'll know it worked when, a few minutes after the run, the device's custom fie
 
 ### Q: Does the automation change or remove anything on the device?
 
-> No. It only reads the device. To remove AI software or turn off browser AI features, use your normal software removal process or browser policies.
+> No. It only reads the device, changes no settings and removes nothing. It saves its results file and installs the supporting PowerShell module it needs. To remove AI software or turn off browser AI features, use your normal software removal process or browser policies.
 
 ## Changelog
 

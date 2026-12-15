@@ -20,7 +20,7 @@ The cPVAL AI Applications Details custom field stores the names of the items fou
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL AI Applications Details` | `cpvalAiApplicationsDetails` | Copilot in Microsoft Edge (one name per line) | `Device`, `Location`, `Organization`, `System` | Multi-line | False | -- | -- | True | AI Applications |
+| `cPVAL AI Applications Details` | `cpvalAiApplicationsDetails` | Copilot in Microsoft Edge (one name per line) | `Device` | Multi-line | False | -- | -- | False | AI Applications |
 
 ## Dependencies
 

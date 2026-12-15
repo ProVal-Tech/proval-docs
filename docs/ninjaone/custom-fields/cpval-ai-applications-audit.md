@@ -20,7 +20,7 @@ The cPVAL AI Applications Audit custom field stores the results of the [Get - In
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL AI Applications Audit` | `cpvalAiApplicationsAudit` | `HTML table with the columns AIApplicationName, AIApplicationVersion, AIApplicationPublisher, AIApplicationInstallDate, DataSource and DataCollectionTime` | `Device`, `Location`, `Organization`, `System` | WYSIWYG | False | -- | -- | True | AI Applications |
+| `cPVAL AI Applications Audit` | `cpvalAiApplicationsAudit` | `HTML table with the columns AIApplicationName, AIApplicationVersion, AIApplicationPublisher, AIApplicationInstallDate, DataSource and DataCollectionTime` | `Device` | WYSIWYG | False | -- | -- | False | AI Applications |
 
 ## Dependencies
 
