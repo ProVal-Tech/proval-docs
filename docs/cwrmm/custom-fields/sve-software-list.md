@@ -72,7 +72,7 @@ Install the custom field from the `ProVal - Content` Community, selecting the **
 
 ## Completed Custom Field
 
-![Image](../../../static/img/docs/53ced266-5f55-441f-91d7-7110e46b919d/sve_CWRMM4.webp)
+![Image](../../../static/img/docs/53ced266-5f55-441f-91d7-7110e46b919d/image.webp)
 
 ## Changelog
 
