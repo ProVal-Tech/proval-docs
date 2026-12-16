@@ -9,7 +9,7 @@ tags: ['reboot', 'windows', 'automation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-02
+  date: 2026-12-16
 ---
 
 ## Description
@@ -51,7 +51,7 @@ The script runs under SYSTEM via your RMM platform and manages itself automatica
 | No user logged in + install in progress | Even with `IfNotLoggedIn` enabled, the script defers the reboot if it detects an active installation (Windows Update, MSI, BITS, etc.) and reschedules. |
 | Weekend / Suppress time window active | Prompt is skipped; script reschedules. If `RebootDuringSuppress` is enabled, unattended or forced reboots will bypass this restriction and proceed. A reboot scheduled on the final prompt is exempt. |
 | Prompt fails to display | The prompt is retried automatically (`PromptDisplayRetryCount` extra attempts, `PromptDisplayRetryDelay` seconds apart). Stored state is preserved and no postponement or missed prompt is counted; if every attempt fails, the script reschedules itself for the next interval. |
-| No internet | Script reschedules itself rather than failing; components already on disk are used when the download source is unreachable. |
+| No internet | Script reschedules itself rather than failing. OmniPrompt and SilentLauncher are checked against their published hashes on every run, so when the hashes cannot be read, no prompt is shown and copies already on disk are not used until the check succeeds. |
 | Script already running (tasks exist) | Exits immediately without changes unless `-Force` is used. |
 
 ---
@@ -61,7 +61,7 @@ The script runs under SYSTEM via your RMM platform and manages itself automatica
 - Windows 10 or Windows 11
 - PowerShell 5.0+
 - Administrative context (SYSTEM via RMM recommended)
-- Internet access (to download OmniPrompt, SilentLauncher, and the Strapper module when they are missing; components already on disk are used when the source is unreachable)
+- Internet access to ProVal's File Server on every run, to check OmniPrompt and SilentLauncher against their published hashes and download them when the local copy does not match, and to install the approved version of the Strapper module when the installed version is older
 
 ---
 
@@ -87,8 +87,8 @@ The script runs under SYSTEM via your RMM platform and manages itself automatica
 | `MaxMissedPromptsBeforeForce` | `0` | Int | Number of consecutive skipped prompts (e.g. locked screen) before forcing a reboot without the GUI. `0` disables forcing. The counter resets when a user is active at an unlocked desktop; a prompt that failed to display does not count. |
 | `RebootDuringSuppress` | `False` | Switch | Allows unattended or forced reboots to proceed during suppress windows or weekends. Interactive prompts are still suppressed. |
 | `Force` | `False` | Switch | Reset all stored state and scheduled tasks, restarting the prompt cycle. |
-| `Icon` | *(none)* | String | Path or URL to an icon file for the prompt window. Copied into the prompt's working folder and verified as an image before use. Also used as the taskbar icon with `ShowIconOnTaskbar`. |
-| `HeaderImage` | *(none)* | String | Path or URL to a header image for the prompt window. Copied and verified the same way as `Icon`. |
+| `Icon` | *(none)* | String | Path or URL to an icon file for the prompt window. A relative path such as `.\icon.png` is looked up in the current folder, then in the script's folder. Copied into the prompt's working folder, verified as an image, and copied into the logged-on user's profile before use. An image on ProVal's File Server is checked against its published hash first. Also used as the taskbar icon with `ShowIconOnTaskbar`. |
+| `HeaderImage` | *(none)* | String | Path or URL to a header image for the prompt window. Handled the same way as `Icon`. |
 | `Title` | `Device Reboot Required` | String | Title bar text for all prompt windows. Empty uses the built-in English or Dutch default. |
 | `RegularPromptMessage` | *(see below)* | String | Body text for regular prompts. Supports substitution variables and `\n`. Empty uses the built-in English or Dutch default. |
 | `FinalPromptMessage` | *(see below)* | String | Body text for the final scheduling prompt. Supports substitution variables and `\n`. Empty uses the built-in English or Dutch default. |
@@ -214,7 +214,7 @@ By default, the taskbar button of each prompt shows the OmniPrompt icon. With `-
 
 ![Custom taskbar icon](../../static/img/docs/1ff05046-df36-4692-80a7-36458aa43392/taskbar-custom.webp)
 
-`-StrictDate` and `-ShowIconOnTaskbar` need the current OmniPrompt version, which the script downloads automatically. A device that can't download it shows the calendar and the OmniPrompt icon.
+`-StrictDate` and `-ShowIconOnTaskbar` need the current OmniPrompt version, which the script downloads and verifies automatically. A device that cannot download and verify it shows no prompt, and the script reschedules itself until it can.
 
 ---
 
@@ -433,13 +433,27 @@ By default, the taskbar button of each prompt shows the OmniPrompt icon. With `-
 | OmniPrompt application | `C:\ProgramData\_Automation\App\OmniPrompt\OmniPrompt.exe` |
 | SilentLauncher | `C:\ProgramData\_Automation\App\SilentLauncher\SilentLauncher.exe` (shared with `Invoke-OEMUpdateWithPrompt`; the older copy under `App\OmniPrompt\` is left in place for tasks registered by earlier versions) |
 | Persisted script | `C:\ProgramData\_Automation\Script\Invoke-RebootPrompt\Invoke-RebootWithPrompt.ps1` |
-| Scheduled task (main) | `Scheduled_Task_Invoke-RebootPrompt` |
-| Scheduled task (reschedule) | `Scheduled_Task_Invoke-RebootPrompt_Reschedule` |
-| Scheduled task (reminder) | `Scheduled_Task_Invoke-RebootPrompt_Reminder` |
+| Scheduled task (main, runs as the logged-on user, without elevation) | `Scheduled_Task_Invoke-RebootPrompt` |
+| Scheduled task (reschedule, runs as SYSTEM) | `Scheduled_Task_Invoke-RebootPrompt_Reschedule` |
+| Scheduled task (reminder, runs as the logged-on user, without elevation) | `Scheduled_Task_Invoke-RebootPrompt_Reminder` |
+| Copies used by the prompt, in the logged-on user's profile | `AppData\Local\_Automation\App\OmniPrompt\OmniPrompt.exe`, `AppData\Local\_Automation\App\SilentLauncher\SilentLauncher.exe` |
+| Prompt command, answer and image files, in the logged-on user's profile | `AppData\Local\_Automation\Script\Invoke-RebootPrompt\` |
+
+:::note
+Nothing in `C:\ProgramData\_Automation` is granted to or run by the logged-on user. Before a prompt or reminder is shown, OmniPrompt, SilentLauncher and the prompt images are copied into that user's profile, and the prompt runs from there as that user. No permission is changed or removed either, so permissions an earlier version granted are left in place.
+:::
 
 ---
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- Prompts and reminders now run from copies of OmniPrompt, SilentLauncher and the prompt images in the logged-on user's profile, as that user without elevation. Nothing in `ProgramData` is granted to or run by the user.
+- The script no longer removes Everyone entries or other permissions. Permissions an earlier version granted are left in place.
+- OmniPrompt and SilentLauncher are checked against their published hashes on every run. When the check fails, no prompt is shown and the script reschedules itself; copies already on the device are no longer used.
+- `-Icon` and `-HeaderImage` now accept relative paths, and images on ProVal's File Server are checked against their published hash.
 
 ### 2026-12-02
 

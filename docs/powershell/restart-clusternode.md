@@ -9,7 +9,7 @@ tags: ['cluster', 'hyper-v', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-24
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -410,6 +410,10 @@ If the node rebooted but the post‑reboot restore did not finish (see **Post‑
 - **Per‑VM step** — `Set-VMProcessor -VMName '<VMName>' -CompatibilityForMigrationEnabled $true` for clustered VMs that need it (Environment Setup, Step 9).
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-24
 

@@ -9,7 +9,7 @@ tags: ['office365', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -26,6 +26,10 @@ This command uses the SoftwareLicensingProduct CIM class to gather activation de
 The output is saved to `.\Get-OfficeActivationStatus-log.txt`.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

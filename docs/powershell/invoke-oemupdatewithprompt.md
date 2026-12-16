@@ -9,7 +9,7 @@ tags: ['windows', 'dell', 'lenovo', 'hp', 'notifications', 'drivers', 'bios', 'f
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-23
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -22,7 +22,7 @@ Need a device updated right away instead? `-WithoutPrompt` skips the prompts ent
 
 Every prompt title and message can be replaced with your own wording, the window can be switched between a dark and light theme, and times can be shown on a 24-hour or 12-hour clock. See [Customize the Prompt Text](#customize-the-prompt-text).
 
-While the update installs, an optional on-screen notification keeps the user informed — either repeated at an interval or kept on screen for the whole update. Prompts can also carry your own branding through the `-Icon` and `-HeaderImage` parameters, which accept a web URL, local path, or UNC share and are copied locally before use.
+While the update installs, an optional on-screen notification keeps the user informed — either repeated at an interval or kept on screen for the whole update. Prompts can also carry your own branding through the `-Icon` and `-HeaderImage` parameters, which accept a web URL, local path (relative paths included), or UNC share and are copied locally before use.
 
 ## Requirements
 
@@ -31,9 +31,9 @@ While the update installs, an optional on-screen notification keeps the user inf
 | **Operating System** | Windows 10 or Windows 11 |
 | **PowerShell** | Version 5.1 or later |
 | **Execution Context** | Administrator / SYSTEM (via RMM) |
-| **Internet Access** | Required to download the prompt interface and vendor update tools |
+| **Internet Access** | Required to download the prompt interface, the vendor update tools and the Strapper module from ProVal's File Server. Each download is checked against its published hash |
 
-*Note: All dependencies, including the prompt engine and logging modules, are automatically bootstrapped on the first run.*
+*Note: All dependencies, including the prompt engine and logging modules, are automatically bootstrapped on the first run. The Strapper module is installed at the version approved by ProVal, from ProVal's File Server, not from the PowerShell Gallery.*
 
 ## Dependencies
 
@@ -55,11 +55,12 @@ Understand how the script behaves in production before adding it to your RMM pol
 * **BitLocker Protection:** Always use `-HandleBitLocker` on encrypted devices. This prevents the dreaded BitLocker recovery screen after a firmware update.
 * **User Presence:** By default, prompts only show when a user is actively logged in and unlocked. Use `-IfNotLoggedIn` to push updates to unattended machines, or `-MaxMissedPromptsBeforeForce` to force updates on devices that stay locked for too long.
 * **Business Hours:** Protect user productivity by pairing `-SkipWeekends` with `-SuppressPopupTimeWindows '1800-0900'` to hide prompts during nights and weekends.
-* **Branding:** `-Icon` and `-HeaderImage` accept a web URL, local path, or UNC share. The script copies and verifies them locally, so prompts keep rendering even when the logged-in user cannot reach the original file.
+* **Branding:** `-Icon` and `-HeaderImage` accept a web URL, local path, or UNC share. A relative path such as `.\icon.png` is looked up in the current folder, then in the script's folder. The script stages a verified copy and copies it into the signed-in user's profile before each prompt, so prompts keep rendering even when the logged-in user cannot reach the original file. An image on ProVal's File Server is checked against its published hash first and is not used when the check fails.
 * **Clock Format:** Prompts use a 24-hour clock by default. Pass `-TimeFormat 12Hour` for AM/PM times, or `-TimeFormat Auto` to follow each user's Windows short-time setting. Log files always use the 24-hour clock.
 * **Prompt Hiccups:** A prompt that fails to display — the task never reached the prompt app, or its output was unreadable — is retried automatically and never counts against the user's postponements. If every attempt fails, the script quietly tries again on the next interval.
 * **Restarting the Cycle:** If a policy reapplies or you need to reset a stuck device, use the `-Force` parameter to wipe existing tasks and start the prompt cycle from zero.
-* **Offline Devices:** The script requires internet access to fetch update tools. If a device is offline, it quietly reschedules itself until a connection is restored.
+* **Offline Devices:** The script requires internet access to fetch update tools and check them against their published hashes. If a device is offline, or a tool cannot be verified, it quietly reschedules itself until it can. Copies already on the device are not used without that check.
+* **User Permissions:** Nothing in `C:\ProgramData\_Automation` is granted to or run by the signed-in user. Before each prompt, OmniPrompt, SilentLauncher and the prompt images are copied into the user's profile, and the prompt tasks run those copies as that user, without elevation. The script only closes its own prompts, so prompts shown by other scripts are left open.
 * **Laptops:** On laptops, notebooks, and tablets the built-in prompts — including the optional in-progress notice — automatically ask the user to connect to power. A firmware update that loses power partway through can leave a device unable to boot. Desktops do not see this line.
 
 ## Deployment Examples
@@ -352,8 +353,8 @@ On `WKS-014`, with two prompts remaining and a four-hour interval, the user sees
 | `Force` | `Recreate` | `False` | Clears active tasks and restarts the prompt cycle from zero. |
 | `WithoutPrompt` | `NoPrompt` | `False` | Skips every prompt and runs the update immediately, cancelling any prompt cycle in progress. Overrides all prompt, suppression, and scheduling parameters. |
 | `UsePsWindowsUpdate` | `WindowsUpdate` | `False` | Uses generic Windows updates instead of OEM-specific vendor tools. |
-| `Icon` | `IconUrl`, `IconPath` | | Web URL, local, or UNC path for the prompt window icon. Copied locally and verified before use. |
-| `HeaderImage` | `HeaderUrl`, `HeaderPath` | | Web URL, local, or UNC path for the prompt window header banner. Copied locally and verified before use. |
+| `Icon` | `IconUrl`, `IconPath` | | Web URL, local (relative paths included), or UNC path for the prompt window icon. Copied locally, verified, and copied into the signed-in user's profile before use. |
+| `HeaderImage` | `HeaderUrl`, `HeaderPath` | | Web URL, local (relative paths included), or UNC path for the prompt window header banner. Handled the same way as `Icon`. |
 | `HandleBitLocker` | `BitLocker` | `False` | Suspends BitLocker for one reboot to prevent recovery key prompts. |
 | `OEMScriptParametersOverride`| `Override` | | Passes custom arguments directly to the underlying vendor update script. |
 | `Title` | `StandardTitle` | | Title for the regular and final prompts. Empty uses the built-in title. |
@@ -387,12 +388,23 @@ Logs are automatically generated in the script's working directory.
 
 ### Scheduled Tasks Created
 
-- `Scheduled_Task_Invoke-OEMUpdatePrompt` (Displays the prompt to the active user)
-- `Scheduled_Task_Invoke-OEMUpdatePrompt_Reschedule` (Manages the background cycle)
-- `Scheduled_Task_Invoke-OEMUpdatePrompt_Reminder` (Displays the 10-minute warning)
-- `Scheduled_Task_Invoke-OEMUpdatePrompt_Progress` (Displays the in-progress notice; created only while the update runs and removed as soon as it finishes)
+- `Scheduled_Task_Invoke-OEMUpdatePrompt` (Displays the prompt and the completion acknowledgement to the active user; runs as the signed-in user, without elevation)
+- `Scheduled_Task_Invoke-OEMUpdatePrompt_Reschedule` (Manages the background cycle; runs as SYSTEM)
+- `Scheduled_Task_Invoke-OEMUpdatePrompt_Reminder` (Displays the 10-minute warning; runs as the signed-in user, without elevation)
+- `Scheduled_Task_Invoke-OEMUpdatePrompt_Progress` (Displays the in-progress notice; runs as the signed-in user, without elevation; created only while the update runs and removed as soon as it finishes)
 
 A `-WithoutPrompt` run creates none of these tasks and removes any left over from an earlier prompt cycle.
+
+### Files in the User's Profile
+
+Before each prompt, the script copies the files the prompt needs into `AppData\Local\_Automation` in the signed-in user's profile:
+
+- `App\OmniPrompt` and `App\SilentLauncher`: copies of OmniPrompt and SilentLauncher, only replaced when they have changed.
+- `Script\Invoke-OEMUpdatePrompt`: the prompt command and answer files, and the icon and header image.
+
+:::note
+No permissions are granted to standard users on the working folders in `C:\ProgramData\_Automation`, and none are changed or removed, so permissions an earlier version granted are left in place.
+:::
 
 ### Sample Prompts - English
 
@@ -432,6 +444,15 @@ A `-WithoutPrompt` run creates none of these tasks and removes any left over fro
 ![Image14](../../static/img/docs/52c50165-38d5-4793-b751-97260ab31f72/image14.webp)  
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- Prompts now run from copies of OmniPrompt, SilentLauncher and the prompt images in the signed-in user's profile, as that user without elevation. Nothing in `ProgramData` is granted to or run by the user.
+- The script no longer removes permissions. Permissions an earlier version granted are left in place.
+- OmniPrompt, SilentLauncher and the vendor update scripts are no longer used when their published hash cannot be read or the download does not match, even when copies are already on the device. The script reschedules itself instead.
+- Only prompts started by this script are closed. Prompts shown by other scripts are left open.
+- `-Icon` and `-HeaderImage` now accept relative paths, and images on ProVal's File Server are checked against their published hash.
 
 ### 2026-10-23
 

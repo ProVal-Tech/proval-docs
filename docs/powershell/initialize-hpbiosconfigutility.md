@@ -9,7 +9,7 @@ tags: ['application', 'installation', 'hp', 'bios']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-16
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -93,6 +93,10 @@ Log and error files (location depends on Strapper configuration; defaults are):
     .\Initialize-HPBiosConfigUtility-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-16
 

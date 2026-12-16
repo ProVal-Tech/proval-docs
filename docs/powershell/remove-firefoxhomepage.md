@@ -8,6 +8,8 @@ description: 'Documentation for the Remove-FirefoxHomepage command to remove the
 tags: ['firefox', 'web-browser']  
 draft: false  
 unlisted: false  
+last_update:
+  date: 2026-12-16
 ---  
 
 ## Description  
@@ -27,6 +29,10 @@ This will remove all homepage policies from the policies.json file.
     .\Remove-FirefoxHomepage-log.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

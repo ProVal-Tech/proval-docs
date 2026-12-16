@@ -9,7 +9,7 @@ tags: ['software', 'uninstallation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-03-23
+  date: 2026-12-16
 ---
 
 ## Description
@@ -106,6 +106,10 @@ Will attempt to remove Google Chrome using the provided custom switch.
 - `.\Remove-Application-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-03-23
 

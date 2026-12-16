@@ -9,7 +9,7 @@ tags: ['active-directory', 'setup', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -116,6 +116,10 @@ Creates a Group Policy Object to run a scheduled task that will immediately run 
   The deployment script is placed in the NETLOGON folder.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

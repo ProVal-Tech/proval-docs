@@ -9,7 +9,7 @@ tags: ['security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-08
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -136,6 +136,10 @@ This script automates the installation and upgrade of Duo Authentication for Win
 - [Duo Authentication for Windows Logon documentation (knowledge base article)](https://help.duo.com/s/article/1090?language=en_US)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-08
 

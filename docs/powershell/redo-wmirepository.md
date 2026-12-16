@@ -1,13 +1,13 @@
 ---
 id: '3c0d8537-9331-4623-90a0-8d2f724d19af'
 slug: /3c0d8537-9331-4623-90a0-8d2f724d19af
-title: 'Get-DCDiagReport.ps1'
-title_meta: 'Get-DCDiagReport.ps1'
+title: 'Redo-WMIRepository'
+title_meta: 'Redo-WMIRepository'
 keywords: ['wmi', 'repository', 'windows', 'repair', 'service']
 description: 'This document provides an overview of a PowerShell script designed to rebuild the WMI repository, including its requirements, process, usage, and parameters. The script ensures proper handling of user permissions and service states while attempting repairs on the WMI service.'
 tags: ['security', 'windows']
 draft: false
-unlisted: false
+unlisted: true
 last_update:
   date: 2025-05-09
 ---

@@ -9,7 +9,7 @@ tags: ['report', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -112,6 +112,10 @@ Running this script on Windows 7 and earlier versions is at best unstable and at
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

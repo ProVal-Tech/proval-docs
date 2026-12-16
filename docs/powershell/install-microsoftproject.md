@@ -9,7 +9,7 @@ tags: ['software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-02
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -125,6 +125,10 @@ Log files (next to the script):
 - `.\Install-MicrosoftProject-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-11-02
 

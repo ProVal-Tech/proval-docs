@@ -9,7 +9,7 @@ tags: ['chrome', 'web-browser', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-15
+  date: 2026-12-16
 ---
 
 ## Description
@@ -53,6 +53,10 @@ The output will be logged in the following files:
 - .\Register-ChromiumExtension-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-15
 

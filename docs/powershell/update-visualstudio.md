@@ -1,45 +1,59 @@
 ---
-id: '1c2e90d3-32f7-4439-a0d7-dc1c5ccc19f2'  
-slug: /1c2e90d3-32f7-4439-a0d7-dc1c5ccc19f2  
-title: 'Update-VisualStudio'  
-title_meta: 'Update-VisualStudio'  
-keywords: ['update', 'visualstudio', 'upgrade', 'installation']  
-description: 'Documentation for the Update-VisualStudio command to update all installed Visual Studio versions automatically.'  
-tags: ['installation', 'software', 'update']  
-draft: false  
-unlisted: false  
----  
+id: 'ef41c491-27c6-41d4-a478-eb66ca809399'
+slug: /ef41c491-27c6-41d4-a478-eb66ca809399
+title: 'Update-VisualStudio'
+title_meta: 'Update-VisualStudio'
+keywords: ['update', 'visualstudio', 'upgrade', 'enterprise', 'community']
+description: 'This document provides an overview of the script that automatically updates all installed versions of Visual Studio, including VS 2022, 2019, and 2017 for both Enterprise and Community editions. It details the process of checking for installed applications, downloading updates, performing upgrades, and logging the results.'
+tags: ['installation', 'report', 'software', 'update', 'windows']
+draft: false
+unlisted: false
+last_update:
+  date: 2026-12-16
+---
 
-## Description  
+## Overview
 
-Updates all installed Visual Studio versions automatically.  
+This script updates all installed versions of Visual Studio automatically. It is available for:
 
-Supported Visual Studio versions:  
-- VS 2022 Enterprise  
-- VS 2022 Community  
-- VS 2019 Enterprise  
-- VS 2019 Community  
-- VS 2017 Enterprise  
-- VS 2017 Community  
+- VS 2022 Enterprise
+- VS 2022 Community
+- VS 2019 Enterprise
+- VS 2019 Community
+- VS 2017 Enterprise
+- VS 2017 Community
 
-## Requirements  
+## Requirements
 
-- PowerShell v5  
-- Visual Studio 2017, 2019, or 2022 installed  
+None
 
-## Usage  
+## Process
 
-```powershell  
-.\Update-VisualStudio.ps1  
-```  
+The script first checks if any of the above Visual Studio applications are installed. If found, it downloads the update package for that particular application and performs the upgrade. Once the upgrade is complete, it logs the information, error log files, and deletes the executable package.
 
-## Output  
+## Payload Usage
 
-- .\Update-VisualStudio-log.txt  
-- .\Update-VisualStudio-data.txt  
-- .\Update-VisualStudio-error.txt
+To update Visual Studio, run the following command:
+
+```
+./Update-VisualStudio.ps1
+```
+
+## Output
+
+The output files will be generated as follows:
+
+```
+./Update-VisualStudio-log.txt
+./Update-VisualStudio-data.txt
+./Update-VisualStudio-error.txt
+```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

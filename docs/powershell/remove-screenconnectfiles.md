@@ -9,7 +9,7 @@ tags: ['software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -31,6 +31,10 @@ Removes all but the newest ScreenConnect version folder from the ScreenConnect w
 `.\Remove-ScreenConnectFiles-log.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-07
 

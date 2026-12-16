@@ -9,7 +9,7 @@ tags: ['security', 'uninstallation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-13
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -80,6 +80,10 @@ Attempts to uninstall the SentinelOne agent without a passphrase. This assumes t
 - .\Remove-SentinelOne-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

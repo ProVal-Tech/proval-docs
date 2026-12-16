@@ -9,7 +9,7 @@ tags: ['accounts', 'security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-28
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -66,6 +66,10 @@ Log files are written through the Strapper module:
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-28
 

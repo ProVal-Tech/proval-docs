@@ -9,7 +9,7 @@ tags: ['licensing', 'office365']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-22
+  date: 2026-12-16
 ---
 
 ## Description
@@ -69,6 +69,10 @@ Schedules the license removal to run automatically in 5 minutes via a Scheduled 
 `.\Remove-O365License-log.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-17
 

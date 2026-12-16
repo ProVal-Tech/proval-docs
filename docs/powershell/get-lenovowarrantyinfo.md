@@ -9,7 +9,7 @@ tags: ['lenovo', 'api', 'data-collection']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-09-19
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -102,6 +102,10 @@ Log and error files:
 - .\Get-LenovoWarrantyInfo-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-09-18
 

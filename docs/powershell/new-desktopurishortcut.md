@@ -9,7 +9,7 @@ tags: ['windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-20
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -128,6 +128,10 @@ $aumid = 'shell:AppsFolder\{0}_{1}!{2}' -f $appxProvisioned.DisplayName, $appxPr
 | **Error log** | `C:\ProgramData\_Automation\Script\New-DesktopUriShortcut\New-DesktopUriShortcut-error.txt` |
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-20
 

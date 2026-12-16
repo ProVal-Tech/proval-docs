@@ -9,7 +9,7 @@ tags: ['windows', 'setup']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-11
+  date: 2026-12-16
 ---
 
 ## Description
@@ -43,6 +43,10 @@ Detects the current Windows edition and upgrades from Home to Pro using `changep
 - .\Upgrade-WindowsToPro-Error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-11
 

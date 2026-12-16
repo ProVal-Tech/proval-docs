@@ -9,7 +9,7 @@ tags: ['n-able', 'software', 'uninstallation']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-04-10
+  date: 2026-12-16
 ---
 
 ## Description
@@ -35,6 +35,10 @@ Location of output for log, result, and error files:
 - .\Uninstall-N-Able-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

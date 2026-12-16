@@ -9,7 +9,7 @@ tags: ['update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-10
+  date: 2026-12-16
 ---
 
 ## Description
@@ -63,6 +63,10 @@ The script relies on a machine-readable update history dataset to map build numb
 - **Unsupported OS**: The script only supports operating systems that receive modern Cumulative Updates from Microsoft.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-10
 

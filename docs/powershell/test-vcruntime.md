@@ -9,7 +9,7 @@ tags: ['update', 'windows', 'automation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-14
+  date: 2026-12-16
 ---
 
 ## Description
@@ -290,6 +290,10 @@ No persistent artifacts, no stored state, and no scheduled tasks. The script its
 ---
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-14
 

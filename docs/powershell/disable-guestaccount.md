@@ -9,7 +9,7 @@ tags: ['accounts', 'security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-12
+  date: 2026-12-16
 ---
 
 ## Description
@@ -72,6 +72,10 @@ You'll know it worked when the log shows `Disabled Guest account` or `already di
 | The log shows another error. | Windows blocked the change. | Check `Disable-GuestAccount-error.txt` for the reason. |
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-12
 

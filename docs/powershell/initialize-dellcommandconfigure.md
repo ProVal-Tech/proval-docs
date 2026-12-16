@@ -9,7 +9,7 @@ tags: ['application', 'installation', 'software', 'dell', 'bios']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-08-13
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -142,6 +142,10 @@ WlanAutoSense=Disabled
 - [Dell Command | Configure Exit Codes](https://www.dell.com/support/kbdoc/en-us/000147084/dell-command-configure-error-codes)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-08-13
 

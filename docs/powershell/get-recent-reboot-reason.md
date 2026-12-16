@@ -9,7 +9,7 @@ tags: ['auditing', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-06
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -169,6 +169,10 @@ Strapper environment logging writes to standard script log files in the script r
 - The script is designed for local machine event log inspection.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-06
 

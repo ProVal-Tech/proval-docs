@@ -9,7 +9,7 @@ tags: ['installation', 'office365', 'software', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-19
+  date: 2026-12-16
 ---
 
 ## Description
@@ -54,7 +54,13 @@ Prompts are shown in English, or in Dutch when the signed-in user's display lang
 
 ### How the Prompt Reaches the User
 
-The script runs as SYSTEM, which cannot show a window on the user's desktop. For each prompt it writes a `.cmd` file to the `Prompt` folder and registers a one-time scheduled task for `BUILTIN\Users`. That task runs the `.cmd` in the signed-in user's session through SilentLauncher, so no console window appears. The `.cmd` runs OmniPrompt and writes the button the user clicked to `Prompt.txt`, which the script then reads.
+The script runs as SYSTEM, which cannot show a window on the user's desktop. Nothing in `C:\ProgramData\_Automation` is granted to or run by the signed-in user. For each prompt, the script:
+
+1. Copies OmniPrompt, SilentLauncher and the prompt images into `AppData\Local\_Automation` in the signed-in user's profile. A copy is only replaced when it has changed.
+2. Writes a `.cmd` file to `AppData\Local\_Automation\Script\Update-Office-Prompt` in that profile.
+3. Registers a one-time scheduled task that runs as that user, without elevation. The task runs the `.cmd` through the user's copy of SilentLauncher, so no console window appears. The `.cmd` runs the user's copy of OmniPrompt and writes the button the user clicked to `Update-Office-Prompt.txt`, which the script then reads.
+
+If a folder on that path in the profile is a junction or another redirected folder, nothing is written there and the next pass is scheduled.
 
 The script only closes or waits on OmniPrompt windows it launched itself, so prompts from other scripts, such as `Invoke-OEMUpdateWithPrompt` or `Invoke-RebootWithPrompt`, are not affected.
 
@@ -68,11 +74,11 @@ The script only closes or waits on OmniPrompt windows it launched itself, so pro
 
 ### Folder Permissions
 
-No folder the script uses is writable by standard users.
+The script never gives standard users write access to any folder in `C:\ProgramData\_Automation`, and the prompt never runs anything from there.
 
-- Folders the script creates (`Scheduled`, `Prompt` and, when they do not exist yet, the OmniPrompt and SilentLauncher folders) are owned by Administrators. Only SYSTEM and Administrators can change them; Users can read and run what is in them.
-- Existing OmniPrompt and SilentLauncher folders keep whatever permissions they already have. Other ProVal scripts run `SilentLauncher.exe` from there as SYSTEM, so this script never loosens them.
-- The prompt runs as the signed-in user and only writes five files. Each is created in advance and given its own Users write entry: `Prompt.txt`, `Prompt-exit.txt` and `Completion.txt` in the `Prompt` folder, plus `OmniPrompt.log` and `SilentLauncher.log` next to those tools. The answer files are emptied before each prompt rather than deleted, so they keep that entry.
+- The `Scheduled` folder holds the copy of the script that the SYSTEM task runs. The script makes Administrators its owner, so only SYSTEM and Administrators can change it; Users can read and run what is in it.
+- The prompt folder (`Update-Office-Prompt`) and the OmniPrompt and SilentLauncher folders keep the permissions they inherit or already have. Other ProVal scripts run `SilentLauncher.exe` from there as SYSTEM, so this script never loosens them. Permissions an earlier version of this script granted on these folders are left in place.
+- The prompt runs from copies in the signed-in user's profile and writes its answer and logs there, so it needs no access to `ProgramData`.
 - Before it schedules anything, the script checks every parent of the `Scheduled` folder up to `ProgramData`. Each must be a real folder rather than a junction, must be owned by SYSTEM, Administrators or TrustedInstaller, and must not let any other account delete, rename or re-permission it. Otherwise a standard user could move the folder aside and put their own script at the same path for the SYSTEM task to run. A junction at the `Scheduled` path itself is removed and replaced with a real folder.
 
 ## Requirements
@@ -80,7 +86,7 @@ No folder the script uses is writable by standard users.
 - Windows with Microsoft 365 Apps (Click-to-Run) installed.
 - Windows PowerShell 5.1 or later, running as SYSTEM or as an administrator. SYSTEM via your RMM is recommended.
 - Internet access to:
-  - `contentrepo.net` and the PowerShell Gallery, for the Strapper module, and with `-PromptUser` for OmniPrompt and SilentLauncher
+  - `contentrepo.net`, for the Strapper module and, with `-PromptUser`, for OmniPrompt and SilentLauncher
   - the Office CDN, for the update itself
   - `clients.config.office.net`, for the latest-build check (`-PromptUser` only). If it cannot be reached, the script prompts anyway.
 - With `-PromptUser`:
@@ -95,7 +101,9 @@ With `-PromptUser` only, downloaded when a prompt is actually needed and verifie
 - [OmniPrompt](/docs/8ead1ffd-dade-4e17-9958-3313da9a7aa8)
 - [SilentLauncher](/docs/b0b9f423-eee3-4148-b8a0-e99400c45698)
 
-Both are stored in `C:\ProgramData\_Automation\App\`, the same folders `Invoke-OEMUpdateWithPrompt` and `Invoke-RebootWithPrompt` use, and are only downloaded again when the local copy no longer matches the published hash.
+Both are stored in `C:\ProgramData\_Automation\App\`, the same folders `Invoke-OEMUpdateWithPrompt` and `Invoke-RebootWithPrompt` use, and are only downloaded again when the local copy no longer matches the published hash. When the published hash cannot be read, or the download does not match it, they are not used, not even copies already on the machine, and the next pass is scheduled.
+
+Before each prompt, both are copied into the signed-in user's profile, and the prompt runs those copies.
 
 ## Parameters
 
@@ -114,8 +122,8 @@ Both are stored in `C:\ProgramData\_Automation\App\`, the same folders `Invoke-O
 | `FinalPromptMessage` | `FinalMessage` | False | | String | Message of the final prompt. Empty uses the built-in message. |
 | `CompletionPromptMessage` | `CompletionMessage` | False | | String | Message of the completion notice. Empty uses the built-in message. |
 | `Theme` | | False | `Dark` | String | Prompt window theme: `Dark` or `Light`. |
-| `Icon` | `IconUrl`, `IconPath` | False | | String | URL, local path or UNC path of the icon shown in the prompt. A copy is staged in the `Prompt` folder, so the user does not need access to the source. |
-| `HeaderImage` | `HeaderUrl`, `HeaderPath` | False | | String | URL, local path or UNC path of the header image shown at the top of the prompt. Staged the same way as `Icon`. |
+| `Icon` | `IconUrl`, `IconPath` | False | | String | URL, local path or UNC path of the icon shown in the prompt. A relative path such as `.\icon.png` is looked up in the current folder, then in the script's folder. A copy is staged in the `Update-Office-Prompt` folder and then copied into the signed-in user's profile, so the user does not need access to the source. An image on ProVal's File Server is checked against its published hash first. When the image cannot be staged, the prompt is shown without it. |
+| `HeaderImage` | `HeaderUrl`, `HeaderPath` | False | | String | URL, local path or UNC path of the header image shown at the top of the prompt. Handled the same way as `Icon`. |
 | `RemainingArgument` | | False | | Object[] | Not for direct use. Collects arguments the script does not recognize, so an existing wrapper that passes an old argument does not fail. They are logged as a warning. |
 
 ## Substitution Variables
@@ -296,17 +304,26 @@ The script returns the new Office version when an update raised it, and nothing 
 | Artifact | Path or name |
 | --- | --- |
 | Copy of the script run by the reschedule task | `C:\ProgramData\_Automation\Script\Update-Office\Scheduled\Update-Office.ps1` |
-| Prompt command and answer files | `C:\ProgramData\_Automation\Script\Update-Office-Prompt\Prompt.cmd`, `Prompt.txt`, `Prompt-exit.txt` |
-| Completion notice command and output | `C:\ProgramData\_Automation\Script\Update-Office-Prompt\Completion.cmd`, `Completion.txt` |
 | Staged icon and header image | `C:\ProgramData\_Automation\Script\Update-Office-Prompt\icon.<extension>`, `header.<extension>` |
 | OmniPrompt | `C:\ProgramData\_Automation\App\OmniPrompt\OmniPrompt.exe` (shared with `Invoke-OEMUpdateWithPrompt` and `Invoke-RebootWithPrompt`) |
 | SilentLauncher | `C:\ProgramData\_Automation\App\SilentLauncher\SilentLauncher.exe` (shared with `Invoke-OEMUpdateWithPrompt` and `Invoke-RebootWithPrompt`) |
+| Prompt command and answer files, in the signed-in user's profile | `AppData\Local\_Automation\Script\Update-Office-Prompt\Update-Office-Prompt.cmd`, `Update-Office-Prompt.txt`, `Update-Office-Prompt-exit.txt` |
+| Completion notice command and output, in the signed-in user's profile | `AppData\Local\_Automation\Script\Update-Office-Prompt\Update-Office-Completion.cmd`, `Update-Office-Completion.txt` |
+| Copies used by the prompt, in the signed-in user's profile | `AppData\Local\_Automation\App\OmniPrompt\OmniPrompt.exe`, `AppData\Local\_Automation\App\SilentLauncher\SilentLauncher.exe`, and the icon and header image in `AppData\Local\_Automation\Script\Update-Office-Prompt` |
 | Scheduled task (next pass, runs as SYSTEM) | `Scheduled_Task_Update-Office_Reschedule` |
-| Scheduled task (prompt, runs in the user's session) | `Scheduled_Task_Update-Office_Prompt` |
-| Scheduled task (completion notice, runs in the user's session) | `Scheduled_Task_Update-Office_Completion` |
+| Scheduled task (prompt, runs as the signed-in user, without elevation) | `Scheduled_Task_Update-Office_Prompt` |
+| Scheduled task (completion notice, runs as the signed-in user, without elevation) | `Scheduled_Task_Update-Office_Completion` |
 | Stored state (Strapper) | Table `UpdateOfficePromptInfo` with `PostponesUsed` and `ConsecutiveMissedPrompts` |
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- With `-PromptUser`, the prompt and completion notice now run from copies of OmniPrompt, SilentLauncher and the prompt images in the signed-in user's profile, as that user without elevation. Nothing in `ProgramData` is run by the user, and the Users group is no longer given access to the prompt and tool folders. Permissions an earlier version granted are left in place.
+- OmniPrompt and SilentLauncher are no longer used when their published SHA256 cannot be read or the download does not match it, even when copies are already on the machine. The next pass is scheduled instead.
+- `-Icon` and `-HeaderImage` now accept relative paths, and images on ProVal's File Server are checked against their published hash. When an image cannot be staged, the prompt is shown without it.
+- Corrected the prompt file names and the Folder Permissions section.
 
 ### 2026-11-19
 

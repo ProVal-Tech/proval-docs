@@ -9,7 +9,7 @@ tags: ['update', 'windows', 'automation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-28
+  date: 2026-12-16
 ---
 
 ## What It Does
@@ -173,6 +173,10 @@ This script installs version 25H2 only. Microsoft has announced version 26H2 as 
 ---
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-28
 

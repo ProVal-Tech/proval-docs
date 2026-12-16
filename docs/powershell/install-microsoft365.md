@@ -9,7 +9,7 @@ tags: ['installation', 'office365', 'setup']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -54,6 +54,10 @@ Installs Microsoft 365 using the specified XML configuration from a URL and rest
 - .\\Install-Microsoft365-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

@@ -9,7 +9,7 @@ tags: ['lenovo', 'drivers', 'bios', 'firmware']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-07-21
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -113,6 +113,10 @@ Execute the script with optional parameters to control update behavior:
 - [LSUClient Module Documentation](https://jantari.github.io/LSUClient-docs)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-07-21
 

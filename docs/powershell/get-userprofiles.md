@@ -9,7 +9,7 @@ tags: ['security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-22
+  date: 2026-12-16
 ---
 
 ## What It Does
@@ -151,6 +151,10 @@ Failures stop the script with an error, so your RMM platform reports the run as 
 ---
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-22
 

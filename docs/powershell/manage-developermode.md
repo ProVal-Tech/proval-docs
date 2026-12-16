@@ -9,7 +9,7 @@ tags: ['windows', 'auditing', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-15
+  date: 2026-12-16
 ---
 
 ## Description
@@ -74,6 +74,10 @@ Logs are saved in the same folder as the script.
 - **On‑screen result**: The script returns `Enable`, `Disable`, or `Error` to the command line.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-15
 

@@ -13,7 +13,7 @@ tags: [windows]
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-18
+  date: 2026-12-16
 ---
 
 ## Description
@@ -126,6 +126,10 @@ The September 14, 2026 out-of-band update KB5129194 does not resolve this issue.
 - [DeviceGuard Policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-deviceguard#machineidentityisolation)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-18
 

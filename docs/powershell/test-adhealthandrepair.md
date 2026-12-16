@@ -9,7 +9,7 @@ tags: ['active-directory', 'domain']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-07-16
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -82,6 +82,10 @@ Location of output for log and error files:
     .\Test-ADHealthAndRepair-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-07-16
 

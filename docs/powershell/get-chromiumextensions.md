@@ -9,7 +9,7 @@ tags: ['chrome', 'software', 'web-browser']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -72,6 +72,10 @@ UserProfilePath         NoteProperty System.String UserProfilePath=C:\\Users\\lo
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

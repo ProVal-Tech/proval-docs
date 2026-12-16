@@ -9,7 +9,7 @@ tags: ['report', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -147,6 +147,10 @@ $reportOutput = .\\Get-GPResult.ps1 -ReportType PSObject -ExcludeComputer
 - Returns a simple INSERT statement string with `tablename` and `idvalue` placeholders that can be replaced.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

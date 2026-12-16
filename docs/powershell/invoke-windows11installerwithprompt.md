@@ -9,7 +9,7 @@ tags: ['windows', 'upgrade', 'notifications', 'bitlocker']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-13
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -33,9 +33,9 @@ Every prompt title and message can be replaced with your own wording, and prompt
 | **Free Disk Space** | 24 GB on the system drive (configurable) |
 | **PowerShell** | Version 5.1 or later |
 | **Execution Context** | Administrator / SYSTEM (via RMM) |
-| **Internet Access** | Required to download the prompt interface, the upgrade tool, and the Windows 11 image |
+| **Internet Access** | Required to download the prompt interface, the upgrade tool, the Windows 11 image and the Strapper module. The tools are checked against their published hashes |
 
-*Note: All dependencies, including the prompt engine and the upgrade tool, are automatically downloaded on the first run.*
+*Note: All dependencies, including the prompt engine and the upgrade tool, are automatically downloaded on the first run. The Strapper module is installed at the version approved by ProVal, from ProVal's File Server, not from the PowerShell Gallery.*
 
 ## Dependencies
 
@@ -53,7 +53,8 @@ Every prompt title and message can be replaced with your own wording, and prompt
 * **RMM Timeout:** The first prompt appears during the RMM job. Allow at least 30 minutes (45 minutes with `-MaxPostpone 0`). The upgrade itself always runs from a scheduled task, so it never hits the RMM timeout.
 * **Restarts:** The upgrade takes an hour or more and restarts the device, sometimes more than once.
 * **Restarting the Cycle:** Use `-Force` to remove existing tasks and start the prompt cycle from zero. It is refused while an upgrade is running.
-* **Offline Devices:** Without internet access, the script quietly tries again at the next interval.
+* **Offline Devices:** Without internet access, or while a tool cannot be checked against its published hash, the script quietly tries again at the next interval. Copies already on the device are not used without that check.
+* **User Permissions:** Nothing in `C:\ProgramData\_Automation` is granted to or run by the signed-in user. Before each prompt, OmniPrompt, SilentLauncher and the prompt images are copied into the user's profile, and the prompt tasks run those copies as that user, without elevation. The script only closes its own prompts, so prompts shown by other scripts are left open.
 
 ### Who gets prompted, and when
 
@@ -414,8 +415,8 @@ On `WKS-014`, with three prompts remaining and a four-hour interval, the user se
 | `SkipBitLockerSafetyCheck` | | `False` | Continues when BitLocker lacks the recommended protectors or cannot be suspended. |
 | `MaxACPowerRetries` | | `3` | Times the upgrade waits for a laptop to be connected to power before the cycle ends as a failure. |
 | `MaxMissedScheduledUpgrades` | | `3` | Missed or unanswered upgrade times allowed before the cycle ends as a failure. `0` ends it at the first missed time. |
-| `Icon` | | | Web URL, local, or UNC path for the prompt window icon. Copied locally and verified before use. |
-| `HeaderImage` | | | Web URL, local, or UNC path for the prompt window header banner. Copied locally and verified before use. |
+| `Icon` | | | Web URL, local (relative paths included), or UNC path for the prompt window icon. Copied locally, verified, and copied into the signed-in user's profile before use. An image on ProVal's File Server is checked against its published hash first. When no image can be staged, the prompt is shown without it. |
+| `HeaderImage` | | | Web URL, local (relative paths included), or UNC path for the prompt window header banner. Handled the same way as `Icon`. |
 | `Title` | | | Title for the regular, final, and missed upgrade prompts. Empty uses the built-in title. |
 | `RegularPromptMessage` | | | Body of the postponable prompts. Empty uses the built-in wording. |
 | `FinalPromptMessage` | | | Body of the final scheduling prompt. Empty uses the built-in wording. |
@@ -449,14 +450,25 @@ Every run ends with one line that starts with `Success:` or `Failure:`, so your 
 
 ### Scheduled Tasks Created
 
-- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Prompt` (Displays the regular, final, and missed upgrade prompts)
-- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Reminder` (Displays the 10-minute warning)
-- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Progress` (Displays the in-progress notice)
-- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Completion` (Displays the completion confirmation)
-- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Reschedule` (Manages the background cycle and starts the upgrade)
-- `Post Reboot - Scheduled Task - Invoke-Windows11InstallerWithPrompt` (Checks the upgrade after the restart)
+- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Prompt` (Displays the regular, final, and missed upgrade prompts; runs as the signed-in user, without elevation)
+- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Reminder` (Displays the 10-minute warning; runs as the signed-in user, without elevation)
+- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Progress` (Displays the in-progress notice; runs as the signed-in user, without elevation)
+- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Completion` (Displays the completion confirmation; runs as the signed-in user, without elevation)
+- `Scheduled Task - Invoke-Windows11InstallerWithPrompt - Reschedule` (Manages the background cycle and starts the upgrade; runs as SYSTEM)
+- `Post Reboot - Scheduled Task - Invoke-Windows11InstallerWithPrompt` (Checks the upgrade after the restart; runs as SYSTEM)
 
 All tasks are removed when the cycle ends, whatever the result.
+
+### Files in the User's Profile
+
+Before each prompt, the script copies the files the prompt needs into `AppData\Local\_Automation` in the signed-in user's profile:
+
+- `App\OmniPrompt` and `App\SilentLauncher`: copies of OmniPrompt and SilentLauncher, only replaced when they have changed.
+- `Script\Invoke-Windows11InstallerWithPrompt\Prompt`: the prompt command and answer files, the icon and header image, and the SilentLauncher log.
+
+:::note
+No permissions are granted to standard users on the working folders in `C:\ProgramData\_Automation`. Permissions an earlier version granted are left in place.
+:::
 
 ### Sample Prompts - English
 
@@ -503,6 +515,14 @@ All tasks are removed when the cycle ends, whatever the result.
 ![Image15](../../static/img/docs/b2f20f90-99f9-4bb1-ac7a-a3939f73ccec/image15.webp)  
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- Prompts now run from copies of OmniPrompt, SilentLauncher and the prompt images in the signed-in user's profile, as that user without elevation. The Users group is no longer given access to the prompt folders in `ProgramData`. Permissions an earlier version granted are left in place.
+- OmniPrompt, SilentLauncher and windows-upgrader are no longer used when their published hash cannot be read or the download does not match, even when copies are already on the device. The script tries again at the next interval.
+- Only prompts started by this script are closed. Prompts shown by other scripts are left open.
+- `-Icon` and `-HeaderImage` now accept relative paths, and images on ProVal's File Server are checked against their published hash. When no image can be staged, the prompt is shown without it.
 
 ### 2026-10-13
 

@@ -9,7 +9,7 @@ tags: ['cluster', 'hyper-v', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-24
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -140,6 +140,10 @@ No separate data file is written; the verification summary is returned to the pi
 - **Setup order:** run **this script once** (the Active Directory half) and the `Set-VMHost` step **on each node** (the host half); then the automated restart script can run unattended.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-24
 

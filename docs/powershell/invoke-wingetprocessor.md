@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-04-06
+  date: 2026-12-16
 ---
 
 ## Description
@@ -33,7 +33,7 @@ This script is built for reliability. It automatically fetches all necessary too
 
 - **OS:** Windows 10 Version 1709 or newer.
 - **Permissions:** Must be run as **Administrator** (or SYSTEM context in RMM tools).
-- **Network:** Internet access is required to download the WinGet tools and the applications themselves.
+- **Network:** Internet access is required to download the WinGet tools and the applications themselves, and to reach ProVal's File Server for the Strapper logging module.
 
 ---
 
@@ -46,8 +46,8 @@ The script follows a rigorous 5-stage process to ensure success, even on clean o
 Before any changes are made, the script prepares the environment:
 
 - **Security Protocols:** It forces the system to use **TLS 1.2** or **TLS 1.3** for secure network communication. This prevents download errors on older Windows versions.
-- **Logging Module:** It installs or updates a helper module named `Strapper`. This module is responsible for writing clean, readable logs to the disk.
-- **Directory Setup:** It creates a dedicated working folder in `C:\ProgramData\_automation\script\winget`. All temporary files are stored here to avoid cluttering the user's desktop or Temp folders.
+- **Logging Module:** It installs a helper module named `Strapper`, which writes clean, readable logs to the disk, at the version approved by ProVal. When the installed version is older, the approved version is installed from ProVal's File Server after a hash check, not from the PowerShell Gallery.
+- **Directory Setup:** It creates a dedicated working folder in `C:\ProgramData\_Automation\Winget`. All temporary files are stored here to avoid cluttering the user's desktop or Temp folders. No permissions are granted on this folder to standard users. Earlier versions granted Everyone full control of it; this version no longer does, and permissions already on the folder are left as they are.
 
 ### 2. Dependency Management (The "Portable" Engine)
 
@@ -176,6 +176,12 @@ Troubleshooting logs are saved to the script's directory (or the current executi
 - `.\Invoke-WingetProcessor-error.txt`: Details on any failures or crashes.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- The working folder no longer grants Everyone full control. Permissions already on the folder are left as they are.
+- Corrected the working folder path.
 
 ### 2026-04-06
 

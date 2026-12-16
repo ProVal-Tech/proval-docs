@@ -9,7 +9,7 @@ tags: ['windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-03-25
+  date: 2026-12-16
 ---
 
 ## Description
@@ -63,6 +63,10 @@ Location of output for log, result, and error files.
     .\Start-GPOAudit-Error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-02-17
 

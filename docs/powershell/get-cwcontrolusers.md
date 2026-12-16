@@ -9,7 +9,7 @@ tags: ['report', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -54,6 +54,10 @@ This command returns all users and their respective properties for the ConnectWi
 - `.\Get-CWControlUsers.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

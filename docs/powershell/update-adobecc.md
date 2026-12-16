@@ -9,7 +9,7 @@ tags: ['adobe', 'installation', 'software', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -42,6 +42,10 @@ Update-AdobeCC.ps1 -Mode Update
 - .\Update-AdobeCC-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

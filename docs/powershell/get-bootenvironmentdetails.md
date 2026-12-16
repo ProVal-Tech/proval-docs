@@ -9,7 +9,7 @@ tags: ['secureboot', 'certificates', 'security', 'audit', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-10
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -151,6 +151,10 @@ The CA2023 BIOS lookup data is sourced from official manufacturer support articl
 - **Telemetry Reporting**: Audit telemetry enablement across the device fleet
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-10
 

@@ -9,7 +9,7 @@ tags: ['office365', 'office', 'microsoft365', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-10
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -204,6 +204,10 @@ The script writes no files of its own apart from its logs, creates no scheduled 
 - **[Invoke-OfficeScrub](/docs/e9253255-9a1f-4392-8ec6-9f7fb6e401ed)** — removes Microsoft Office products via OffScrub. Use it when a repair cannot recover the install and Office must be reinstalled cleanly.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-10
 

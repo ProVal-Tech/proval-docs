@@ -9,7 +9,7 @@ tags: ['active-directory', 'backup', 'recovery', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -44,6 +44,10 @@ ParentSID               : S-1-5-21-3684404077-2748133095-2161390432-2690
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

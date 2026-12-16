@@ -8,7 +8,9 @@ description: 'Documentation for the Remove-ChromiumHomepage command to remove ho
 tags: ['chrome', 'web-browser']  
 draft: false  
 unlisted: false  
----  
+last_update:
+  date: 2026-12-16
+---
 
 ## Description  
 Removes homepage settings from popular Chromium-based browsers.  
@@ -37,6 +39,10 @@ This will remove all homepage policies for the Google Chrome and Brave browsers.
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

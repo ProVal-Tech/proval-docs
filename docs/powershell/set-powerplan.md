@@ -9,7 +9,7 @@ tags: ['performance', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-26
+  date: 2026-12-16
 ---
 
 ## Description
@@ -189,6 +189,10 @@ PS C:\> .\Set-PowerPlanSettings.ps1 -Name 'CustomPlan'-CSVPath 'https:\\file.pro
 [PowerPlanSettingsTemplate.csv](<../../static/attachments/itg/14903184/PowerPlanSettingsTemplate.csv>)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

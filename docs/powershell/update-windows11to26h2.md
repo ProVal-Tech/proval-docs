@@ -9,7 +9,7 @@ tags: ['update', 'windows', 'automation']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-09
+  date: 2026-12-16
 ---
 
 ## What It Does
@@ -164,6 +164,10 @@ This script does not upgrade Windows 11 version 24H2 directly. Although Microsof
 
 ## Changelog
 
-2026-11-09
+### 2026-12-16
+
+- Updated Strapper module installation method
+
+### 2026-11-09
 
 Initial version of the document.

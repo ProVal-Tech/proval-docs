@@ -9,7 +9,7 @@ tags: ['software', 'uninstallation']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-04-10
+  date: 2026-12-16
 ---
 
 ## Description
@@ -35,6 +35,10 @@ The script generates the following output files to log the uninstallation proces
 - `.\\Uninstall-LiveConnect-error.txt`: Contains any error messages encountered during the uninstallation process.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

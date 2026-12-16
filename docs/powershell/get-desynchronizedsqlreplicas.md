@@ -9,7 +9,7 @@ tags: ['database', 'performance', 'report']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -35,6 +35,10 @@ Location of output for log, result, and error files:
 - .\Get-DesynchronizedSqlReplicas-log.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

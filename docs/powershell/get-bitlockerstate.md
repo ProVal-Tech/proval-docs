@@ -9,7 +9,7 @@ tags: ['disk-encryption', 'report', 'security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -63,6 +63,10 @@ The script generates the following output files in the same directory where it i
 - The script does not modify any system settings or BitLocker configurations.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

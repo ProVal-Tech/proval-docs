@@ -9,7 +9,7 @@ tags: ['auditing','iis','networking','security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-29
+  date: 2026-12-16
 ---
 
 ## Description
@@ -84,6 +84,10 @@ Where to find results, logs, and errors:
 - Backup: a copy of the previous settings, saved as `backup.reg` next to the script unless RegistryBackupPath is set.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-29
 

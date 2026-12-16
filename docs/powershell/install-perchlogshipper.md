@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -36,6 +36,10 @@ This command installs Perch Log Shipper. A token is necessary to complete the in
 - .\Install-PerchLogShipper-Error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 
