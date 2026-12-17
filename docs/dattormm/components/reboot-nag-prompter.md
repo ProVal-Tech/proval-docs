@@ -9,7 +9,7 @@ tags: ['patching', 'windows', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-02
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ The component prompts users to restart Windows 10 and Windows 11 devices that ha
 
 Run the component once per device. Scheduled tasks on the device handle everything after that until the device restarts, so no recurring Datto job is needed. Devices that don't meet the prompt conditions are left unchanged.
 
-Prompts support custom branding, including the taskbar icon, Dutch wording for `nl-NL` and `nl-BE` users, and live values in custom messages. Times are shown on a 24-hour clock by default, and the final prompt lets users pick a restart time within the next 48 hours.
+Prompts support custom branding, including images uploaded to the component, the taskbar icon, Dutch wording for `nl-NL` and `nl-BE` users, and live values in custom messages. Times are shown on a 24-hour clock by default, and the final prompt lets users pick a restart time within the next 48 hours.
 
 :::note  
 Running the component again while a prompt cycle is active changes nothing. Set `Desktop_reboot_force_reset` to `True` to start the cycle over.  
@@ -51,6 +51,24 @@ When the final prompt is ignored, the device restarts without further confirmati
     ![Image 5](../../../static/img/docs/127459ab-92af-49ba-bf03-6745ff1f3d4b/image1.webp)
 
 For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+
+## Add Images to the Component
+
+The icon and header image can be uploaded to the component itself, so they don't need to be hosted anywhere. Datto RMM downloads these files to the device with the component, and the component uses them when the `Icon` and `HeaderImage` variables are left empty.
+
+1. Rename the images to exactly `Icon.<extension>` and `HeaderImage.<extension>`, for example `Icon.png` and `HeaderImage.png`. Supported extensions are `.png`, `.jpg`, `.jpeg`, `.svg`, `.ico`, and `.gif`.
+2. Open the component for editing and go to the `Files` section.
+3. Click `Add file` and upload the images.
+4. Save the component.
+
+![Image 28](../../../static/img/docs/5f8190e9-af32-4af8-8588-78e7bcc30f55/image2.webp)
+
+- Leave the `Icon` and `HeaderImage` variables empty to use the uploaded images.
+- A value entered in the `Icon` or `HeaderImage` variable is used instead of the uploaded image.
+- Either image can be uploaded on its own.
+- Upload only one file for each name.
+- To show the uploaded icon on the taskbar with `Desktop_reboot_show_icon_on_taskbar`, upload it as `Icon.ico` or `Icon.png`. See [Taskbar Icon](#taskbar-icon).
+- The images are saved on the first run and reused for the whole cycle. To apply newly uploaded images to a cycle already running, run the component with `Desktop_reboot_force_reset = True`.
 
 ## Sample Run
 
@@ -160,6 +178,7 @@ Expected output:
 
 - Every prompt shows the icon and header image on a light window.
 - URLs are downloaded to the device first, and a verified local copy is used, so the logged-in user never needs access to the original files.
+- These images are used instead of any images uploaded to the component.
 
 ### Scenario 12: Custom Messages
 
@@ -202,13 +221,22 @@ Expected output:
 
 - Every prompt shows the logo next to its title and as its taskbar icon, in place of the OmniPrompt icon. See [Taskbar Icon](#taskbar-icon).
 
+### Scenario 16: Images Uploaded to the Component
+
+Upload `Icon.png` and `HeaderImage.png` to the component, and run with the `Icon` and `HeaderImage` variables left empty. See [Add Images to the Component](#add-images-to-the-component).
+
+Expected output:
+
+- The uploaded images are used on every prompt for the whole cycle, including prompts shown after the Datto job has ended.
+- The images don't need to be hosted anywhere.
+
 ## How It Works
 
 ### When the Component Runs
 
 1. The component checks whether the device needs a restart: a pending reboot plus the uptime threshold, uptime alone, or `enable_reboot_nag`.
 2. If not, it ends with no changes.
-3. If so, it downloads the [Invoke-RebootWithPrompt](/docs/1ff05046-df36-4692-80a7-36458aa43392) script, checks its signature, and hands over.
+3. If so, it downloads the [Invoke-RebootWithPrompt](/docs/1ff05046-df36-4692-80a7-36458aa43392) script, checks its signature, copies any images uploaded to the component to the device, and hands over.
 4. The script creates its own one-time scheduled tasks for every prompt, postponement, and reminder until the device restarts.
 
 ### Default Prompt Flow
@@ -260,7 +288,7 @@ The final prompt lets the user pick a restart time up to `Desktop_reboot_schedul
 
 ## Taskbar Icon
 
-By default, the taskbar button of each prompt shows the OmniPrompt icon. With `Desktop_reboot_show_icon_on_taskbar = True`, every prompt shows the `Icon` image there instead, for example a company logo. The image has to be an `.ico` or `.png` file; with any other type, the OmniPrompt icon is kept.
+By default, the taskbar button of each prompt shows the OmniPrompt icon. With `Desktop_reboot_show_icon_on_taskbar = True`, every prompt shows the `Icon` image there instead, for example a company logo. The image has to be an `.ico` or `.png` file, whether it is set in the `Icon` variable or uploaded to the component; with any other type, the OmniPrompt icon is kept.
 
 **Default:**
 
@@ -451,8 +479,8 @@ Values outside the valid range use the default.
 
 | Variable Name | Type | Default | Description |
 | ------------- | ---- | ------- | ----------- |
-| `Icon` | String |  | URL or local path for the prompt window icon. URLs are downloaded to the device first. |
-| `HeaderImage` | String |  | URL or local path for the prompt header image. URLs are downloaded to the device first. |
+| `Icon` | String |  | URL or local path for the prompt window icon. URLs are downloaded to the device first. Blank uses an `Icon` file uploaded to the component, if there is one (see [Add Images to the Component](#add-images-to-the-component)). |
+| `HeaderImage` | String |  | URL or local path for the prompt header image. URLs are downloaded to the device first. Blank uses a `HeaderImage` file uploaded to the component, if there is one (see [Add Images to the Component](#add-images-to-the-component)). |
 | `Desktop_reboot_theme` | Selection | `Dark` | Prompt window theme. `Dark` or `Light`. |
 | `Desktop_reboot_show_icon_on_taskbar` | Boolean | `False` | Shows the `Icon` image as the taskbar icon of every prompt, in place of the OmniPrompt icon. Needs an `.ico` or `.png` image. |
 
@@ -493,6 +521,7 @@ Values outside the valid range use the default.
 | OmniPrompt | `C:\ProgramData\_Automation\App\OmniPrompt\OmniPrompt.exe` |
 | SilentLauncher | `C:\ProgramData\_Automation\App\SilentLauncher\SilentLauncher.exe` |
 | Script | `C:\ProgramData\_Automation\Script\Invoke-RebootWithPrompt\Invoke-RebootWithPrompt.ps1` |
+| Images uploaded to the component or downloaded from a URL | `C:\ProgramData\_Automation\Script\Invoke-RebootWithPrompt\` |
 | Scheduled task (main) | `Scheduled_Task_Invoke-RebootPrompt` |
 | Scheduled task (reschedule) | `Scheduled_Task_Invoke-RebootPrompt_Reschedule` |
 | Scheduled task (reminder) | `Scheduled_Task_Invoke-RebootPrompt_Reminder` |
@@ -504,6 +533,10 @@ The scheduled tasks are removed when the cycle ends.
 - [Reboot Nag [Restart Alert] [Prompter]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/reboot-nag-restart-alert-prompter.cpt)
 
 ## Changelog
+
+### 2026-12-16
+
+- Added support for icon and header image files uploaded to the component. See [Add Images to the Component](#add-images-to-the-component).
 
 ### 2026-12-02
 
