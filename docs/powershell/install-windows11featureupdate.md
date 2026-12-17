@@ -31,8 +31,8 @@ This helps ensure that the update process runs smoothly without being blocked or
 
 - Windows 10 or Windows 11
 - Administrative privileges
-- Internet connectivity
-- 64GB+ free space on the system drive
+- Internet connectivity, including access to ProVal's File Server for the Strapper module and the vendor update scripts
+- 64GB+ free space on the system drive (24GB on Windows 11 24H2, build 10.0.26100, or newer)
 - [Windows 11 Compatible Machine](https://www.microsoft.com/en-us/windows/windows-11-specifications)
 
 ## Process
@@ -50,6 +50,7 @@ The script operates in multiple phases to accomplish the upgrade:
 2. **OEM Update Maintenance**:
    - **Manufacturer-Specific Updates**: Installs vendor BIOS, firmware, and driver updates by downloading and running the standardized vendor update scripts for Dell (`Initialize-DellCommandUpdate.ps1`), HP (`Initialize-HPImageAssistant.ps1`), and Lenovo (`Install-LenovoUpdates.ps1`).
    - **Generic Updates**: Uses `Install-WindowsUpdates.ps1` (Drivers and Tools categories) for other manufacturers.
+   - **Script Verification**: Each vendor update script is checked against its published hash before it runs. When a script can't be verified, the OEM updates are skipped for that pass and no unverified copy is run.
    - **Controlled Reboots**: After each OEM update pass, the script checks whether a restart is required before continuing.
 
 3. **Upgrade Execution**:
@@ -61,6 +62,7 @@ The script operates in multiple phases to accomplish the upgrade:
 4. **Post-Install Validation**:
    - **SetupDiag Analysis**: Uses Microsoft SetupDiag to analyze installation success or failure.
    - **Cleanup**: Performs automatic cleanup and logs results.
+   - **Reset**: Once the latest feature update is installed, the script removes its scheduled tasks and resets its progress, so it can run again when the next feature update is released.
 
 The script also schedules tasks to run itself after restarting the system to complete the upgrade process. It creates two scheduled tasks:
 
@@ -114,6 +116,14 @@ The script generates the following output files:
 ### 2026-12-16
 
 - Updated Strapper module installation method
+- The vendor update scripts are checked against their published hash before they run. A script that can't be verified isn't run, and a copy left from an earlier run is no longer used when the download fails.
+- Fixed the installation of the `PSWindowsUpdate` module, which failed when the Strapper module was already up to date.
+- A failed download of the OS support list no longer ends the upgrade cycle as if the latest feature update were installed.
+- Once the latest feature update is installed, the script resets its progress, so it runs again for the next feature update without manual cleanup.
+- The post-reboot task now always runs the latest version of the script.
+- Errors from earlier vendor update runs are no longer reported again.
+- The Windows 11 Installation Assistant is downloaded again for every upgrade attempt, and SetupDiag is stored in `C:\ProgramData\_Automation\App\SetupDiag` instead of the temp folder.
+- Fixed the wait timers. The internet check now waits 30 minutes, as intended.
 
 ### 2026-07-09
 
