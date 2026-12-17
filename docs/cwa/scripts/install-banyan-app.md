@@ -90,13 +90,8 @@ Automates installation of the **SonicWall Cloud Security Edge App** (previously 
 
 ### 2026-12-17
 
-- **Bug Fix:** Fixed Windows installations failing because the app version could not be found. Since v4.8.0, SonicWall's `latest` link points to an installer named `sonicwallcse-<version>-x64.exe` (currently `sonicwallcse-4.9.0-x64.exe`), and the version pattern in ProVal's copy of the vendor script did not allow for the `-x64` suffix. SonicWall had already fixed this in their own repository, but ProVal's copy was older than that fix. The version check now accepts the `-x64` suffix, and the download URL adds `-x64` for v4.8.0 and later.
-- **Signed PowerShell:** The Windows deployment now runs the ProVal code-signed `sonicwall-cse-windows.ps1`. The script takes the Invite Code and Deployment Key as named parameters (`-InviteCode`, `-DeploymentKey`) instead of `$args`, so it can stay signed and still receive each client's values at run time. The old positional form (`<InviteCode> <DeploymentKey> [AppVersion]`) still works.
-- **Error Handling:** The PowerShell now stops with one `ERROR:` line if the version lookup, download, installer signature check, installation or staging fails, and ends with a `SUCCESS:` line when the install completes.
-- **Installer Validation:** The downloaded installer runs only if it has a valid Authenticode signature from SonicWall.
-- **Signed-in User Detection:** If Windows does not report a console user (for example, in an RDP session), the script uses the owner of `explorer.exe` instead. When nobody is signed in, the app launch is skipped instead of failing.
-- **Reliability:** TLS 1.2 is turned on for Windows PowerShell 5.1. The temporary scheduled task replaces any copy left by an interrupted run, and the `SonicWall-CSE-App` firewall rule is created only if it does not already exist.
-- This change affects Windows only.
+- Synced changes from the upstream repository to our forked repository, [sonicwall-cse-app-installer](https://github.com/ProVal-Tech/sonicwall-cse-app-installer).
+- No changes were made to the Automate script.
 
 ### 2026-03-09
 
