@@ -9,7 +9,7 @@ tags: ['application', 'installation', 'vpn']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-03-09
+  date: 2026-12-17
 ---
 
 ## Summary
@@ -87,6 +87,11 @@ Automates installation of the **SonicWall Cloud Security Edge App** (previously 
 - Installed SonicWall Cloud Secure Edge (new software)
 
 ## Changelog
+
+### 2026-12-17
+
+- Synced changes from the upstream repository to our forked repository, [sonicwall-cse-app-installer](https://github.com/ProVal-Tech/sonicwall-cse-app-installer).
+- No changes were made to the Automate script.
 
 ### 2026-03-09
 
