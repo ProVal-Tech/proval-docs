@@ -34,6 +34,7 @@ This helps ensure that the update process runs smoothly without being blocked or
 - Internet connectivity, including access to ProVal's File Server for the Strapper module and the vendor update scripts
 - 64GB+ free space on the system drive (24GB on Windows 11 24H2, build 10.0.26100, or newer)
 - [Windows 11 Compatible Machine](https://www.microsoft.com/en-us/windows/windows-11-specifications)
+- Windows 11 24H2 or newer is recommended. See [Cautions](#cautions) before using the script on older machines.
 
 ## Process
 
@@ -98,9 +99,17 @@ The script generates the following output files:
 
 ## Cautions
 
+- The script uses the Windows 11 Installation Assistant, which always installs the latest available feature update. At the moment, that's Windows 11 26H2.
+- Windows 11 24H2 is the minimum version for installing Windows 11 26H2. On Windows 10, and on Windows 11 23H2 or older, the upgrade may or may not work.
 - The machine may restart up to 7 times to complete the upgrade process.
-- Be aware of [known issues](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2) with the feature update 24H2 before using the script.
 - The computer can restart at various points due to firmware, BIOS, driver updates, or the feature update itself.
+- Be aware of the [known issues](https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-26h2) with the feature update 26H2 before using the script.
+
+:::warning
+If this script is used to install Windows 11 26H2 on older machines (Windows 10, or Windows 11 23H2 and older) and the upgrade fails or breaks the machine, ProVal won't take responsibility for the failure or any breakage.
+
+For older machines, we recommend upgrading to Windows 11 24H2 first with [Invoke-Windows11InstallerWithPrompt](/docs/b2f20f90-99f9-4bb1-ac7a-a3939f73ccec). Once a machine runs 24H2, this script can install the latest available feature update, which is currently Windows 11 26H2.
+:::
 
 ## Dependencies
 
@@ -124,6 +133,8 @@ The script generates the following output files:
 - Errors from earlier vendor update runs are no longer reported again.
 - The Windows 11 Installation Assistant is downloaded again for every upgrade attempt, and SetupDiag is stored in `C:\ProgramData\_Automation\App\SetupDiag` instead of the temp folder.
 - Fixed the wait timers. The internet check now waits 30 minutes, as intended.
+- The helper script that starts the Windows 11 Installation Assistant is now code-signed.
+- Added cautions about installing Windows 11 26H2 on machines older than Windows 11 24H2, and updated the known issues link to 26H2.
 
 ### 2026-07-09
 
