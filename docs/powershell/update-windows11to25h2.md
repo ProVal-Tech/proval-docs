@@ -33,7 +33,7 @@ Each run ends with one result line that starts with `Success:` or `Failure:`. De
 ## What You Need
 
 - Windows 11 version 24H2: Home, Pro, Enterprise, Education, Enterprise multi-session, or IoT Enterprise
-- The August 29, 2025 update (KB5064081) or any later monthly update installed
+- The August 29, 2025 update (KB5064081) or any later monthly update installed. [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) installs a suitable update on devices that don't have one.
 - An Intel or AMD (x64) or Arm64 processor
 - The script running as SYSTEM or a local administrator through your RMM platform
 - Internet access to Microsoft's download servers
@@ -80,7 +80,7 @@ With no parameters, the script upgrades eligible devices and restarts them after
 |--------|--------|
 | Windows 11 24H2, all requirements met | Upgraded to 25H2. Returns `Success:`. |
 | Windows 11 25H2 or newer | Returns `Success:`. No changes. |
-| Windows 11 24H2 without the required update | Returns `Failure:`. No changes. Install the latest monthly update and run again. |
+| Windows 11 24H2 without the required update | Returns `Failure:`. No changes. Run [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) or install the latest monthly update, then run again. |
 | Windows 11 23H2 or earlier, or Windows 10 | Returns `Failure:`. No changes. These versions need a full feature update instead. |
 | Windows 11 LTSC edition or Windows Server | Returns `Failure:`. No changes. Not eligible for this upgrade. |
 | Device under a safeguard hold | Returns `Failure:`. No changes, unless `IgnoreSafeguardHold` is used. |
@@ -144,7 +144,7 @@ Failures stop the script with an error, so your RMM platform reports the run as 
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
-| The required update is missing | The device is older than build 26100.5074. | Install the latest monthly update, restart, and run again. |
+| The required update is missing | The device is older than build 26100.5074. | Run [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) or install the latest monthly update, restart, and run again. |
 | A safeguard hold is reported | Microsoft found a known issue on this device's configuration. | Search the safeguard ID on the [Windows release health dashboard](https://learn.microsoft.com/windows/release-health/). Wait for the release, or test the device and use `IgnoreSafeguardHold`. |
 | A hold is reported, but the issue is resolved | SSL inspection blocks the device from refreshing its compatibility data. | Exclude `adl.windows.com` and `settings.data.microsoft.com` from SSL inspection. |
 | The download fails | The device cannot reach Microsoft's download servers. | Allow HTTPS to `catalog.sf.dl.delivery.mp.microsoft.com` and run again. |
@@ -177,6 +177,7 @@ This script installs version 25H2 only. Microsoft has announced version 26H2 as 
 ### 2026-12-16
 
 - Updated Strapper module installation method
+- Added links to [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494), which installs the required monthly update on devices that don't have it
 
 ### 2026-09-28
 

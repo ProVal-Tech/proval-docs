@@ -31,7 +31,7 @@ You want a fast, low-disruption upgrade that you can deploy from NinjaOne, Datto
 ## What You Need
 
 - Windows 11 version 25H2: Home, Pro, Enterprise, Education, Enterprise multi-session, or IoT Enterprise
-- The September 2026 update (KB5124010) or any later monthly update installed
+- The September 2026 update (KB5124010) or any later monthly update installed. [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) installs it on devices that don't have it.
 - An Intel or AMD (x64) or Arm64 processor
 - The script running as SYSTEM or a local administrator through your RMM platform
 - Internet access to Microsoft's download servers
@@ -74,7 +74,7 @@ With no parameters, the script upgrades eligible devices and restarts them after
 | --- | --- |
 | Windows 11 25H2, all requirements met | Upgraded to 26H2. Returns `Success:`. |
 | Windows 11 build 26300 or later, including version 26H1 | Returns `Success:`. No changes. |
-| Windows 11 25H2 without the required update | Returns `Failure:`. No changes. Install the latest monthly update and run again. |
+| Windows 11 25H2 without the required update | Returns `Failure:`. No changes. Run [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) or install the latest monthly update, then run again. |
 | Windows 11 24H2 | Returns `Failure:`. No changes. This script upgrades 25H2 only. Upgrade to 25H2 first. |
 | Windows 11 23H2 or earlier, or Windows 10 | Returns `Failure:`. No changes. These versions need a full feature update instead. |
 | Windows 11 LTSC edition or Windows Server | Returns `Failure:`. No changes. Not eligible for this upgrade. |
@@ -135,7 +135,7 @@ What happens:
 
 | Problem | Cause | Solution |
 | --- | --- | --- |
-| The required update is missing | The device is older than build 26200.9550. | Install the latest monthly update, restart, and run again. |
+| The required update is missing | The device is older than build 26200.9550. | Run [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494) or install the latest monthly update, restart, and run again. |
 | The device is on Windows 11 24H2 | This script upgrades 25H2 only. | Upgrade the device to 25H2 first, then run this script. |
 | A safeguard hold is reported | Microsoft found a known issue on this device's configuration. | Search the safeguard ID on the [Windows release health dashboard](https://learn.microsoft.com/windows/release-health/). Wait for the release, or test the device and use `IgnoreSafeguardHold`. |
 | A hold is reported, but the issue is resolved | SSL inspection blocks the device from refreshing its compatibility data. | Exclude `adl.windows.com` and `settings.data.microsoft.com` from SSL inspection. |
@@ -167,6 +167,7 @@ This script does not upgrade Windows 11 version 24H2 directly. Although Microsof
 ### 2026-12-16
 
 - Updated Strapper module installation method
+- Added links to [Install-EnablementPackagePrerequisite](/docs/cf943d8c-c772-4f70-886a-299ab2fa4494), which installs the required monthly update on devices that don't have it
 
 ### 2026-11-09
 
