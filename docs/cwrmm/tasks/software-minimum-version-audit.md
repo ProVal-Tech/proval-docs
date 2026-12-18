@@ -220,8 +220,6 @@ Repeat these steps for each software to check. Create the software's [`MinVer_<S
 5. Add row 7 as described below.
 6. Click `Save`.
 
-![Image](../../../static/img/docs/cfe59443-6518-4d10-a216-3c85b84a58f6/image-14.webp)
-
 ### Row 7 Function: Set Custom Field ( `MinVer_<Software>` = @swcheck:status@ )
 
 Add a row after row 6 and select the `Set Custom Field` function.
@@ -232,11 +230,11 @@ Add a row after row 6 and select the `Set Custom Field` function.
 - **Continue on Failure:** `True`
 - **Operating System:** `Windows`
 
-![Image12](../../../static/img/docs/cfe59443-6518-4d10-a216-3c85b84a58f6/image12.webp)
+![Image](../../../static/img/docs/cfe59443-6518-4d10-a216-3c85b84a58f6/image-15.webp)
 
 ### Completed Task for a Software
 
-![Image](../../../static/img/docs/cfe59443-6518-4d10-a216-3c85b84a58f6/image-15.webp)
+![Image](../../../static/img/docs/cfe59443-6518-4d10-a216-3c85b84a58f6/image-14.webp)
 
 ### Change the Minimum Version
 
