@@ -8,6 +8,8 @@ description: 'Documentation for the Remove-Font command to remove one or more in
 tags: ['windows']  
 draft: false  
 unlisted: false  
+last_update:
+  date: 2026-12-16
 ---  
 
 ## Description  
@@ -60,6 +62,10 @@ Get-ChildItem -Path (New-Object -ComObject Shell.Application).Namespace(0x14).Se
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

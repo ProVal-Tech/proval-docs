@@ -9,7 +9,7 @@ tags: ['security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -76,6 +76,10 @@ Sets the specified user as the last logged-in user and restarts the computer imm
 - .\\Set-LastLoggedOnUser-Error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

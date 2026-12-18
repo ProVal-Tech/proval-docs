@@ -9,7 +9,7 @@ tags: ['windows', 'uninstallation', 'application']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-12
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -74,6 +74,10 @@ The script is executed using PowerShell and requires specific parameters to perf
 
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-12
 

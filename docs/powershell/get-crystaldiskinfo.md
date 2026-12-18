@@ -9,7 +9,7 @@ tags: ['performance', 'report', 'software', 'hardware']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-14
+  date: 2026-12-16
 ---
 
 ## What it does
@@ -180,6 +180,10 @@ Execution logs and error traces are saved to the working directory.
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-14
 

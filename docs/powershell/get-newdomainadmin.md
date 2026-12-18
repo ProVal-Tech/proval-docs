@@ -9,7 +9,7 @@ tags: ['active-directory', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -36,6 +36,10 @@ If the script has not been run previously, the admin data is saved to the table,
 - Get-NewDomainAdmin_admins
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

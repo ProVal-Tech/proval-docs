@@ -9,7 +9,7 @@ tags: ['windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -100,6 +100,10 @@ Display a pop-up with a purple filled title size 25 in yellow writing and a gree
 - `.\Show-Prompt-log.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

@@ -9,7 +9,7 @@ tags: ['software', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-04-14
+  date: 2026-12-16
 ---
 
 ## Description
@@ -130,6 +130,10 @@ Run with custom OneCLI arguments:
 
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-04-14
 

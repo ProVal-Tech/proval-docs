@@ -9,7 +9,7 @@ tags: ['monitoring', 'reboot', 'alerting', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-29
+  date: 2026-12-16
 ---
 
 ## Description
@@ -88,6 +88,10 @@ Each run logs:
 If the last boot time cannot be retrieved, the script logs an error and exits with code 1.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-29
 

@@ -9,7 +9,7 @@ tags: ['security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-10
+  date: 2026-12-16
 ---
 
 ## Description
@@ -78,6 +78,10 @@ Location of output for log and error files.
 
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-10
 

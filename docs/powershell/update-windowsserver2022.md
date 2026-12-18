@@ -9,7 +9,7 @@ tags: ['upgrade', 'windows', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-26
+  date: 2026-12-16
 ---
 
 ## Description
@@ -149,6 +149,10 @@ You'll know it worked when you run the script again after the upgrade and it ret
 - [Upgrade domain controllers to a newer version of Windows Server](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-11-26
 

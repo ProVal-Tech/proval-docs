@@ -9,7 +9,7 @@ tags: ['secureboot','compliance','certificates']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-02-17
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -53,6 +53,10 @@ The script writes logs and error files next to the script by default:
     .\Remediate-SecureBootCompliance2026-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-02-17
 

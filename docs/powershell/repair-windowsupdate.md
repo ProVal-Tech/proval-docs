@@ -9,7 +9,7 @@ tags: ['update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-18
+  date: 2026-12-16
 ---
 
 ## Description
@@ -77,6 +77,10 @@ Run only DISM and SFC repairs without resetting Windows Update settings:
   .\Repair-WindowsUpdate-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-18
 

@@ -9,7 +9,7 @@ tags: ['connectwise', 'application', 'installation', 'uninstallation', 'windows'
 draft: false
 unlisted: false
 last_update:
-  date: 2026-05-28
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -164,6 +164,10 @@ C:\ProgramData\_Automation\app\ITSPlatform\ITSPlatform-install.log
 ```
 
 ## ChangeLog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-05-28
 

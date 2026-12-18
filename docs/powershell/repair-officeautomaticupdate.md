@@ -9,7 +9,7 @@ tags: ['office365', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -38,6 +38,10 @@ Performs a check and repair of Office 365.
 - `.\Repair-OfficeAutomaticUpdate-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

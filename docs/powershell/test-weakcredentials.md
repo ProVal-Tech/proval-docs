@@ -8,6 +8,8 @@ description: 'Documentation for the Test-WeakCredentials command to identify use
 tags: ['active-directory', 'security']  
 draft: false  
 unlisted: false  
+last_update:
+  date: 2026-12-16
 ---  
 
 ## Description  
@@ -52,6 +54,10 @@ This will download the 12GB password list, execute that query to compare values,
 PSObject
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

@@ -9,7 +9,7 @@ tags: ['windows', 'disk-cleanup', 'installation', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-12
+  date: 2026-12-16
 ---
 
 ## Description
@@ -116,6 +116,10 @@ CsvLogPath           : C:\ProgramData\_Automation\Script\Manage-WindowsInstaller
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-12
 

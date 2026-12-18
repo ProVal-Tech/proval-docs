@@ -9,7 +9,7 @@ tags: ['security', 'software', 'uninstallation']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -34,6 +34,10 @@ Runs McAfee's publicly available Removal Tool with parameters to remove all prod
 - .\Remove-McAfeeSoftware-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

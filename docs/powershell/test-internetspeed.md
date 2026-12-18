@@ -9,7 +9,7 @@ tags: ['networking', 'performance', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-04
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -113,6 +113,10 @@ Log files (next to the script):
 - `.\Test-InternetSpeed-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-12-04
 

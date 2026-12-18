@@ -9,7 +9,7 @@ tags: ['security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-05-28
+  date: 2026-12-16
 ---
 
 ## Description
@@ -51,6 +51,10 @@ Use this command to remove the installed Windows Defender feature from Windows S
 - Optional server restart when feature removal succeeds
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-05-28
 

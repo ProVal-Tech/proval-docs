@@ -9,7 +9,7 @@ tags: ['active-directory', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-27
+  date: 2026-12-16
 ---
 
 ## Description
@@ -67,6 +67,10 @@ This creates a file named `Dev-Win10-2-OfflineJoin.txt` in the following directo
 - `djoin.exe` command results.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-27
 

@@ -9,7 +9,7 @@ tags: ['application', 'installation', 'software', 'dell', 'drivers']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-22
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -140,6 +140,10 @@ Last command exit code: 0
 - [DCU Exit Code Documentation](https://www.dell.com/support/manuals/en-aw/command-update/dcu_rg/command-line-interface-error-codes?guid=guid-fbb96b06-4603-423a-baec-cbf5963d8948&lang=en-us)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-22
 

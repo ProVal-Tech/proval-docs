@@ -8,7 +8,9 @@ description: 'Documentation for the Get-CWABackup command to return all Labtech*
 tags: ['backup', 'recovery', 'software']  
 draft: false  
 unlisted: false  
----  
+last_update:
+  date: 2026-12-16
+---
 
 ## Description  
 Returns all Labtech*.zip files from any Labtech backup location.  
@@ -27,6 +29,10 @@ Returns all Labtech backup files.
 System.Object
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

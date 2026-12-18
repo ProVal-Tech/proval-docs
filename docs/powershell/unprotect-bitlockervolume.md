@@ -9,7 +9,7 @@ tags: ['disk-encryption', 'recovery', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -43,6 +43,10 @@ Disables BitLocker protection on all volumes.
 - `.\Unprotect-BitLockerVolume-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

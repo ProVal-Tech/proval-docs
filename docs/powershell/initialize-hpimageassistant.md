@@ -9,7 +9,7 @@ tags: ['hp', 'firmware', 'bios', 'drivers']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-16
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -145,6 +145,10 @@ CvaUrl           : ftp.hp.com/pub/softpaq/sp107501-108000/sp107620.cva
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-16
 

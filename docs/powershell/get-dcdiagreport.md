@@ -9,7 +9,7 @@ tags: ['active-directory', 'report', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -49,6 +49,10 @@ Must be run on a domain controller.
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

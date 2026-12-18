@@ -9,7 +9,7 @@ tags: ['microsoft365', 'office365', 'deployment', 'onboarding', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-02
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -189,6 +189,10 @@ Deleting the folder (if created) removes the grouped shortcuts from every user's
 - **[Invoke-OfficeScrub](/docs/e9253255-9a1f-4392-8ec6-9f7fb6e401ed)** — removes Microsoft Office products when a reinstall is needed.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-02
 

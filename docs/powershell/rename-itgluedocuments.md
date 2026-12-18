@@ -9,7 +9,7 @@ tags: []
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -26,6 +26,10 @@ Parses through CSV exports from the conversion and directly from ITGlue to renam
 - `.\skippeddocs.csv`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

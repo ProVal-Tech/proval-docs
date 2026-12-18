@@ -9,7 +9,7 @@ tags: ['security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-04-10
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -88,6 +88,10 @@ Remove-UserProfile.ps1 -SID "S-1-5-21-3623811015-3361044348-30300820-1013"
     ./Remove-UserProfile-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

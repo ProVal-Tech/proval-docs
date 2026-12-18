@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-03
+  date: 2026-12-16
 ---
 
 ## Description
@@ -47,6 +47,10 @@ This script does not require any additional parameters for its execution. To use
 - Deploy-MSTeams-Error.txt
 
 ## Changelog  
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-12-03  
 

@@ -9,7 +9,7 @@ tags: ['networking', 'wireless']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -36,6 +36,10 @@ Removes the Wi-Fi profile named 'MyWifi' from the system.
 - .\Remove-WifiProfile-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

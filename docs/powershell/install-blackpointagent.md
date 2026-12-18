@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-03
+  date: 2026-12-16
 ---
 
 ## What it does
@@ -82,6 +82,10 @@ Both files are created in the folder where the script runs:
 Attach both files when contacting support.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-11-03
 

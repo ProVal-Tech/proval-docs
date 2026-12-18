@@ -9,7 +9,7 @@ tags: ['disk', 'diskspace', 'usage', 'report', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-05
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -266,6 +266,10 @@ Deployed and removed during the run:
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-05
 

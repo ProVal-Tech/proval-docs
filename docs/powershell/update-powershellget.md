@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -29,6 +29,10 @@ Installs or updates PowerShellGet to the latest version available in the PowerSh
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

@@ -9,7 +9,7 @@ tags: ['hyper-v', 'virtualization', 'windows', 'reboot']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-24
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -198,6 +198,10 @@ If the host rebooted but the post-reboot restore did not complete successfully:
 3. **Review the logs** at `C:\ProgramData\_Automation\Script\Set-VMState\Set-VMState-log.txt` to identify why the automated resume failed.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-07-24
 

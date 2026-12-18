@@ -9,7 +9,7 @@ tags: ['performance', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -47,6 +47,10 @@ The location of output for log, result, and error files:
 This script may take more than 30 minutes to complete.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

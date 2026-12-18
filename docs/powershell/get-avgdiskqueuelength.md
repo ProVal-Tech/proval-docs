@@ -9,7 +9,7 @@ tags: ['performance', 'report', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -60,6 +60,10 @@ This example runs the script to calculate the average of the last 5 samples of t
 - `.\Get-AvgDiskQueueLength-Error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

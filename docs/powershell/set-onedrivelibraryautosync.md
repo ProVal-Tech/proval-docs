@@ -9,7 +9,7 @@ tags: ['software', 'windows', 'onedrive']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-15
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -172,6 +172,10 @@ Log files (next to the script):
 - `.\Set-OneDriveLibraryAutoSync-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-10-15
 

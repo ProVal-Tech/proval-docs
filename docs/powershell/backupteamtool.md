@@ -9,7 +9,7 @@ tags: []
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -57,6 +57,10 @@ Enter the choice of action to perform:
 - `BackupTeamTool-Error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

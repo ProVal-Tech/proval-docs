@@ -9,7 +9,7 @@ tags: ['software', 'uninstallation']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -28,6 +28,10 @@ Fully removes Datto RMM from an endpoint.
 .\Remove-DattoRmmAgent-log.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

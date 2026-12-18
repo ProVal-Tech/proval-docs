@@ -9,7 +9,7 @@ tags: ['windows', 'patching']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-14
+  date: 2026-12-16
 ---
 
 ## Description
@@ -197,6 +197,10 @@ Log and error files are generated in the script's directory:
 - .\Install-WindowsUpdates-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-14
 

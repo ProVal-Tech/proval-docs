@@ -9,7 +9,7 @@ tags: ['installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-16
 ---
 
 ## Description
@@ -49,6 +49,10 @@ Installs Google Chrome (if missing), GCPW (if missing), and configures it for th
 - `.\Install-GCPW-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

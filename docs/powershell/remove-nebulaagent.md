@@ -9,7 +9,7 @@ tags: ['antivirus', 'malwarebytes', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-24
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -110,6 +110,10 @@ All three download methods returned something that is not a PE image, which almo
 Expected when the removal tool needs a reboot to finish. Reboot, then run again with `-DeepClean`.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-24
 

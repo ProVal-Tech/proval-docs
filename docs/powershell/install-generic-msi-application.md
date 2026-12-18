@@ -9,7 +9,7 @@ tags: ['installation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-06-05
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -168,6 +168,10 @@ C:\ProgramData\_Automation\App\My_Custom_App\My_Custom_App_install.log
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-06-05
 

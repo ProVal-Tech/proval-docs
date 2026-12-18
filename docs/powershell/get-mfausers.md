@@ -9,7 +9,7 @@ tags: ['microsoft365', 'security', 'identity', 'accounts', 'auditing', 'report',
 draft: false
 unlisted: false
 last_update:
-  date: 2026-08-17
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -328,6 +328,10 @@ Log files:
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-08-17
 

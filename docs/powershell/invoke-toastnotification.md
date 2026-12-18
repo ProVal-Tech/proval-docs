@@ -9,7 +9,7 @@ tags: ['notifications', 'reboot', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-07-31
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -19,11 +19,13 @@ A PowerShell script to create and manage Windows toast notifications with custom
 **Key Features:**
 
 - **Zero Window Flashing:** Utilizes a custom, compiled Go executable (`SilentLauncher.exe`) to guarantee that no console windows flash on the user's screen during task execution or button clicks.
-- **Intelligent Image Resolution:** Accepts image sources as URLs, local file paths, or bare file names. URLs are downloaded with automatic format detection. Local paths are validated and copied. Bare names are resolved from the built-in images shipped in the package.
+- **Verified Downloads:** The notification engine package and `SilentLauncher.exe` are checked against their published hashes before they are used.
+- **No Access for Standard Users:** Nothing in `ProgramData` is granted to or run by the logged-on user. A staging task running as SYSTEM copies everything the user needs into the profile of every signed-in user, and the user tasks run those copies.
+- **Intelligent Image Resolution:** Accepts image sources as URLs, local file paths (relative paths included), or bare file names. URLs are downloaded with automatic format detection. Local paths are validated and copied. Bare names are resolved from the built-in images shipped in the package.
 - Script monitors for button clicks for 600 seconds (10 minutes) after displaying the notification.
 - Automatically re-displays the notification exactly once if the "Learn More" button is clicked within the timeout period.
 - Deploys **signed, static helper scripts** to ensure integrity and security. Because these helpers are parameterized and encoded, their on-disk content remains byte-identical across deployments, allowing them to be Authenticode signed.
-- Provisions the Strapper logging module via **`Install-PSGalleryModule`**, bypassing the PackageManagement engine and avoiding dynamic .NET DLL compilation or NuGet provider bootstrapping.
+- Provisions the Strapper logging module via **`Install-PSGalleryModule`**, bypassing the PackageManagement engine and avoiding dynamic .NET DLL compilation or NuGet provider bootstrapping. Strapper is installed at the version approved by ProVal, from ProVal's File Server, not from the PowerShell Gallery.
 - Recommended minimum interval between two consecutive prompts is 30 minutes.
 
 **Acknowledgement:** Original engine concept sourced from [imabdk's Toast-Notification-Script](https://github.com/imabdk/Toast-Notification-Script).
@@ -32,8 +34,7 @@ A PowerShell script to create and manage Windows toast notifications with custom
 
 - PowerShell version 5.0 or later.
 - Windows 10 or later.
-- Network access to **ProVal's File Server** to download the notification engine package ([New-ToastNotification.zip](https://github.com/ProVal-Tech/Toast-Notification-Script/blob/master/ToastNotificationScript.zip)), the silent launcher ([SilentLauncher.exe](/docs/b0b9f423-eee3-4148-b8a0-e99400c45698)), and the module installer ([Install-PSGalleryModule.ps1](/docs/858fa597-2e08-4da4-ad6d-27ca62858547)).
-- Network access to **www.powershellgallery.com** (queried by `Install-PSGalleryModule` to resolve and download the Strapper module).
+- Network access to **ProVal's File Server** to download the notification engine package ([New-ToastNotification.zip](https://github.com/ProVal-Tech/Toast-Notification-Script/blob/master/ToastNotificationScript.zip)), the silent launcher ([SilentLauncher.exe](/docs/b0b9f423-eee3-4148-b8a0-e99400c45698)), the module installer ([Install-PSGalleryModule.ps1](/docs/858fa597-2e08-4da4-ad6d-27ca62858547)) and the Strapper module. Each download is checked against its published hash.
 - Administrative privileges (the script requires `-RunAsAdministrator` to create scheduled tasks and write to `$env:ProgramData`).
 
 ## Image Handling
@@ -46,13 +47,15 @@ When you supply a URL (for example `https://example.com/logo.gif`), the image is
 
 This means you can supply URLs pointing to any supported format, including URLs that do not contain a file extension (for example `https://www.provaltech.com/favicon`). The script will still determine the correct format.
 
+An image on ProVal's File Server is checked against its published hash before it is downloaded, and is not used when the check fails.
+
 ### Local Path
 
-When you supply a full local path or a UNC path (for example `C:\Images\logo.png` or `\\server\share\hero.jpg`), the file is validated for existence and supported extension, then copied into the working directory. This makes the deployment self-contained and independent of the original file location.
+When you supply a full local path or a UNC path (for example `C:\Images\logo.png` or `\\server\share\hero.jpg`), the file is validated for existence and supported extension, then copied into the working directory. This makes the deployment self-contained and independent of the original file location. A relative path such as `.\logo.png` is looked up in the current folder, then in the script's folder.
 
 ### Bare File Name
 
-When you supply only a file name without any path (for example `lazyCat.jpg` or `ToastLogoImageDefault.jpg`), the script searches the extracted package directory recursively for a matching file. This supports the built-in images shipped inside the `ToastNotificationScript.zip` package under the `Images` folder.
+When you supply only a file name without any path (for example `lazyCat.jpg` or `ToastLogoImageDefault.jpg`), the script searches the extracted package directory recursively for a matching file. This supports the built-in images shipped inside the `ToastNotificationScript.zip` package under the `Images` folder. When the package has no such image, a file of that name in the current folder or the script's folder is used.
 
 ### Supported Formats
 
@@ -60,7 +63,7 @@ When you supply only a file name without any path (for example `lazyCat.jpg` or 
 
 ### Failure Behaviour
 
-If a download fails, a local file is missing, an extension is unsupported, or a bare name cannot be found, the error is logged and the notification falls back to the packaged default image. The script does not exit.
+If a download fails, an image on ProVal's File Server fails its hash check, a local file is missing, an extension is unsupported, or a bare name cannot be found, the error is logged and the notification falls back to the packaged default image. The script does not exit.
 
 ## Payload Usage
 
@@ -192,22 +195,24 @@ Windows notification when you click `Feed at 8`:
 
 When you execute `Invoke-ToastNotification.ps1`, the following steps occur in order:
 
-1. The script downloads the notification engine package and `SilentLauncher.exe` from ProVal's File Server.
+1. The script checks the notification engine package and `SilentLauncher.exe` against their published hashes on ProVal's File Server. A matching copy on the device is reused; otherwise the file is downloaded and checked again. When a hash cannot be read or a download does not match, the script stops.
 2. Your supplied images are resolved (downloaded, copied, or located in the package) and placed in the working directory.
 3. An XML configuration file is generated from your parameters.
-4. A scheduled task is created to display the notification to the logged-on user.
-5. If `MaxOccurrences` is set (or `Repeat` is `Once`), a second scheduled task is created to automatically remove the notification after the specified number of displays.
-6. If `RunScriptButton` is used, a third scheduled task is created to watch for the button click and execute your script.
+4. A staging task is created. It runs as SYSTEM at every logon and shortly before each notification, and copies the engine, the configuration, the images, `SilentLauncher.exe` and the Run Script files into the profile of every signed-in user.
+5. A scheduled task is created to display the notification to the logged-on user from those copies, without elevation.
+6. If `MaxOccurrences` is set (or `Repeat` is `Once`), another scheduled task is created to automatically remove the notification after the specified number of displays.
+7. If `RunScriptButton` is used, another scheduled task is created to watch for the button click and execute your script.
 
 ### Scheduled Task Timing
 
 | Task | Delay After Creation | Purpose |
 |---|---|---|
-| Notification task | 15 seconds | Displays the toast to the user |
+| Staging task | 15 seconds, and at every logon | Copies the user files 60 seconds before the notification |
+| Notification task | 75 seconds | Displays the toast to the user |
+| Run Script task | 120 seconds | Watches for the button click signal and runs your script |
 | Removal task | 15 minutes | Counts occurrences and cleans up when the limit is reached |
-| Run Script task | 60 seconds | Watches for the button click signal and runs your script |
 
-For recurring schedules, all tasks repeat on the same interval and the relative delays remain constant per cycle.
+For recurring schedules, all tasks repeat on the same interval and the relative delays remain constant per cycle. With `Repeat` set to `AtLogon`, the notification and Run Script tasks wait one minute after logon so the staging task has copied the files first.
 
 ### Automatic Removal Behaviour
 
@@ -218,7 +223,8 @@ When the notification count reaches `MaxOccurrences`, the removal script:
 3. Removes the Run Script task (if present).
 4. Removes the Notification task.
 5. Resets the occurrence counter.
-6. Removes itself last.
+6. Removes the staging task.
+7. Removes itself last.
 
 :::note
 Because `SilentLauncher.exe` waits for the PowerShell script to finish before exiting, the scheduled task remains in a **Running** state for the entire duration of the script. This is expected behaviour. Removing a task definition does not kill the running process; the script continues to completion regardless.
@@ -226,15 +232,15 @@ Because `SilentLauncher.exe` waits for the PowerShell script to finish before ex
 
 ## Generated Files and Scenario Breakdown
 
-When the script runs, it orchestrates several files and scheduled tasks within the working directory (`C:\ProgramData\_Automation\Script\New-ToastNotification\`). Below is an end-to-end breakdown of what is created and why:
+When the script runs, it orchestrates several files and scheduled tasks within the working directory (`C:\ProgramData\_Automation\Script\New-ToastNotification\`), plus the copies in each signed-in user's profile, shown below as `%LOCALAPPDATA%`. No permissions are granted to standard users on the working directory. Earlier versions granted all users full control of it; this version no longer does, and permissions already in place are left as they are. Below is an end-to-end breakdown of what is created and why:
 
 1. **Engine Package**
-   - `New-ToastNotification.zip`: The downloaded package from ProVal's File Server.
+   - `New-ToastNotification.zip`: The downloaded package from ProVal's File Server, checked against its published hash.
    - `New-ToastNotification\New-ToastNotification.ps1`: The core engine that renders the toast.
    - `New-ToastNotification\Images\`: Default logo and hero images (used when resolving bare file names).
 
 2. **Silent Launcher**
-   - `SilentLauncher.exe`: A compiled Go executable that runs scripts with the Windows API `CREATE_NO_WINDOW` flag. All scheduled tasks launch their targets through it to guarantee zero window flashing.
+   - `C:\ProgramData\_Automation\App\SilentLauncher\SilentLauncher.exe`: A compiled Go executable that runs scripts with the Windows API `CREATE_NO_WINDOW` flag, checked against its published hash. All scheduled tasks launch their targets through it (the user tasks through the user's copy) to guarantee zero window flashing.
 
 3. **Resolved Images** *(when `LogoImage` or `HeroImage` is supplied)*
    - `ToastLogoImage.<ext>`: The logo image resolved from a URL, local path, or built-in package image. The extension matches the actual format (`.gif`, `.png`, `.jpg`, `.ico`, etc.).
@@ -244,35 +250,46 @@ When the script runs, it orchestrates several files and scheduled tasks within t
 4. **Toast Configuration**
    - `config-toast-<scenario>.xml`: The generated XML configuration consumed by the notification engine. All image references in this file are local paths.
 
-5. **Notification Task**
-   - *Scheduled Task*: `Toast Notification - config-toast-<scenario>` (runs as the logged-on user).
-   - Action: Executes `SilentLauncher.exe`, passing `New-ToastNotification.ps1` and the XML config as arguments.
+5. **User Copies** *(made by the staging task)*
+   - `Copy-ToastUserFile.ps1`: A signed, static helper that copies the files below into the profile of every signed-in user. A copy is only replaced when it has changed.
+   - *Scheduled Task*: `Stage - Toast Notification - <config>` (runs as `NT AUTHORITY\SYSTEM`, at logon and 60 seconds before each notification).
+   - `%LOCALAPPDATA%\_Automation\App\SilentLauncher\SilentLauncher.exe`
+   - `%LOCALAPPDATA%\_Automation\Script\New-ToastNotification\New-ToastNotification\` (engine and images)
+   - `%LOCALAPPDATA%\_Automation\Script\New-ToastNotification\config-toast-<scenario>.xml` (with its paths pointing to the user folder)
+   - `%LOCALAPPDATA%\_Automation\Script\New-ToastNotification\ToastLogoImage.<ext>` and `ToastHeroImage.<ext>` (when custom images are used)
+   - The Run Script signal writer, and with `ScriptContext` set to `User` also the waiter and the script to run (see item 7).
 
-6. **Run Script Plumbing** *(Only if `RunScriptButton` is used)*
-   - `<config>-<ButtonName>.ps1`: A signed, static signal writer. When the button is clicked, it stamps the signal file below.
-   - `<config>-<ButtonName>.txt`: The signal file, written at the exact moment the button is clicked.
+6. **Notification Task**
+   - *Scheduled Task*: `Toast Notification - config-toast-<scenario>` (runs for the local Users group, without elevation).
+   - Action: Executes the user's copy of `SilentLauncher.exe`, passing the user's copies of `New-ToastNotification.ps1` and the XML config as arguments.
+
+7. **Run Script Plumbing** *(Only if `RunScriptButton` is used)*
+   - `<config>-<ButtonName>.ps1`: A signed, static signal writer. The user's copy runs when the button is clicked and stamps the signal file below.
+   - `%LOCALAPPDATA%\_Automation\Script\New-ToastNotification\<config>-<ButtonName>.txt`: The signal file, written at the exact moment the button is clicked.
    - `Toast_Notification_<config>_<ButtonName>.ps1`: A signed, static waiter script. It watches the signal file and, once stamped, launches the target `ScriptPath` via `SilentLauncher.exe` (if Hidden) or directly (if Interactive), then exits immediately.
    - *Scheduled Task*: `Toast Notification - <config> - <ButtonName>`.
-   - Action: Executes `SilentLauncher.exe`, passing the waiter `.ps1` script and parameters.
+   - With `ScriptContext` set to `User`, the task runs as the logged-on user, without elevation, and runs the user's copies of the waiter and of the script to run.
+   - With `ScriptContext` set to `System`, the task runs as SYSTEM, runs the waiter from the working directory, and watches the signal file in every signed-in user's profile.
 
-7. **Automatic Removal** *(Only if `MaxOccurrences` is set or `Repeat` is 'Once')*
+8. **Automatic Removal** *(Only if `MaxOccurrences` is set or `Repeat` is 'Once')*
    - `Stop-ToastNotification.ps1`: A signed, static helper that removes the tasks once the notification has been shown the maximum number of times.
    - *Scheduled Task*: `Remove - Toast Notification - <config>` (runs as `NT AUTHORITY\SYSTEM`).
-   - Action: Executes `SilentLauncher.exe`, passing `Stop-ToastNotification.ps1` and parameters.
+   - Action: Executes `SilentLauncher.exe`, passing `Stop-ToastNotification.ps1` and parameters. It removes the notification, Run Script and staging tasks, then itself.
 
-8. **Engine-Generated Files** *(Created dynamically when the notification task fires)*
-   - `ToastNotification.log`: Engine execution log.
+9. **Engine-Generated Files** *(Created dynamically, as the user, in `%LOCALAPPDATA%\_Automation\Script\New-ToastNotification\` when the notification task fires)*
+   - `ToastNotification.log`: Engine execution log. The staging task adds it to `C:\ProgramData\_Automation\Script\New-ToastNotification\ToastNotification.log` and removes it from the user folder.
    - `ToastReboot.cmd`: Reboot protocol handler.
    - `ToastRunPSScript.cmd`: Run Script protocol handler (invokes the signal writer).
    - `ToastLearnMore.cmd`: Learn More protocol handler (opens the URL and stamps `learn-more.txt`).
    - `learn-more.txt`: A stamp file. The engine polls this for up to 600 seconds. If updated, it re-displays the toast exactly once, then stops watching.
 
-9. **Strapper Module Logs**
+10. **Strapper Module Logs**
    - `Stop-ToastNotification-log.txt` / `Stop-ToastNotification-error.txt`: Written when the cleanup script runs.
+   - `Copy-ToastUserFile-log.txt` / `Copy-ToastUserFile-error.txt`: Written when the staging script runs.
    - `Invoke-ToastNotification-log.txt` / `Invoke-ToastNotification-error.txt`: Written by the Strapper module in the directory from which the main script was launched.
 
 :::note
-The helper PowerShell scripts deployed by this tool (the Run Script signal writer, `Stop-ToastNotification.ps1`, and the Run Script waiter) are written from a fixed, parameterized source. Their on-disk content never changes between runs, allowing them to be securely Authenticode signed. All varying data (like file paths) is passed to these helpers as parameters at call time, ensuring the signed content remains byte-identical. Every deployed `.ps1` file is written as UTF-8 without a byte order mark (BOM).  
+The helper PowerShell scripts deployed by this tool (the Run Script signal writer, `Stop-ToastNotification.ps1`, `Copy-ToastUserFile.ps1`, and the Run Script waiter) are written from a fixed, parameterized source. Their on-disk content never changes between runs, allowing them to be securely Authenticode signed. All varying data (like file paths) is passed to these helpers as parameters at call time, ensuring the signed content remains byte-identical. Every deployed `.ps1` file is written as UTF-8 without a byte order mark (BOM).  
 :::
 
 ## Parameters
@@ -315,9 +332,21 @@ The script generates log files for troubleshooting and auditing purposes:
 - `.\Invoke-ToastNotification-error.txt`
 - `$env:ProgramData\_Automation\Script\New-ToastNotification\Stop-ToastNotification-log.txt`
 - `$env:ProgramData\_Automation\Script\New-ToastNotification\Stop-ToastNotification-error.txt`
-- `$env:ProgramData\_Automation\Script\New-ToastNotification\ToastNotification.log`
+- `$env:ProgramData\_Automation\Script\New-ToastNotification\Copy-ToastUserFile-log.txt`
+- `$env:ProgramData\_Automation\Script\New-ToastNotification\Copy-ToastUserFile-error.txt`
+- `$env:ProgramData\_Automation\Script\New-ToastNotification\ToastNotification.log` (the engine log of every user)
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- Added a staging task that runs as SYSTEM and copies the engine, configuration, images, `SilentLauncher.exe` and Run Script files into the profile of every signed-in user. The notification and user-context Run Script tasks now run those copies, without elevation, and nothing in `ProgramData` is run by the user.
+- The working directory no longer grants all users full control. Permissions already in place are left as they are.
+- The notification engine package and `SilentLauncher.exe` are checked against their published hashes, and the script stops when they cannot be verified. `SilentLauncher.exe` now lives in `C:\ProgramData\_Automation\App\SilentLauncher`.
+- Images on ProVal's File Server are checked against their published hash, and image paths can now be relative.
+- The engine log of every user is collected in `ToastNotification.log` in the working directory.
+- Updated the task timings: staging task at 15 seconds, notification task at 75 seconds, Run Script task at 120 seconds.
 
 ### 2026-07-31
 

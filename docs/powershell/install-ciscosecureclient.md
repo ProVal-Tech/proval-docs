@@ -9,7 +9,7 @@ tags: ['installation', 'networking', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-11-14
+  date: 2026-12-16
 ---
 
 ## Description
@@ -77,6 +77,10 @@ This command will install all modules, including Umbrella, which require the Use
 - .\Install-CiscoSecureClient-error.txt
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 

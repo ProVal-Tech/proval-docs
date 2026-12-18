@@ -9,7 +9,7 @@ tags: ['update', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -21,8 +21,10 @@ The `Deploy-AvailableCumulativeUpdate.ps1` script automates the process of ensur
 - **PowerShell Version**: Requires PowerShell 5.0 or later.
 - **Operating System**: Windows 10 or higher.
 - **Administrative Privileges**: The script must be run as an administrator.
-- **Internet Access**: Required to download additional scripts and OS lifecycle information from remote repositories.
-- **Modules**: The `Strapper` and `PSWindowsUpdate` modules are required. The script ensures these are installed and up-to-date.
+- **Internet Access**: Required to download the helper scripts and the Strapper module from ProVal's File Server, the OS lifecycle information from `content.provaltech.com`, and the `PSWindowsUpdate` module from the PowerShell Gallery.
+- **Modules**:
+  - `Strapper` is installed at the version approved by ProVal, from ProVal's File Server, when the installed version is older. It is not installed from the PowerShell Gallery.
+  - `PSWindowsUpdate` is installed or updated from the PowerShell Gallery.
 
 ## Dependencies
 
@@ -33,12 +35,24 @@ The `Deploy-AvailableCumulativeUpdate.ps1` script automates the process of ensur
 
 1. **Compatibility Check**: Verifies that the operating system is Windows 10 or higher.
 2. **Preferences Configuration**: Configures PowerShell preferences for silent operation and secure communication.
-3. **Strapper Module Management**: Ensures the `Strapper` module is installed and up-to-date.
-4. **Retrieve Latest Installed CU**: Downloads and executes a script to retrieve information about the latest installed cumulative update.
-5. **Retrieve OS Support End Date**: Fetches OS lifecycle data to determine if the system is still supported.
-6. **Windows Update Repair**: Repairs Windows Update functionality if necessary.
-7. **Install Latest CU**: Checks for available cumulative updates and installs them if found.
+3. **Strapper Module Management**: Installs the approved version of the `Strapper` module from ProVal's File Server when the installed version is older.
+4. **Retrieve Latest Installed CU**: Runs a helper script to retrieve information about the latest installed cumulative update.
+5. **Retrieve OS Support End Date**: Fetches OS lifecycle data to determine if the system is still supported. A cumulative update cannot be installed on an End Of Life (EOL) machine.
+6. **Windows Update Repair**: Runs [Repair-WindowsUpdate](/docs/39345bfd-d9e2-4e68-9d7a-3e8b443140cc) to repair Windows Update functionality if necessary.
+7. **Install Latest CU**: Installs or updates the `PSWindowsUpdate` module, checks for available cumulative updates and installs them if found.
 8. **Reboot Handling**: Reboots the system if the `-Reboot` parameter is specified or logs a message advising a manual reboot.
+
+### Helper Script Verification
+
+Each helper script is kept in its own folder under `C:\ProgramData\_Automation\Script\` and checked against the hash published for it on ProVal's File Server before it runs:
+
+- A local copy that matches the published hash is reused.
+- Otherwise the helper script is downloaded again and checked once more.
+- When the published hash cannot be read, or the download still does not match, the copy is deleted and the script logs an error and stops. No unverified copy is run.
+
+:::note
+No permissions are granted on these folders, because the helper scripts run as SYSTEM from them. Earlier versions gave Everyone full control of the `Repair-WindowsUpdate` folder. This version no longer does, and permissions already on the folder are left in place.
+:::
 
 ## Payload Usage
 
@@ -77,10 +91,16 @@ Install the latest cumulative update without rebooting the system.
 
 ## Output
 
-- Deploy-AvailableCumulativeUpdate-log.txt  
-- Deploy-AvailableCumulativeUpdate-error.txt
+- `.\Deploy-AvailableCumulativeUpdate-log.txt`
+- `.\Deploy-AvailableCumulativeUpdate-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
+- The helper scripts are now checked against their published hash before they run. The script stops when a helper script cannot be verified.
+- Everyone is no longer given full control of the `Repair-WindowsUpdate` folder. Permissions already on the folder are left in place.
 
 ### 2025-04-24
 

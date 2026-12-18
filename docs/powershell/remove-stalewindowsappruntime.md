@@ -9,7 +9,7 @@ tags: ['software', 'cleanup', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-09-10
+  date: 2026-12-16
 ---
 
 ## Overview
@@ -207,6 +207,10 @@ The run also logs a summary object:
 The final log line begins with `Success:` or `Failure:` for the RMM platform to key off. A run that finds nothing removable reports `Success`, including when stranded packages remain.
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2026-09-10
 

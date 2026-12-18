@@ -9,7 +9,7 @@ tags: ['active-directory', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-07
+  date: 2026-12-16
 ---
 
 ## Description
@@ -60,6 +60,10 @@ This command will use the provided `.txt` file to offline join the computer to t
 - `.\\Join-Domain-error.txt`
 
 ## Changelog
+
+### 2026-12-16
+
+- Updated Strapper module installation method
 
 ### 2025-04-10
 
