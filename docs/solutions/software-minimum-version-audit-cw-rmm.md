@@ -6,7 +6,7 @@ title_meta: 'Software Minimum Version Audit (ConnectWise RMM)'
 keywords: ['software', 'version', 'minimum-version', 'compliance', 'audit', 'custom-fields', 'dynamic-groups', 'cw-rmm']
 description: 'Checks whether the installed version of a chosen software is at or above a minimum version on Windows endpoints in ConnectWise RMM, stores the result in an endpoint custom field for that software, and lists the endpoints below and at or above the minimum in dynamic groups.'
 tags: ['software', 'audit', 'compliance', 'custom-fields', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-17

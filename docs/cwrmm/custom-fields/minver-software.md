@@ -6,7 +6,7 @@ title_meta: 'MinVer_<Software>'
 keywords: ['software', 'version', 'minimum-version', 'compliance', 'audit', 'custom-fields', 'cw-rmm']
 description: 'Endpoint-level custom field, one per software, populated by the Software Minimum Version Audit task copy of that software. Stores ''Compliant'', ''Below Minimum'', ''Review'', or ''Not Installed'' with the lowest installed version and the minimum version.'
 tags: ['software', 'audit', 'compliance', 'custom-fields', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-17

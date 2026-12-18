@@ -6,7 +6,7 @@ title_meta: '<Software> - Below Minimum Version'
 keywords: ['software', 'version', 'minimum-version', 'compliance', 'audit', 'dynamic-groups', 'cw-rmm']
 description: 'Dynamic group, one per software, of the endpoints where the lowest installed version of the software is below the minimum version set in its Software Minimum Version Audit task.'
 tags: ['software', 'audit', 'compliance', 'dynamic-groups', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-17

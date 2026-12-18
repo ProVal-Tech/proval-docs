@@ -6,7 +6,7 @@ title_meta: 'Software Minimum Version Audit'
 keywords: ['software', 'version', 'minimum-version', 'compliance', 'audit', 'custom-fields', 'cw-rmm']
 description: 'Master task that checks whether the installed version of a software is at or above a minimum version on a Windows endpoint. Duplicate it for each software and add a row that writes the result to that software''s custom field.'
 tags: ['software', 'audit', 'compliance', 'custom-fields', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-17
