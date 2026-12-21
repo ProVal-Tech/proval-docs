@@ -35,14 +35,14 @@ The reboot order is:
 1. Download the component [Invoke - DC Reboot Sequence [WIN]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/invoke-dc-reboot-sequence-win.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-  ![Image 1](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/template1.webp)  
+  ![Image 1](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/import.webp)  
 4. After Importing the component to the Datto RMM, make sure to add the component to the `PVAL` Group always.  
     - Steps to Add the component under `PVAL` Group.  
     i. Click on `Drop Down Icon`.  
     ii. Click on `Add to Group`.  
-    ![Image 2](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/Image1.webp)  
+    ![Image 2](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/add-to-group-.webp)  
     iii. Select the group as `PVAL`  
-    ![Image 3](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/image1.webp)
+    ![Image 3](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/pval.webp)
 5. Create the job that runs the component on the domain controllers, and set its variables.  
     i. Create a scheduled job (or a quick job for an immediate run) that targets **every DC in the reboot order**. Each DC can only reboot itself, so a DC that does not run the job is not rebooted.  
     ii. Add the component `Invoke - DC Reboot Sequence [WIN]`, then close the component pane to return to the job page. The component's variables are shown there with their default values.  
