@@ -18,15 +18,9 @@ This condition runs the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-
 
 ## Details
 
-**Name:** Drive Error and Raid Failure - Servers  
-**Description:** Runs the Drive Error and Raid Failure automation every 60 minutes and alerts when it finds drive or RAID errors in the System event log (result code 1).  
-**Recommended Agent Policies:** Windows Server  
-**Condition Type:** Script Result Condition  
-**Automation:** [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497)  
-**Run Every:** 60 minutes  
-**Result Code:** Equal to `1`  
-**Script Variables:** Leave empty to use the custom field values  
-**ConnectWise Manage Ticket Template:** [Drive Error and Raid Failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce)  
+- **Name:** `Drive Error and Raid Failure - Servers`  
+- **Description:** `Runs the Drive Error and Raid Failure automation every 60 minutes and alerts when it finds drive or RAID errors in the System event log (result code 1).`  
+- **Recommended Agent Policies:** `Windows Server`  
 
 :::note  
 Keep [cPVAL Drive Errors Lookback Minutes](/docs/7fa4cf6e-875a-4d50-9e92-cf88f3be8c09) at `60` to match the 60-minute run interval. Result code `2` is reserved for generic script failures (the check could not run, for example because a setting is missing) and does not raise this alert.  
