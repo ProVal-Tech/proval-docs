@@ -9,7 +9,7 @@ tags: ['windows', 'auditing', 'uninstallation', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Summary
@@ -56,10 +56,9 @@ If only Uninstall CrowdStrike is listed, click **Add automation**, add **CrowdSt
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
 - Documented the trigger criteria and the two automations, with the file transfer first.
-- Added all dependencies.
 
 ### 2026-10-14
 

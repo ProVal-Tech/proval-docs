@@ -9,7 +9,7 @@ tags: ['windows', 'auditing', 'uninstallation', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Purpose
@@ -26,7 +26,7 @@ If CrowdStrike tamper protection is enabled, the uninstallation needs the device
     1. [File Transfer - CrowdStrike Uninstaller](/docs/7041c5e0-2aea-4dd7-a657-b8a5ae4caeff) copies `CsUninstallTool.exe` to `C:\ProgramData\_automation\script\Crowdstrike`.
     2. [Uninstall CrowdStrike](/docs/3d721829-3986-4700-8eb5-5b1f746d460a) runs `CsUninstallTool.exe` from that folder. It uses the maintenance token or password from the custom fields if tamper protection requires them.
 
-:::warning
+:::warning  
 The uninstall script doesn't download the uninstaller. It only uses the copy the file transfer puts in `C:\ProgramData\_automation\script\Crowdstrike`. If the file transfer is missing from the compound condition, or is listed after the uninstall script, the uninstallation fails with `File not found. Please check if the NinjaOne file transfer completed successfully.`
 :::
 
@@ -92,7 +92,7 @@ Create [File Transfer - CrowdStrike Uninstaller](/docs/7041c5e0-2aea-4dd7-a657-b
 Download `CsUninstallTool.exe` (Falcon Windows Sensor Uninstallation Tool) from the CrowdStrike Falcon console for the partner's cloud region (US-1, US-2, or EU-1). Upload the `.exe` itself. It doesn't need to be zipped.
 
 :::note
-If you upload a `.zip` instead, tick **Expand .zip file after transfer**, and make sure `CsUninstallTool.exe` is at the top level of the archive. NinjaOne keeps the folder structure inside the archive, so an executable inside a subfolder won't be found by the uninstall script.
+If you upload a `.zip` instead, enable **Expand .zip file after transfer** checkbox, and make sure `CsUninstallTool.exe` is at the top level of the archive. NinjaOne keeps the folder structure inside the archive, so an executable inside a subfolder won't be found by the uninstall script.
 :::
 
 After you click **Submit**, NinjaOne scans the file on the **Under review** tab of the Automation Library. The file transfer can only be added to the compound conditions after it moves to the **Automations** tab.
@@ -135,7 +135,7 @@ The file transfer was originally named `CrowdStrike`. In environments set up bef
 
 **Q: Does the solution support both servers and workstations?**
 
-A: Yes. There is a separate compound condition for each. The value of cPVAL Uninstall CrowdStrike decides which of them run.
+A: Yes. There is a separate compound condition for each. The value of `cPVAL Uninstall CrowdStrike` decides which of them run.
 
 **Q: What happens if CrowdStrike isn't installed on a device?**
 
@@ -167,13 +167,14 @@ A: Yes. On the device, run these two automations in order:
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
-- Added a How It Works section and the required order of automations in both compound conditions.
-- Added the file transfer settings, and a note on using a `.zip` with **Expand .zip file after transfer**.
-- Added Step 5 to turn on uninstallation, and a note for environments set up before 2026-11-04.
-- Added FAQs on `.exe` versus `.zip` and on the "File not found" error.
-- Fixed the cPVAL Uninstall CrowdStrike link and the Uninstall CrowdStrike - Workstations name in Associated Content.
+- Document related changes only:
+    - Added a `How It Works` section and the required order of automation in both compound conditions.
+    - Added the file transfer settings, and a note on using a `.zip` with **Expand .zip file after transfer**.
+    - Added Step 5 to turn on uninstallation, and a note for environments set up before 2026-11-04.
+    - Added FAQs on `.exe` versus `.zip` and on the "File not found" error.
+    - Fixed the `cPVAL Uninstall CrowdStrike` link and the Uninstall CrowdStrike - Workstations name in Associated Content.
 
 ### 2026-11-04
 

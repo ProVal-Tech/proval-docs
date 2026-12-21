@@ -9,7 +9,7 @@ tags: ['windows', 'auditing', 'uninstallation', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Overview
@@ -63,11 +63,11 @@ After you click **Submit**, NinjaOne scans the file on the **Under review** tab 
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
-- Added the path location, the configuration settings, and the required position before Uninstall CrowdStrike in both compound conditions.
-- Added a note on using a `.zip` with **Expand .zip file after transfer**.
-- Fixed the note formatting.
+- Document related changes only:
+  - Added the path location, the configuration settings, and the required position before Uninstall CrowdStrike in both compound conditions.
+  - Added a note on using a `.zip` with **Expand .zip file after transfer**.
 
 ### 2026-11-04
 

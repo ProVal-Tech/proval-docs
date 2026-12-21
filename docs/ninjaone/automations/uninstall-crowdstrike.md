@@ -9,7 +9,7 @@ tags: ['windows', 'auditing', 'uninstallation', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Overview
@@ -18,7 +18,7 @@ This script removes the CrowdStrike Falcon Sensor from a Windows device by runni
 
 ## Requirements
 
-The script doesn't download the uninstaller. It runs the copy that [File Transfer - CrowdStrike Uninstaller](/docs/7041c5e0-2aea-4dd7-a657-b8a5ae4caeff) places at:
+The script doesn't download the uninstaller. It runs the [File Transfer - CrowdStrike Uninstaller](/docs/7041c5e0-2aea-4dd7-a657-b8a5ae4caeff) and places the exe file at:
 
 `C:\ProgramData\_automation\script\Crowdstrike\CsUninstallTool.exe`
 
@@ -68,10 +68,11 @@ Check that the file transfer ran before the script, that it uploads the `.exe`, 
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
-- Added the Requirements section: the uninstaller location, the required order in the compound conditions, and the `File not found` error.
-- Added the custom fields to Dependencies.
+- Document related changes only:
+  - Added the `Requirements` section: the uninstaller location, the required order in the compound conditions, and the `File not found` error.
+  - Added the custom fields to Dependencies.
 
 ### 2026-10-14
 
