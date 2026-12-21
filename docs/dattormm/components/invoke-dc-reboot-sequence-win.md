@@ -5,8 +5,8 @@ title: 'Invoke - DC Reboot Sequence [WIN]'
 title_meta: 'Invoke - DC Reboot Sequence [WIN]'
 keywords: ['domain controller', 'reboot', 'fsmo', 'pdc emulator', 'active directory', 'maintenance']
 description: 'Reboots domain controllers one at a time with a gap between them, and only after confirming the other domain controllers are online.'
-tags: ['active-directory', 'reboot', 'datto', 'windows']
-draft: false
+tags: ['active-directory', 'datto', 'reboot', 'windows']
+draft: true
 unlisted: false
 last_update:
   date: 2026-12-21
@@ -35,14 +35,14 @@ The reboot order is:
 1. Download the component [Invoke - DC Reboot Sequence [WIN]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/invoke-dc-reboot-sequence-win.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-  ![Image 1](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/import.webp)  
+  ![Image 1](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/template1.webp)  
 4. After Importing the component to the Datto RMM, make sure to add the component to the `PVAL` Group always.  
     - Steps to Add the component under `PVAL` Group.  
     i. Click on `Drop Down Icon`.  
     ii. Click on `Add to Group`.  
-    ![Image 2](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/add-to-group-.webp)  
+    ![Image 2](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/Image1.webp)  
     iii. Select the group as `PVAL`  
-    ![Image 3](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/pval.webp)
+    ![Image 3](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/image1.webp)
 5. Create the job that runs the component on the domain controllers, and set its variables.  
     i. Create a scheduled job (or a quick job for an immediate run) that targets **every DC in the reboot order**. Each DC can only reboot itself, so a DC that does not run the job is not rebooted.  
     ii. Add the component `Invoke - DC Reboot Sequence [WIN]`, then close the component pane to return to the job page. The component's variables are shown there with their default values.  
@@ -70,6 +70,10 @@ Validates the reboot plan without rebooting anything. Each DC shows the componen
 RunMode = Validate only - no reboot
 ```
 
+**Screenshot:**
+
+![Example 1](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example1.webp)
+
 ### Example 2
 
 Reboots both DCs in FSMO role order. `DCServer1` checks that `DCServer2` answers ping and restarts about one minute later. `DCServer2` waits 30 minutes, checks that `DCServer1` is back online, then restarts at about 02:30. If `DCServer1` is not back online after 3 attempts, `DCServer2` skips its reboot and stays up, and its job ends with exit code `1` (`SKIPPED DCServer2: Partner check failed`).
@@ -80,6 +84,10 @@ MinutesBetweenReboots = 30
 WaitForTurnInOrder    = True
 ```
 
+**Screenshot:**
+
+![Example 2](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example2.webp)
+
 ### Example 3
 
 Reboots the DCs in a fixed order given by name, instead of FSMO role order. The `Ordering` line in the log shows `Manual order (role-based ordering suspended)`. If the PDC Emulator is not last in the list, the log shows a note and the listed order is still followed.
@@ -88,6 +96,10 @@ Reboots the DCs in a fixed order given by name, instead of FSMO role order. The 
 RunMode       = Live - reboot
 DCRebootOrder = DCServer1,DCServer2
 ```
+
+**Screenshot:**
+
+![Example 3](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example3.webp)
 
 ### Example 4
 
@@ -98,6 +110,10 @@ RunMode       = Live - reboot
 DCRebootOrder = 10.0.0.11,10.0.0.12
 ```
 
+**Screenshot:**
+
+![Example 4](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example4.webp)
+
 ### Example 5
 
 Dry run before the first live run. Every check runs, but nothing is rebooted and the turn wait is skipped: a DC whose turn is later shows `WhatIf: would wait 30 minute(s) for this DC's turn.`, and each DC ends with `What if: Performing the operation "Restart domain controller"` and exit code `0` when its checks pass. Check that each DC shows the expected place in the order (for example `#1 of 2`) and that the `Partners` column of the reboot plan is filled for every DC.
@@ -107,6 +123,10 @@ RunMode       = WhatIf - dry run, no reboot
 DCRebootOrder = DCServer1,DCServer2
 ```
 
+**Screenshot:**
+
+![Example 5](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example5.webp)
+
 ### Example 6
 
 Three DCs with a 45-minute gap: `DCServer1` and `DCServer3` hold no FSMO role, and `DCServer2` is the PDC Emulator. One job targets all three at 02:00. The order by FSMO role is `DCServer1`, `DCServer3`, `DCServer2` (DCs with no FSMO role alphabetically, PDC Emulator last), so they restart at about 02:00, 02:45 and 03:30, each after checking that the other two DCs are online. `DCServer2`'s job runs for about 92 minutes, inside the 2-hour component timeout. Keep (number of DCs - 1) x `MinutesBetweenReboots` under about 110 minutes, or raise the timeout.
@@ -115,6 +135,10 @@ Three DCs with a 45-minute gap: `DCServer1` and `DCServer3` hold no FSMO role, a
 RunMode               = Live - reboot
 MinutesBetweenReboots = 45
 ```
+
+**Screenshot:**
+
+![Example 6](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example6.webp)
 
 ### Example 7
 
@@ -138,6 +162,10 @@ WaitForTurnInOrder = False
 PartnerDCsToCheck  = DCServer1
 ```
 
+**Screenshot:**
+
+![Example 7](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example7.webp)
+
 ### Example 8
 
 Adds a DC outside the reboot plan as a partner. The HQ site has `DCServer1` (PDC Emulator), and the site `Branch-Site` has `DCServer3` and `DCServer4` (no FSMO roles). One job targets `DCServer3` and `DCServer4`. `LimitToADSite` keeps the plan to the branch DCs (`DCServer3` first, then `DCServer4`), and `PartnerDCsToCheck` makes each branch DC reboot only when `DCServer1` **and** the other branch DC are online. List the plan's own DCs as well as the extra server: if `PartnerDCsToCheck` named only `DCServer1`, the branch DCs would no longer check each other.
@@ -147,6 +175,10 @@ RunMode           = Live - reboot
 LimitToADSite     = Branch-Site
 PartnerDCsToCheck = DCServer1,DCServer3,DCServer4
 ```
+
+**Screenshot:**
+
+![Example 8](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example8.webp)
 
 ### Example 9
 
@@ -158,6 +190,10 @@ DCRebootOrder          = DCServer1,DCServer2,DCServer3
 PartnersRequiredOnline = Any - at least one partner DC online
 ```
 
+**Screenshot:**
+
+![Example 9](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example9.webp)
+
 ### Example 10
 
 Checks that the partner DC's Active Directory services are answering, not just that it answers ping. A partner passes only when it also accepts connections on DNS (53), Kerberos (88) and LDAP (389), shown as `Partner DCServer1: ping OK, TCP 53/88/389 OK`. If a port is still closed after all attempts (for example, AD is still starting), the reboot is skipped with `ping OK but TCP 389 not answering`.
@@ -167,6 +203,10 @@ RunMode             = Live - reboot
 CheckADServicePorts = True
 ADServicePortList   = 53,88,389
 ```
+
+**Screenshot:**
+
+![Example 10](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example10.webp)
 
 ### Example 11
 
@@ -178,6 +218,10 @@ CheckADServicePorts = True
 ADServicePortList   = 88,389
 ```
 
+**Screenshot:**
+
+![Example 11](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example11.webp)
+
 ### Example 12
 
 Gives a slow-starting partner DC more time before the next DC gives up: up to 10 attempts, 60 seconds apart (about 10 minutes), instead of the default 3 attempts, 30 seconds apart. Each attempt sends 4 pings. Both variables apply to every check, including the AD port check when `CheckADServicePorts = True`.
@@ -187,6 +231,10 @@ RunMode                = Live - reboot
 OnlineCheckAttempts    = 10
 SecondsBetweenAttempts = 60
 ```
+
+**Screenshot:**
+
+![Example 12](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example12.webp)
 
 ### Example 13
 
@@ -198,6 +246,10 @@ LimitToADSite = Branch-Site
 ExcludeDCs    = DCServer5
 ```
 
+**Screenshot:**
+
+![Example 13](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example13.webp)
+
 ### Example 14
 
 Reads the DCs from a named domain and stops the job if the list contains a server that is not a DC of that domain, for example a typing mistake or a member server. Every DC's job then ends straight away with exit code `3` (`'<name>' is not a domain controller of 'example.local'`), before any wait or reboot. With `StopIfServerIsNotDC = False` (the default), the server is shown as `Unverified` with a warning and the job continues. `DomainName` blank means the DC's own domain.
@@ -208,6 +260,10 @@ DomainName          = example.local
 DCRebootOrder       = DCServer1,DCServer2
 StopIfServerIsNotDC = True
 ```
+
+**Screenshot:**
+
+![Example 14](../../../static/img/docs/e49ffe2e-9644-4f2d-a825-2279d54dabfd/Example14.webp)
 
 ## Datto Variables
 
