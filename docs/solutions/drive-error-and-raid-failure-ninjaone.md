@@ -1,22 +1,22 @@
 ---
 id: 'f77489aa-f239-481f-9394-7572d4b09de7'
 slug: /f77489aa-f239-481f-9394-7572d4b09de7
-title: 'Drive Error and Raid failure - NinjaOne'
-title_meta: 'Drive Error and Raid failure - NinjaOne'
+title: 'Drive Error and Raid Failure - NinjaOne'
+title_meta: 'Drive Error and Raid Failure - NinjaOne'
 keywords: ['disk', 'raid', 'drive error', 'bad block', 'controller error', 'event log', 'condition', 'connectwise manage']
 description: 'Detects drive and RAID errors on Windows devices from the System event log every hour and raises a NinjaOne alert and ConnectWise Manage ticket, with thresholds and exclusions set through custom fields.'
 tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Purpose
 
 This solution warns you about failing disks before they cause an outage. Every hour, it checks each Windows server's System event log for disk errors and warnings, filters out known noise, and raises a NinjaOne alert with a ConnectWise Manage ticket when real drive or RAID errors appear.
 
-It is made of one automation, six custom fields, one condition and one ConnectWise Manage ticket template. The [Drive Error and Raid failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) condition runs the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation every 60 minutes. The automation reads its thresholds and exclusions from the `cPVAL Drive Errors` custom fields, checks the event log, and returns a result code. The condition alerts on result code `1` and creates the ticket through its dedicated ticket template.
+It is made of one automation, six custom fields, one condition and one ConnectWise Manage ticket template. The [Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) condition runs the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation every 60 minutes. The automation reads its thresholds and exclusions from the `cPVAL Drive Errors` custom fields, checks the event log, and returns a result code. The condition alerts on result code `1` and creates the ticket through its dedicated ticket template.
 
 **Platform:** `NinjaOne`
 
@@ -99,13 +99,13 @@ The automation reads these fields when its script variables are empty. They appe
 
 | Name | Type | Purpose |
 |---|---|---|
-| [Drive Error and Raid failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) | Script Result Condition | Runs the automation every 60 minutes on Windows servers and alerts on result code `1` (drive errors found). |
+| [Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) | Script Result Condition | Runs the automation every 60 minutes on Windows servers and alerts on result code `1` (drive errors found). |
 
 ### Ticket Template
 
 | Name | Purpose |
 |---|---|
-| [Drive Error and Raid failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce) | ConnectWise Manage ticket template used by the condition instead of Default, so drive error tickets stay separate and can be customized. |
+| [Drive Error and Raid Failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce) | ConnectWise Manage ticket template used by the condition instead of Default, so drive error tickets stay separate and can be customized. |
 
 ## Implementation
 
@@ -132,21 +132,21 @@ Import the automation and leave its script variables empty so the custom field v
 
 ### Step 4: Create the ConnectWise Manage ticket template
 
-In the NinjaOne ConnectWise Manage integration settings, open **Ticket Templates** and click **New Ticket Template**. Name it `Drive Error and Raid failure`, choose the service board (it must have a default team in ConnectWise Manage), and set the status, type, subtype, item and priority you use for hardware alerts. Choose what happens to the ticket when the condition resets.
+In the NinjaOne ConnectWise Manage integration settings, open **Ticket Templates** and click **New Ticket Template**. Name it `Drive Error and Raid Failure`, choose the service board (it must have a default team in ConnectWise Manage), and set the status, type, subtype, item and priority you use for hardware alerts. Choose what happens to the ticket when the condition resets.
 
-- [CW Manage Ticket Template: Drive Error and Raid failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce)
+- [CW Manage Ticket Template: Drive Error and Raid Failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce)
 
 ### Step 5: Add the condition to your Windows server policies
 
-Import the condition and add it to the agent policies for your Windows servers. Confirm it runs every 60 minutes and alerts on result code `1`, and select the **Drive Error and Raid failure** ticket template for ConnectWise Manage instead of Default.
+Import the condition and add it to the agent policies for your Windows servers. Confirm it runs every 60 minutes and alerts on result code `1`, and select the **Drive Error and Raid Failure** ticket template for ConnectWise Manage instead of Default.
 
-- [Condition: Drive Error and Raid failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e)
+- [Condition: Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e)
 
 ### Step 6: Test on one server
 
 Run the automation on one physical server from the device's **Run Automation** menu.
 
-You'll know it worked when the output lists every setting with `(custom field cpvalDriveErrors…)` after it and ends with `OK: No drive errors have been detected in the last 60 minutes.` and result code `0`. On a server with drive errors, the run ends with the error details and result code `1`, and a ticket is created from the **Drive Error and Raid failure** ticket template.
+You'll know it worked when the output lists every setting with `(custom field cpvalDriveErrors…)` after it and ends with `OK: No drive errors have been detected in the last 60 minutes.` and result code `0`. On a server with drive errors, the run ends with the error details and result code `1`, and a ticket is created from the **Drive Error and Raid Failure** ticket template.
 
 ## FAQ
 
@@ -173,7 +173,7 @@ You'll know it worked when the output lists every setting with `(custom field cp
 
 ### Q: Tickets for this alert are created with the wrong board or settings. What should I check?
 
-> Make sure the condition uses the **Drive Error and Raid failure** ticket template and not Default, and that the template's service board has a default team assigned in ConnectWise Manage.
+> Make sure the condition uses the **Drive Error and Raid Failure** ticket template and not Default, and that the template's service board has a default team assigned in ConnectWise Manage.
 
 ### Q: Does this detect a degraded RAID array?
 
@@ -181,6 +181,6 @@ You'll know it worked when the output lists every setting with `(custom field cp
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
 - Initial version of the document

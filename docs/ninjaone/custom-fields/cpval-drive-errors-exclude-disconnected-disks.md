@@ -9,7 +9,7 @@ tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-18
+  date: 2026-12-21
 ---
 
 ## Summary
@@ -29,7 +29,7 @@ A failed internal disk that has dropped off the system also counts as no longer 
 ## Dependencies
 
 - [Automation: Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497)
-- [Solution: Drive Error and Raid failure - NinjaOne](/docs/f77489aa-f239-481f-9394-7572d4b09de7)
+- [Solution: Drive Error and Raid Failure - NinjaOne](/docs/f77489aa-f239-481f-9394-7572d4b09de7)
 
 ## Custom Field Creation
 
@@ -41,6 +41,6 @@ A failed internal disk that has dropped off the system also counts as no longer 
 
 ## Changelog
 
-### 2026-12-18
+### 2026-12-21
 
 - Initial version of the document
