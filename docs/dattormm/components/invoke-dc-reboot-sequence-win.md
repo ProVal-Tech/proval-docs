@@ -6,7 +6,7 @@ title_meta: 'Invoke - DC Reboot Sequence [WIN]'
 keywords: ['domain controller', 'reboot', 'fsmo', 'pdc emulator', 'active directory', 'maintenance']
 description: 'Reboots domain controllers one at a time with a gap between them, and only after confirming the other domain controllers are online.'
 tags: ['active-directory', 'datto', 'reboot', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-21
