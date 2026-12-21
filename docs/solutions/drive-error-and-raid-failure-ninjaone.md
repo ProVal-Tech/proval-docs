@@ -111,7 +111,7 @@ The automation reads these fields when its script variables are empty. They appe
 
 ### Step 1: Create the custom fields
 
-Create the six custom fields at **Administration > Devices > Device Custom Fields**, with the Automation permission set to Read Only. The three exclusion fields are drop-downs with the options `Enable` and `Disable`. Add all six to the **Drive Errors and RAID Failures** tab on the Windows Server and Windows Desktops and Laptops roles, and on the organization, location and system custom field tabs.
+Create the six custom fields at **Administration > Devices > Device Custom Fields**, with the Automation permission set to Read Only. The three exclusion fields are drop-downs with the options `Enable` and `Disable`. Add all six to the **Drive Errors and RAID Failures** tab on the Windows Systems role, and on the organization, location and system custom field tabs.
 
 - [Custom Field: cPVAL Drive Errors Allowed Controller Errors](/docs/ce8294c6-49f9-4467-b144-27a21e4f3f8b)
 - [Custom Field: cPVAL Drive Errors Allowed Bad Blocks](/docs/c701ccfc-1890-424a-b9c7-6c6f335497fa)
