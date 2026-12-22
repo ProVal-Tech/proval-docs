@@ -18,7 +18,9 @@ This monitor component checks whether the Active Directory (AD) Recycle Bin is e
 
 Run it once every 24 hours on domain controllers. Devices that are not domain controllers report a healthy status and nothing is changed. Only the domain controller holding the Domain Naming Master role enables the feature or alerts that it is not enabled, so each forest raises one alert. Other domain controllers report a healthy status that names that server.
 
-`Important` The AD Recycle Bin cannot be turned off once it is enabled. Objects deleted before it is enabled can no longer be recovered through AD afterwards. Restore any deleted objects that are still needed, and take a system state backup, before setting `EnableRecycleBin` to `true`. For more information, see [The AD Recycle Bin: Understanding, Implementing, Best Practices, and Troubleshooting](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/the-ad-recycle-bin-understanding-implementing-best-practices-and/ba-p/396944).
+:::note
+The AD Recycle Bin cannot be turned off once it is enabled. Objects deleted before it is enabled can no longer be recovered through AD afterwards. Restore any deleted objects that are still needed, and take a system state backup, before setting `EnableRecycleBin` to `true`. For more information, see [The AD Recycle Bin: Understanding, Implementing, Best Practices, and Troubleshooting](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/the-ad-recycle-bin-understanding-implementing-best-practices-and/ba-p/396944).  
+:::
 
 ## Dependencies
 
