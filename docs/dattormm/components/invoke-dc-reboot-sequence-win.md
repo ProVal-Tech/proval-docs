@@ -4,12 +4,12 @@ slug: /e49ffe2e-9644-4f2d-a825-2279d54dabfd
 title: 'Invoke - DC Reboot Sequence [WIN]'
 title_meta: 'Invoke - DC Reboot Sequence [WIN]'
 keywords: ['domain controller', 'reboot', 'fsmo', 'pdc emulator', 'active directory', 'maintenance']
-description: 'Reboots domain controllers one at a time with a gap between them, and only after confirming the other domain controllers are online.'
+description: 'Reboots domain controllers one at a time with a gap between them, and only when the partner DC(s) are online.'
 tags: ['active-directory', 'datto', 'reboot', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-21
+  date: 2026-12-22
 ---
 
 ## Overview
@@ -252,13 +252,12 @@ ExcludeDCs    = DCServer5
 
 ### Example 14
 
-Reads the DCs from a named domain and stops the job if the list contains a server that is not a DC of that domain, for example a typing mistake or a member server. Every DC's job then ends straight away with exit code `3` (`'<name>' is not a domain controller of 'example.local'`), before any wait or reboot. With `StopIfServerIsNotDC = False` (the default), the server is shown as `Unverified` with a warning and the job continues. `DomainName` blank means the DC's own domain.
+Reads the DCs and their FSMO roles from a named domain, here `example.local`, instead of the DC's own domain. Each server in `DCRebootOrder` is matched to a DC of that domain to show its role. A server that is not found (for example a typing mistake or a member server) shows as `Unverified` with the warning `'<name>' could not be confirmed as a DC of 'example.local'`, and the listed order is still followed. A `Validate only - no reboot` run shows that server as `WouldSkip` (`not confirmed as a DC`), so run it first to catch typing mistakes. `DomainName` blank means the DC's own domain.
 
 ```text
-RunMode             = Live - reboot
-DomainName          = example.local
-DCRebootOrder       = DCServer1,DCServer2
-StopIfServerIsNotDC = True
+RunMode       = Live - reboot
+DomainName    = example.local
+DCRebootOrder = DCServer1,DCServer2
 ```
 
 **Screenshot:**
@@ -280,7 +279,6 @@ StopIfServerIsNotDC = True
 | `DomainName` | String | *(blank)* | Domain to read the DCs and FSMO roles from. Blank = the DC's own domain. |
 | `LimitToADSite` | String | *(blank)* | Role-based order only. Limit the plan to the DCs in this AD site. Blank = all sites. Ignored when `DCRebootOrder` is set. |
 | `ExcludeDCs` | String | *(blank)* | Role-based order only. DCs to leave out, comma-separated. Blank = none. Ignored when `DCRebootOrder` is set. |
-| `StopIfServerIsNotDC` | Selection | `False` | `True`: stop with an error (exit code `3`) if a server in `DCRebootOrder` is not a DC of the domain, or the DC list cannot be read. `False`: warn and continue. |
 | `OnlineCheckAttempts` | String | `3` | Attempts per server before it counts as offline (1-10). Each attempt sends 4 pings. |
 | `SecondsBetweenAttempts` | String | `30` | Seconds between attempts (0-600). |
 
@@ -291,17 +289,16 @@ StopIfServerIsNotDC = True
 | Variable | Use it together with | Has no effect when | Example |
 | -------- | -------------------- | ------------------ | ------- |
 | `RunMode` | Every other variable | - | 1, 2, 5 |
-| `DCRebootOrder` | `PartnerDCsToCheck`, `PartnersRequiredOnline`, `DomainName`, `StopIfServerIsNotDC` | - (when set, `LimitToADSite` and `ExcludeDCs` are ignored) | 3, 4, 9, 14 |
+| `DCRebootOrder` | `PartnerDCsToCheck`, `PartnersRequiredOnline`, `DomainName` | - (when set, `LimitToADSite` and `ExcludeDCs` are ignored) | 3, 4, 9, 14 |
 | `MinutesBetweenReboots` | `WaitForTurnInOrder = True` | `WaitForTurnInOrder = False` (the job schedules set the gap) | 2, 6 |
 | `WaitForTurnInOrder` | `True`: one job on all DCs at the same time. `False`: one job per DC at its own time | - | 2, 7 |
 | `PartnerDCsToCheck` | `PartnersRequiredOnline`, `LimitToADSite`, separate jobs per DC | - | 7, 8 |
 | `PartnersRequiredOnline` | Two or more partners (other DCs in the plan, or `PartnerDCsToCheck`) | Only one partner (`All` and `Any` then mean the same) | 9 |
 | `CheckADServicePorts` | `ADServicePortList`, `OnlineCheckAttempts`, `SecondsBetweenAttempts` | - | 10, 11 |
 | `ADServicePortList` | `CheckADServicePorts = True` | `CheckADServicePorts = False` | 10, 11 |
-| `DomainName` | Role-based order, `DCRebootOrder`, `StopIfServerIsNotDC` | - | 14 |
+| `DomainName` | Role-based order, `DCRebootOrder` | - | 14 |
 | `LimitToADSite` | `ExcludeDCs`, `PartnerDCsToCheck` | `DCRebootOrder` is set | 8, 13 |
 | `ExcludeDCs` | `LimitToADSite` | `DCRebootOrder` is set | 13 |
-| `StopIfServerIsNotDC` | `DCRebootOrder`, `DomainName` | `DCRebootOrder` is blank (the DCs then come from Active Directory) | 14 |
 | `OnlineCheckAttempts` | `SecondsBetweenAttempts`, `CheckADServicePorts` | - | 12 |
 | `SecondsBetweenAttempts` | `OnlineCheckAttempts`, `CheckADServicePorts` | `OnlineCheckAttempts = 1` (there is no second attempt) | 12 |
 
@@ -329,8 +326,8 @@ Combinations to avoid:
     | `3` | Invalid variable value or configuration error |
 
 - Script logs on the device:
-  - `C:\ProgramData\DCRebootSequence\Logs\DCReboot_<yyyyMMdd_HHmmss>.log`
-  - `C:\ProgramData\DCRebootSequence\Logs\DCReboot_<yyyyMMdd_HHmmss>.csv`
+  - `C:\ProgramData\_Automation\Script\DCRebootSequence\DCReboot_<yyyyMMdd_HHmmss>.log`
+  - `C:\ProgramData\_Automation\Script\DCRebootSequence\DCReboot_<yyyyMMdd_HHmmss>.csv`
 
 - Windows System event log: event ID `1074` records each restart with the comment `Invoke-DCRebootSequence: partner DC check passed, planned maintenance restart`.
 
