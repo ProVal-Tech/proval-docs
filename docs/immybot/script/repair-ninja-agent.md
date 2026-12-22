@@ -18,7 +18,6 @@ This ImmyBot script repairs the NinjaOne agent on a machine. The NinjaOne automa
 
 The script gets `Repair-NinjaAgent.ps1` from the ProVal content repository, checks that it is the published and signed version, and runs it with the installer. `Repair-NinjaAgent.ps1` restarts the `NinjaRMMAgent` service and watches it for up to 5 minutes. When the service does not stay running, the agent is uninstalled and installed again from the MSI. When the service does not exist, the agent is installed.
 
-
 ## Parameters
 
 | Name | Type | Required | Description |

@@ -237,7 +237,7 @@ Create each field as described in its document, at its level only and with the *
 
 ### Step 4: Fill the credential fields
 
-Set the seven credential fields at the system level with the values from Steps 1 and 2. All seven need a value, or the automations stop before they change anything. (Ask partner to create the API credentials and fill in these custom fields.)
+Set the seven credential fields at the system level with the values from Steps 1 and 2. All seven need a value, or the automations stop before they change anything. (Ask the partner to create the API credentials and fill in these custom fields.)
 
 | Custom Field | Value |
 | ------------ | ----- |

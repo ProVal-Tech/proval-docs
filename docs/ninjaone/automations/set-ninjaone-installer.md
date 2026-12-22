@@ -83,7 +83,6 @@ Run it on **one** online Windows device, such as a utility server. That device o
 - Activity Details: one line for each location, tagged `[PASS]` or `[FAIL]`, then a summary with the number of organizations, locations, installers saved and failures
 - Custom Field: [cPVAL Ninja Installer](/docs/a2b88e11-6dd9-4c3e-bb43-ab0262af56f6) on every location
 
-
 ## Changelog
 
 ### 2026-12-21

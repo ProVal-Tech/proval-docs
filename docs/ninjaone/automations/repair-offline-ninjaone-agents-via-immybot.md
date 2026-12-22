@@ -78,7 +78,8 @@ The run succeeds when every offline machine was checked and every result was sav
 The run is reported as failed when at least one machine got `Error` or its result could not be saved. It also fails, before anything is run, when a script variable or an API settings field is empty or not valid, a sign-in failed, the ImmyBot script cannot be loaded or has no matching parameter, the offline machines cannot be listed, or the test write failed. When the ImmyBot sign-in fails with a known Microsoft Entra ID error, the output says which field to check, for example an Object ID used in place of the Application (client) ID, or an expired client secret.
 
 :::note  
-ImmyBot allows 120 API requests a minute, so the automation waits 0.55 seconds before each ImmyBot request. A long list of offline machines takes several minutes.
+ImmyBot allows 120 API requests a minute, so the automation waits 0.55 seconds before each ImmyBot request. A long list of offline machines takes several minutes.  
+:::
 
 ## Custom Fields
 

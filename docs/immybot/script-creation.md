@@ -50,7 +50,7 @@ Return to the ImmyBot tab and configure the script:
 - Enter the script name, as the title of the document.
 - Set the values listed in the `Script Settings` section of the document, such as the execution context, the language and the timeout.
 - Copy the content of the script file from GitHub into the script editor.
-- below is an example from [Repair Ninja Agent](/docs/4c41ad32-8657-4e83-bf6e-e9e5072f4a92) script.
+- Below is an example from the [Repair Ninja Agent](/docs/4c41ad32-8657-4e83-bf6e-e9e5072f4a92) script.
 
 ![Image3](../../static/img/docs/c2975ff8-5569-488f-b737-398e3156a182/image3.webp)
 
