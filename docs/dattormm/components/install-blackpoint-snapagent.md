@@ -1,10 +1,10 @@
 ---
 id: 'e7f0cd1d-36e8-4109-8d76-f3248150a0b7'
 slug: /e7f0cd1d-36e8-4109-8d76-f3248150a0b7
-title: 'Install Blackpoint SnapAgent'
-title_meta: 'Install Blackpoint SnapAgent'
+title: 'Install BlackPoint SnapAgent'
+title_meta: 'Install BlackPoint SnapAgent'
 keywords: ['blackpoint', 'snapagent', 'install', 'deployment', 'agent']
-description: 'Installs the Blackpoint SnapAgent on Windows devices using the Blackpoint Customer ID and Authentication Token from site or component variables.'
+description: 'Installs the BlackPoint SnapAgent on Windows devices using the BlackPoint Customer ID and Authentication Token from site or component variables.'
 tags: ['installation', 'application', 'security', 'windows']
 draft: false
 unlisted: false
@@ -14,23 +14,23 @@ last_update:
 
 ## Overview
 
-Installs the Blackpoint SnapAgent on Windows devices and registers it to the client's Blackpoint account. The component downloads the [Install-BlackpointAgent](/docs/0cf14533-c145-4a77-8ea7-8c70476768a9) script, checks its hash and code signature, and runs it with the Customer ID and Authentication Token.
+Installs the BlackPoint SnapAgent on Windows devices and registers it to the client's BlackPoint account. The component downloads the [Install-BlackPointAgent](/docs/0cf14533-c145-4a77-8ea7-8c70476768a9) script, checks its hash and code signature, and runs it with the Customer ID and Authentication Token.
 
 Run it once per device. The component does not check whether the agent is already installed, so the installer runs again each time the component runs.
 
 ## Dependencies
 
-- [Install-BlackpointAgent](/docs/0cf14533-c145-4a77-8ea7-8c70476768a9)
+- [Install-BlackPointAgent](/docs/0cf14533-c145-4a77-8ea7-8c70476768a9)
 - Windows PowerShell 5.1.
-- The Blackpoint Customer ID and Authentication Token of the client.
+- The BlackPoint Customer ID and Authentication Token of the client.
 - Internet access to:
   - `contentrepo.net`, on every run.
-  - `agent-sega-production-snap.bpcyber.net`, for the Blackpoint installer.
+  - `agent-sega-production-snap.bpcyber.net`, for the BlackPoint installer.
   - The PowerShell Gallery, to install the Strapper module when it is missing.
 
 ## Implementation
 
-1. Download the component [Install Blackpoint SnapAgent](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-blackpoint-snapagent.cpt) from the attachments.  
+1. Download the component [Install BlackPoint SnapAgent](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-blackpoint-snapagent.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
   ![Image 1](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/template1.webp)  
@@ -44,7 +44,9 @@ Run it once per device. The component does not check whether the agent is alread
 5. Set the component timeout to at least 10 minutes. Verifying the installation can take more than 5 minutes.
 6. Create the [Site Variables](#site-variables) for each client.
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important  
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
 ## Site Variables
 
@@ -53,15 +55,15 @@ Run it once per device. The component does not check whether the agent is alread
 
 | Name | Example | Description |
 | ---- | ------- | ----------- |
-| BPCustomerID | `00000000-0000-0000-0000-000000000000` | The Blackpoint Customer ID of the client. The agent registers to this account. |
-| BPAuthenticationToken | `abc.xyz` | The Blackpoint Authentication Token. It authorizes the installer download and the agent registration. |
+| BPCustomerID | `00000000-0000-0000-0000-000000000000` | The BlackPoint Customer ID of the client. The agent registers to this account. |
+| BPAuthenticationToken | `abc.xyz` | The BlackPoint Authentication Token. It authorizes the installer download and the agent registration. |
 
-## Datto Variables
+## Component Variables
 
 | Variable Name | Type | Default | Description |
 | ------------- | ---- | ------- | ----------- |
-| CustomerID | String | *(Empty)* | Blackpoint Customer ID to use for this run. Leave blank to use the `BPCustomerID` site variable. |
-| AuthenticationToken | String | *(Empty)* | Blackpoint Authentication Token to use for this run. Leave blank to use the `BPAuthenticationToken` site variable. |
+| CustomerID | String | *(Empty)* | BlackPoint Customer ID to use for this run. Leave blank to use the `BPCustomerID` site variable. |
+| AuthenticationToken | String | *(Empty)* | BlackPoint Authentication Token to use for this run. Leave blank to use the `BPAuthenticationToken` site variable. |
 
 Both values are required. Each one can come from either its component variable or its site variable. When both are set, the component variable is used.
 
@@ -110,7 +112,7 @@ Expected output:
 
 ## Attachments
 
-- [Install Blackpoint SnapAgent](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-blackpoint-snapagent.cpt)
+- [Install BlackPoint SnapAgent](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-blackpoint-snapagent.cpt)
 
 ## Changelog
 
