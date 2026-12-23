@@ -9,14 +9,14 @@ tags: ['active-directory', 'datto', 'reboot', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-22
+  date: 2026-12-23
 ---
 
 ## Overview
 
 Reboots domain controllers one at a time with a gap between reboots (30 minutes by default). Before each DC reboots, it checks that its partner DC(s) are online; if they are not, that reboot is skipped and the DC stays up.
 
-Run it as **one job that targets all the DCs at the same time**, on whatever schedule the maintenance window needs (for example, monthly). Each DC works out its own place in the reboot order, waits for its turn, and reboots only itself. On a device that is not a DC in the reboot order, the component makes no change and exits with code 1. With `RunMode` left at its default (`Validate only - no reboot`), nothing is ever rebooted.
+Run it as **one job that targets all the DCs at the same time**, on whatever schedule the maintenance window needs (for example, monthly). Each DC works out its own place in the reboot order, waits for its turn, and reboots only itself. The component first checks that the device is a domain controller. On a device that is not, or on a DC that is not in the reboot order, it makes no change and exits with code `1`. With `RunMode` left at its default (`Validate only - no reboot`), nothing is ever rebooted.
 
 The reboot order is:
 
@@ -252,7 +252,7 @@ ExcludeDCs    = DCServer5
 
 ### Example 14
 
-Reads the DCs and their FSMO roles from a named domain, here `example.local`, instead of the DC's own domain. Each server in `DCRebootOrder` is matched to a DC of that domain to show its role. A server that is not found (for example a typing mistake or a member server) shows as `Unverified` with the warning `'<name>' could not be confirmed as a DC of 'example.local'`, and the listed order is still followed. A `Validate only - no reboot` run shows that server as `WouldSkip` (`not confirmed as a DC`), so run it first to catch typing mistakes. `DomainName` blank means the DC's own domain.
+Reads the DCs and their FSMO roles from a named domain, here `example.local`, instead of the DC's own domain. Each server in `DCRebootOrder` is matched to a DC of that domain to show its role. A server that is not found (for example a typing mistake or a member server) shows as `Unverified` with the warning `'<name>' could not be confirmed as a DC of 'example.local'`, and the listed order is still followed. That server is never rebooted: if the job runs on it, the job stops at the domain controller check with exit code `1` (`This computer (...) is not a domain controller`). A `Validate only - no reboot` run shows that server as `WouldSkip` (`not confirmed as a DC`), so run it first to catch typing mistakes. `DomainName` blank means the DC's own domain.
 
 ```text
 RunMode       = Live - reboot
@@ -315,13 +315,14 @@ Combinations to avoid:
 - Activity Log  
   - Component variables and the values used for the run.
   - `This computer :` every name and IPv4 address the DC is recognised by.
+  - The domain controller check, for example `Domain controller check passed: DomainRole 5, primary domain controller.` On a device that is not a DC: `This computer (...) is not a domain controller (DomainRole 3, member server). Nothing to do.`
   - The reboot plan (order, role, FSMO roles, site, partners), the turn wait, the target and partner checks, and the reboot result.
   - A summary table and the exit code:
 
     | Exit code | Meaning |
     | --------- | ------- |
     | `0` | Reboot scheduled, or `Validate only` / `WhatIf` found no issues |
-    | `1` | Skipped (a check failed), or this device is not a DC in the reboot plan |
+    | `1` | Skipped (a check failed), this device is not a domain controller, or it is not in the reboot plan |
     | `2` | The reboot command failed |
     | `3` | Invalid variable value or configuration error |
 
