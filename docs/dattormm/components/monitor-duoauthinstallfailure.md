@@ -5,7 +5,7 @@ title: 'Monitor - DuoAuthInstallFailure'
 title_meta: 'Monitor - DuoAuthInstallFailure'
 keywords: ['duo', 'mfa', 'windows-logon', 'monitor', 'alert']
 description: 'Raises an alert when the last installation of Duo Authentication for Windows Logon failed.'
-tags: ['datto', 'alerting', 'security']
+tags: ['datto', 'alerting', 'Security']
 draft: false
 unlisted: false
 last_update:
@@ -30,8 +30,7 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
 1. Download the component [Monitor - DuoAuthInstallFailure](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/monitor-duoauthinstallfailure.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-
-    ![Image 1](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/import.webp)
+  ![Image 1](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/template1.webp)
 
 `Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
 
@@ -39,34 +38,30 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
 
 This component runs from a monitoring policy, not as a job. To set it up, follow these steps:
 
-1. Go to `Policies` > `Monitoring`, and create a policy.  
-2. Enter the name `Monitor - DuoAuthInstallFailure` and a description.  
+1. Go to `Policies` > `Monitoring`, and click on `Create Policy`.  
+  ![Image 2](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/monitoring.webp)  
+2. Enter the name `xPVAL DuoAuthInstallFailure` and a description.  
 3. Select the scope. Use `Site` for one site, or `Global` for several sites. Leave the type as `Monitoring`.  
-
-    ![Image 2](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/create-policy.webp)  
-
 4. In the `Monitors` section, click on `Add Monitor`.  
+  ![Image 3](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/add-policy-name.webp)  
 5. Under `Monitor Type`, click on `Select`.  
+  ![Image 4](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/add-monitor.webp)  
+6. In the list, click on `Select` next to `Component`.  
+  ![Image 5](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-monitor-type.webp)  
+7. In the `Alert` section, click on `Select a Component Monitor`, and select `Monitor - DuoAuthInstallFailure`.  
+  ![Image 6](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-component.webp)  
+8. Configure the alert:  
+    - `Execute the Component Monitor every (minutes)`: how often the monitor runs.  
+    - `Raise an alert of priority`: the priority of the alert.  
+    - `Auto resolve the alert if it is no longer applicable`: when the alert closes after a successful installation.  
+9. In the `Response` section, turn on an email, a webhook, or a ticket if you need one. This section is optional. `Create a ticket` is available only when Alert Mapping Sync is enabled on the PSA integration.  
+10. Click on `Add Monitor` to return to the policy.  
+  ![Image 7](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-component-and-alerting.webp)  
+11. In the `Targets` section, click on `Add Target`, and select the devices where [Install - DuoAuthForWinLogon](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1) runs, for example `All Windows Desktops` and `All Windows Servers`.  
+12. Under `Enabled`, select `Enabled`, and then click on `Save and deploy now`.  
+  ![Image 8](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/save-monitor.webp)
 
-    ![Image 3](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/add-monitor.webp)  
-
-6. In the list, click on `Select` next to `Component`. 
-
-    ![Image 4](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-component.webp) 
-     
-7. In the `Alert` section, select the component monitor `Monitor - DuoAuthInstallFailure`, and then configure the alert:  
-    - Set how often the monitor runs, in minutes.  
-    - Select the priority of the alert.  
-    - Select when the alert resolves automatically, so that it closes after a successful installation.  
-
-      ![Image 5](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/sample-run.webp)  
-
-8. In the `Response` section, turn on an email or another response if you need one. This section is optional.  
-9. Click on `Add Monitor` to return to the policy.  
-10. In the `Targets` section, click on `Add Target`, and select the devices where [Install - DuoAuthForWinLogon](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1) runs.  
-11. Click on `Save and Deploy Now`.
-
-The interval, priority, and auto-resolve time in the image are examples.
+The interval, priority, auto-resolve time, and targets in the images are examples.
 
 ## Examples
 
@@ -96,12 +91,14 @@ Expected output:
 - StdErr is not expected.
 - The monitor output contains one of the following statuses:
 
-| Status | Meaning | Alert |
-| ------ | ------- | ----- |
-| `OK` | The installation folder exists, and no failure is recorded. | No |
-| `NOT RUN` | The installation folder does not exist. The installation has not run on this device. | No |
-| `FAILED` | The last installation failed. | Yes |
-| `ERROR` | The monitor could not complete the check. | Yes |
+| Status | Meaning | Exit Code | Alert |
+| ------ | ------- | --------- | ----- |
+| `OK` | The installation folder exists, and no failure is recorded. | `0` | No |
+| `NOT RUN` | The installation folder does not exist. The installation has not run on this device. | `0` | No |
+| `FAILED` | The last installation failed. | `1` | Yes |
+| `ERROR` | The monitor could not complete the check. | `1` | Yes |
+
+- The status is limited to 250 characters. The full reason is in the diagnostic section.
 
 - Files the monitor reads on the device:
   - `C:\ProgramData\_Automation\Script\Install-DuoAuthForWinLogon\Install-DuoAuthForWinLogon-stderr.txt`
