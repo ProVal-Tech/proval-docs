@@ -9,7 +9,7 @@ tags: ['cisco', 'installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-23
+  date: 2026-12-24
 ---
 
 ## Overview
@@ -176,7 +176,9 @@ Create these under the site's `Settings` > `Variables`. The names must match exa
 | `CiscoUmbrellaOrgID` | `2345678` | `organizationId` from the client's `OrgInfo.json` | Yes | Umbrella organization ID. Needed for Umbrella or all modules. |
 | `CiscoDownloadURL` | `https://example.com/cisco_secure_client.zip` | Direct link to the ZIP | No | URL of the Cisco Secure Client ZIP. Not needed if the ZIP is attached to the component. |
 
-`Important` While `ShowVariableValues` is ticked, masked site variables appear in plain text in the job output. Untick it once the values are confirmed. The download URL is always printed, so do not use a link that contains a password or access token.
+:::Important   
+While `ShowVariableValues` is ticked, masked site variables appear in plain text in the job output. Untick it once the values are confirmed. The download URL is always printed, so do not use a link that contains a password or access token.
+:::
 
 ## Output
 
@@ -202,6 +204,6 @@ Create these under the site's `Settings` > `Variables`. The names must match exa
 
 ## Changelog
 
-### 2026-12-23
+### 2026-12-24
 
 - Initial version of the document
