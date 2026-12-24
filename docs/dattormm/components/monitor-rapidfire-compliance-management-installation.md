@@ -5,7 +5,7 @@ title: 'Monitor - RapidFire Compliance Management Installation'
 title_meta: 'Monitor - RapidFire Compliance Management Installation'
 keywords: ['rapidfire', 'compliance', 'discovery-agent', 'monitor', 'alert']
 description: 'Raises an alert when the last installation of the RapidFire Compliance Management Discovery Agent failed.'
-tags: ['Datto', 'Monitoring', 'Security']
+tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
