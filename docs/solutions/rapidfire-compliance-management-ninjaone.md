@@ -48,8 +48,6 @@ This solution deploys the RapidFire Compliance Management Discovery Agent to Win
 5. If a step fails, the reason is written to the job output and saved on the device.
 6. The monitor reads the saved reason and raises an alert. After the next successful run, the monitor returns to `OK`.
 
-![Solution flow](../../../static/img/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807/solution-flow.webp)
-
 ## Prerequisites
 
 - A RapidFire Compliance Management subscription, and the installer key of each site from the RapidFire portal.
