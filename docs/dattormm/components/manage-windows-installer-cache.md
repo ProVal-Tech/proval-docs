@@ -62,7 +62,14 @@ To execute the `Manage - Windows Installer Cache` over a specific machine, follo
 [Manage-WindowsInstallerCache](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/manage-windowsinstallercache.cpt)
 
 ## Changelog
- 
+
+### 2026-12-24
+
+- Added ProVal's current code-signing certificate to the component's approved thumbprints.
+- **Bug fix:** the component stopped with an `Invalid Signature` error because the certificate used to sign the downloaded `Manage-WindowsInstallerCache.ps1` script was not on its approved list.
+- Re-signed the component script with the current certificate.
+- Existing users must re-import the component to get this fix.
+
 ### 2026-07-03
 
 - Updated powershell script to use the `Force` parameter.
