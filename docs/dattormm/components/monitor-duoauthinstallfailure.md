@@ -43,23 +43,23 @@ This component runs from a monitoring policy, not as a job. To set it up, follow
 2. Enter the name `Monitor - DuoAuthInstallFailure` and a description.  
 3. Select the scope. Use `Site` for one site, or `Global` for several sites. Leave the type as `Monitoring`.  
 
-    ![Image 4](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/create-policy.webp)  
+    ![Image 2](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/create-policy.webp)  
 
 4. In the `Monitors` section, click on `Add Monitor`.  
 5. Under `Monitor Type`, click on `Select`.  
 
-    ![Image 5](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/add-monitor.webp)  
+    ![Image 3](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/add-monitor.webp)  
 
 6. In the list, click on `Select` next to `Component`. 
 
-    ![Image 6](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-component.webp) 
+    ![Image 4](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/select-component.webp) 
      
 7. In the `Alert` section, select the component monitor `Monitor - DuoAuthInstallFailure`, and then configure the alert:  
     - Set how often the monitor runs, in minutes.  
     - Select the priority of the alert.  
     - Select when the alert resolves automatically, so that it closes after a successful installation.  
 
-      ![Image 7](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/sample-run.webp)  
+      ![Image 5](../../../static/img/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa/sample-run.webp)  
 
 8. In the `Response` section, turn on an email or another response if you need one. This section is optional.  
 9. Click on `Add Monitor` to return to the policy.  

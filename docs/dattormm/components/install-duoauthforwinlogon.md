@@ -33,7 +33,7 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
 1. Download the component [Install - DuoAuthForWinLogon](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-duoauthforwinlogon.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-  ![Image 1](../../../static/img/docs/e835197f-1319-4f93-859d-672b5be27402/import.webp)  
+  ![Image 1](../../../static/img/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1/import.webp)  
 4. After importing the component to Datto RMM, always add it to the `PVAL` group.  
     - Steps to add the component to the `PVAL` group.  
     i. Click on `Drop Down Icon`.  
