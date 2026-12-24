@@ -5,7 +5,7 @@ title: 'Install - DuoAuthForWinLogon'
 title_meta: 'Install - DuoAuthForWinLogon'
 keywords: ['duo', 'mfa', 'windows-logon', 'rdp', 'install']
 description: 'Installs or updates Duo Authentication for Windows Logon on sites where it is enabled.'
-tags: ['Datto', 'Installation', 'Security', 'Software']
+tags: ['installation', 'datto', 'security', 'software']
 draft: false
 unlisted: false
 last_update:

@@ -5,7 +5,7 @@ title: 'Uninstall - DuoAuthForWinLogon'
 title_meta: 'Uninstall - DuoAuthForWinLogon'
 keywords: ['duo', 'mfa', 'windows-logon', 'uninstall']
 description: 'Silently removes Duo Authentication for Windows Logon.'
-tags: ['Datto', 'Security', 'Software']
+tags: ['datto', 'security', 'software']
 draft: false
 unlisted: false
 last_update:

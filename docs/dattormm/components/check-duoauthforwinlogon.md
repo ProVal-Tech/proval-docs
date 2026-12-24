@@ -5,7 +5,7 @@ title: 'Check - DuoAuthForWinLogon'
 title_meta: 'Check - DuoAuthForWinLogon'
 keywords: ['duo', 'mfa', 'windows-logon', 'version-check', 'udf']
 description: 'Checks whether Duo Authentication for Windows Logon is installed and current, and saves the result to a user-defined field.'
-tags: ['Datto', 'Security', 'Software']
+tags: ['datto', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
