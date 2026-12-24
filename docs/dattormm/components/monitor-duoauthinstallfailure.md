@@ -5,7 +5,7 @@ title: 'Monitor - DuoAuthInstallFailure'
 title_meta: 'Monitor - DuoAuthInstallFailure'
 keywords: ['duo', 'mfa', 'windows-logon', 'monitor', 'alert']
 description: 'Raises an alert when the last installation of Duo Authentication for Windows Logon failed.'
-tags: ['Datto', 'Monitoring', 'Security']
+tags: ['Datto', 'alerting', 'Security']
 draft: false
 unlisted: false
 last_update:

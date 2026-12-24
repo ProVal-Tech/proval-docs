@@ -5,7 +5,7 @@ title: 'Install - DUOAuthForWinLogon - Datto'
 title_meta: 'Install - DUOAuthForWinLogon - Datto'
 keywords: ['duo', 'mfa', 'windows-logon', 'rdp', 'datto-rmm']
 description: 'Installs, checks, monitors, and removes Duo Authentication for Windows Logon with Datto RMM.'
-tags: ['Datto', 'Installation', 'Monitoring', 'Security']
+tags: ['Datto', 'Installation', 'alerting', 'Security']
 draft: false
 unlisted: false
 last_update:
