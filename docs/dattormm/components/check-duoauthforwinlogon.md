@@ -100,10 +100,6 @@ Quick Job settings:
 
 - Activity Log: one status word. Example output on a device without Duo:
 
-  ```text
-  NOT PRESENT
-  ```
-
 | Status | Meaning | Exit Code |
 | ------ | ------- | --------- |
 | `UPTO DATE` | Duo is installed and current. | `0` |
