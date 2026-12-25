@@ -1,8 +1,8 @@
 ---
 id: 'faa1f6d9-246a-4da6-afe3-69f4535b6807'
 slug: /faa1f6d9-246a-4da6-afe3-69f4535b6807
-title: 'RapidFire Compliance Management - NinjaOne'
-title_meta: 'RapidFire Compliance Management - NinjaOne'
+title: 'RapidFire Compliance Management - Datto'
+title_meta: 'RapidFire Compliance Management - Datto'
 keywords: ['rapidfire', 'compliance', 'discovery-agent', 'dotnet', 'datto-rmm']
 description: 'Installs, registers, and monitors the RapidFire Compliance Management Discovery Agent with Datto RMM.'
 tags: ['datto', 'alerting', 'security', 'software']

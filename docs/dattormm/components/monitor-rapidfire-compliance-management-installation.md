@@ -23,7 +23,7 @@ Add it to a monitoring policy and choose the interval there. On a device where t
 - [Deploy - RapidFire Compliance Management](/docs/7f73ac84-8e1d-4f1c-a09a-26367b519f52). The monitor reads the error log that this component saves on the device.
 - PowerShell 5.1 on a Windows device. The monitor must run as SYSTEM.
 
-This component is part of the solution [RapidFire Compliance Management - NinjaOne](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
+This component is part of the solution [RapidFire Compliance Management - Datto](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
 
 ## Implementation
 
@@ -32,7 +32,9 @@ This component is part of the solution [RapidFire Compliance Management - NinjaO
 3. Select the component just downloaded and add it to the Datto RMM interface.  
   ![Image 1](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/import.webp)
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
 ## Sample Run
 
@@ -40,7 +42,7 @@ This component runs from a monitoring policy, not as a job. To set it up, follow
 
 1. Go to `Policies` > `Monitoring`, and click on `Create Policy`.  
   ![Image 2](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/monitoring.webp)  
-2. Enter the name `xPVAL RapidFire Compliance Management Installation` and a description.  
+2. Enter the name `Monitor - RapidFire Compliance Management Installation` and a description.  
 3. Select the scope. Use `Site` for one site, or `Global` for several sites. Leave the type as `Monitoring`.  
 4. In the `Monitors` section, click on `Add Monitor`.  
   ![Image 3](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/add-policy-name.webp)  

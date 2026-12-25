@@ -26,7 +26,7 @@ The agent requires .NET Framework 4.8. The component checks for it first, and ca
 - PowerShell 5.1 on a Windows device. The component must run as SYSTEM.
 - Access to `https://download.rapidfiretools.com` and the RapidFire Tools registration service. Access to `https://go.microsoft.com` and the Microsoft download servers is also needed when the component installs .NET Framework 4.8.
 
-This component is part of the solution [RapidFire Compliance Management - NinjaOne](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
+This component is part of the solution [RapidFire Compliance Management - Datto](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
 
 ## Implementation
 
@@ -43,12 +43,16 @@ This component is part of the solution [RapidFire Compliance Management - NinjaO
     ![Image 3](../../../static/img/docs/7f73ac84-8e1d-4f1c-a09a-26367b519f52/image1.webp)
 5. Create the site variables on each site, and select them in the component. See [Site Variables](#site-variables).  
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::note   
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
-`Important` Before the first rollout:
+:::important   
+Before the first rollout:
 
 - Run the component on one test device, and confirm that the device appears in the RapidFire portal.
 - Use a maintenance window when `Reboot` is ticked. The restart is forced 60 seconds after .NET Framework 4.8 is installed.
+:::
 
 ## Site Variables
 
@@ -119,7 +123,9 @@ A component variable that is filled in applies to that run only and replaces the
 | `Reboot` | Boolean | `false` | `true` restarts the device after .NET Framework 4.8 is installed. `false` suppresses the restart. |
 | `ShowMaskedValue` | Boolean | `false` | `true` shows the installer key in the job output. `false` shows `********`. Use `true` for troubleshooting only. |
 
-### `Important` The value of `SiteToken` can be visible to people who can view the job. Use the masked site variable `RapidFireSiteToken` instead whenever possible.
+:::important 
+The value of `SiteToken` can be visible to people who can view the job. Use the masked site variable `RapidFireSiteToken` instead whenever possible.
+:::
 
 ## Output
 
