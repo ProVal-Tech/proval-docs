@@ -9,7 +9,7 @@ tags: ['alerting', 'logging']
 draft: false
 unlisted: false
 last_update:
-  date: 2025-05-09
+  date: 2026-12-25
 ---
 
 ## Summary
@@ -28,7 +28,8 @@ The only dependency for this script is that the Alerting tab must be filled out 
 
 ![Alerting Tab](../../../static/img/docs/63beba3c-f4a6-41a5-98e2-d4e4ce885035/image_1.webp)
 
-### Things to Note:
+### Things to Note
+
 1. The 'Alert Message Subject...' for both success and failure MUST be the same; otherwise, there may be issues.
 2. The following variables can be used for these messages:
    1. `%FIELDNAME%` - This is the 'Identity Field' value that you assign in the **Configuration Tab** of the monitor (shown in the picture below).
@@ -58,6 +59,10 @@ What the Alerting Tab looks like:
 ![Alerting Tab Example](../../../static/img/docs/63beba3c-f4a6-41a5-98e2-d4e4ce885035/image_4.webp)
 
 ## Changelog
+
+### 2026-12-25
+
+- Added a check to prevent ticket creation when the subject is "-9999".
 
 ### 2025-04-10
 
