@@ -6,7 +6,7 @@ title_meta: 'Set Acrobat As Default PDF Application [Param]'
 keywords: ['acrobat', 'acrobat-reader', 'default-pdf', 'pdf-reader', 'default-app', 'file-association', 'automate']
 description: 'ConnectWise Automate implementation of the agnostic script Set-AcrobatDefaultPdfHandler. Silently sets Adobe Acrobat or Acrobat Reader as the default PDF application for the users of a Windows computer.'
 tags: ['adobe', 'configuration', 'gpo', 'mdm', 'windows']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-25
