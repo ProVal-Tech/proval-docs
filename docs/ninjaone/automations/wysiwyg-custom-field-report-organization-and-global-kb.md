@@ -9,7 +9,7 @@ tags: ['report', 'api']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-10-09
+  date: 2026-12-25
 ---
 
 ## Overview
@@ -54,7 +54,7 @@ Without it, set **Report Output** to **Local CSV Files**. Every other feature ke
    - An existing article with the same name is updated in place rather than duplicated.
    - Reports that are no longer needed are removed.
 
-The script makes no change to the device it runs on, apart from the CSV files it writes under `C:\ProgramData\_Automation\Report`.
+The script makes no change to the device it runs on, apart from the CSV files it writes. These are saved under `C:\ProgramData\_Automation\Report`, or in another folder or network share when **Local Folder Name** is a full path.
 
 ## When to Use This Script
 
@@ -149,7 +149,7 @@ Pick **one** Windows device to run every report. A server or an always-on primar
 
 - be online when the schedule runs;
 - reach the NinjaOne instance over HTTPS;
-- be a secured, admin-only machine if CSV files are produced. The CSV files are saved on its local disk and hold data from every organization in the scope.
+- be a secured, admin-only machine if CSV files are produced. The CSV files are saved on its local disk by default and hold data from every organization in the scope.
 
 :::note  
 **Do not deploy this automation across the fleet.** Every run reports on the whole tenant, or on the named organizations, regardless of the device it runs on. Running it on many devices repeats the same work, produces duplicate updates and exhausts the API rate limit.  
@@ -165,7 +165,7 @@ Create one scheduled task per report against the device chosen in Step 7, each w
 
 - **Run on one device:** a server or primary machine, as described in Step 7, with **Run as** set to `System`.
 - **Run after the audit:** for example, the audit daily at 02:00 and the report at 06:00. Daily or weekly suits most audits.
-- **Keep CSV reports on a secured device:** standard users can read files under `C:\ProgramData` by default.
+- **Keep CSV reports in a secured location:** standard users can read files under `C:\ProgramData`, in `%PUBLIC%` and in new folders on the `C:` drive by default. When **Local Folder Name** is a full path or a network share, restrict that folder to the people who should see data from every organization in the scope.
 
 **Scope and naming:**
 
@@ -540,7 +540,7 @@ Time-stamped articles and files are never removed by the automation, so they acc
 | Global KB Folder Name | globalKbFolderName | `IISCrypto` | -- | False | -- | string/text | Global Knowledge Base folder for the article, created if absent. Supports nested folders like the organization folder. Required under the same conditions as the article name. |
 | Global Additional Columns | globalAdditionalColumns | `Organization, Device, LastContact` | See [Additional Columns](#additional-columns) | False | -- | string/text | Device columns placed before the custom field columns in the global report, in the order supplied. |
 | Global Exclude Columns | globalExcludeColumns | `SID, Path` | Any column name | False | -- | string/text | Columns to leave out of the global report. |
-| Local Folder Name | localFolderName | `IISCrypto` | -- | False | -- | string/text | Folder under `C:\ProgramData\_Automation\Report` that holds the CSV files. Required when the output includes Local CSV Files. |
+| Local Folder Name | localFolderName | `IISCrypto` | Folder name, or full path such as `D:\Reports\IISCrypto` or `\\server\share\Reports` | False | -- | string/text | Folder that holds the CSV files, created if absent. A plain name is a folder under `C:\ProgramData\_Automation\Report`. A full path is used as given. Required when the output includes Local CSV Files. See [Local Folder Options](#local-folder-options). |
 | Local File Name | localFileName | `IISCrypto Audit` | -- | False | -- | string/text | Name of the global CSV file without the extension, and the start of each organization CSV file name. Required when the output includes Local CSV Files. Supports the `CurrentTime` token. |
 | Device Category | deviceCategory | `Windows Server, Windows Workstation` | See [Device Categories](#device-categories) | False | `All` | string/text | Writes separate reports per device category, named with the category as a suffix. `All` writes a single report and overrides the other values. |
 | Group By | groupBy | `Organization` | Any column name | False | -- | string/text | Keeps the rows that share a value in this column together, with the groups in ascending order. |
@@ -554,8 +554,26 @@ Time-stamped articles and files are never removed by the automation, so they acc
 | Report Output | What Is Written |
 | ------------- | --------------- |
 | Knowledge Base Articles | NinjaOne Knowledge Base articles. Requires the NinjaOne Documentation app. |
-| Local CSV Files | CSV files on the execution device. The Knowledge Base is not used. |
+| Local CSV Files | CSV files in the folder set in **Local Folder Name**. The Knowledge Base is not used. |
 | Knowledge Base Articles and Local CSV Files | Both, with identical content. |
+
+### Local Folder Options
+
+| Local Folder Name | Where the CSV Files Are Saved |
+| ----------------- | ----------------------------- |
+| Plain name, such as `UserProfile` | `C:\ProgramData\_Automation\Report\UserProfile` |
+| Local path, such as `D:\Reports\Local Admin` | The same path on the execution device |
+| Network path, such as `\\server\share\Reports` | The same path on the network share |
+
+:::tip  
+**Save the reports where the team works with them.** Enter a full path in **Local Folder Name** to use another folder, drive or network share instead of `C:\ProgramData\_Automation\Report`.
+
+- **Network shares:** the script runs as `System`, so it connects as the computer account of the execution device, for example `DOMAIN\SERVER01$`. Give that account **Change** permission on the share and **Modify** permission on the folder. Use the `\\server\share` path, because drive letters mapped by a user are not available to `System`. Hidden shares, such as `\\server\share$`, cannot be used, because NinjaOne does not accept `$` in script variables.
+- **Environment variables:** variables such as `%ProgramData%` and `%PUBLIC%` are replaced with their values for the `System` account.
+- **Invalid paths:** the run stops before any report is written, with a message naming the path, if a folder name is not valid or the folder cannot be created or written to. The files are never saved somewhere else instead.
+- **Access:** the files hold data from every organization in the scope, so restrict who can open the folder.
+
+:::
 
 ### Report Scope Options
 
@@ -640,7 +658,9 @@ The filter is checked before anything is read from the API. A mistake in it, or 
 | With a device category | `<Article Name> - <Category>` | `<Local File Name>_<Category>.csv` or `<Local File Name>_<Category>_<Organization>.csv` |
 | With Multipart split | `<Article Name> - Part 1`, `- Part 2`, ... | Not split |
 
-Characters that are not valid in Windows file and folder names are removed from local folder names, local file names and organization names.
+In the CSV File column, `<Local Folder Name>` is a folder under `C:\ProgramData\_Automation\Report`, or the full path when one is entered.
+
+Characters that are not valid in Windows file and folder names are removed from local file names, organization names and plain local folder names. A full path is never changed this way. A folder name in it that is not valid stops the run instead.
 
 ## Custom Fields
 
@@ -670,7 +690,7 @@ The WYSIWYG custom field being reported on belongs to the solution that populate
   - the rows kept by the filter;
   - every article and CSV file written or removed.
 - **Knowledge Base:** Organization and global articles, or their parts, in the chosen folders, when Report Output includes Knowledge Base Articles.
-- **Local Files:** CSV files under `C:\ProgramData\_Automation\Report\<Local Folder Name>` on the execution device, when Report Output includes Local CSV Files.
+- **Local Files:** CSV files in `C:\ProgramData\_Automation\Report\<Local Folder Name>` on the execution device, or in the full path entered in **Local Folder Name**, when Report Output includes Local CSV Files.
 
 ## FAQs
 
@@ -697,10 +717,13 @@ The WYSIWYG custom field being reported on belongs to the solution that populate
 **A:** NinjaOne rejects the Knowledge Base requests. Each affected report is logged as `[FAIL]` and the run ends with a failure. Switch **Report Output** to **Local CSV Files**.
 
 **Q. Where are the CSV files saved?**  
-**A:** On the device that runs the automation, under `C:\ProgramData\_Automation\Report\<Local Folder Name>`. Organization files are saved in its `Organization_Level_Reports` subfolder. Nothing is uploaded elsewhere.
+**A:** On the device that runs the automation, under `C:\ProgramData\_Automation\Report\<Local Folder Name>`. If **Local Folder Name** is a full path, they are saved in that folder or network share instead. Organization files are saved in its `Organization_Level_Reports` subfolder. Nothing is uploaded elsewhere.
+
+**Q. Can the CSV files be saved to another folder or a network share?**  
+**A:** Yes. Enter a full path, such as `D:\Reports` or `\\server\share\Reports`, in **Local Folder Name**. See [Local Folder Options](#local-folder-options) for the permissions a network share needs.
 
 **Q. How do technicians get the CSV files?**  
-**A:** From the execution device, using NinjaOne remote tools or normal file access. Choose that device with this in mind, and keep it restricted, because the files hold data from every organization in scope.
+**A:** From the execution device, using NinjaOne remote tools or normal file access, or from the network share when **Local Folder Name** points to one. Choose that location with this in mind, and keep it restricted, because the files hold data from every organization in scope.
 
 **Q. Does the API application still need the Management scope for CSV-only reports?**  
 **A:** Yes. The script requests both scopes when it authenticates, but in CSV-only mode it never reads or writes the Knowledge Base.
@@ -726,8 +749,8 @@ The WYSIWYG custom field being reported on belongs to the solution that populate
 **Q. How do I keep a history of reports?**  
 **A:** Add the `CurrentTime` token to the article and file names, as in Scenario 7. Each run then creates new copies instead of updating the existing ones.
 
-**Q. I renamed a report or changed the device categories. Why are the old articles still there?**  
-**A:** The automation only maintains reports under their current names. Delete articles and files left under an old name manually.
+**Q. I renamed a report, or changed the device categories or the local folder. Why are the old reports still there?**  
+**A:** The automation only maintains reports under their current names and in their current folder. Delete articles and files left under an old name or in an old folder manually.
 
 **Q. Why is a column blank for some devices?**  
 **A:** That column exists only in the tables of some devices, for example after an audit was updated. Devices whose tables do not carry it show a blank cell.
@@ -760,6 +783,11 @@ The WYSIWYG custom field being reported on belongs to the solution that populate
 **A:** Yes. The credential fields are named generically for that reason. Rotating the secret then affects every automation that uses it, so update the field at the same time.
 
 ## Changelog
+
+### 2026-12-25
+
+- **Local Folder Name** now accepts a full path, so CSV files can be saved to any local folder or network share.
+- The run now stops with a clear message when the CSV folder cannot be created or written to.
 
 ### 2026-10-09
 
