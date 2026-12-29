@@ -9,7 +9,7 @@ tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -69,7 +69,7 @@ The interval, priority, auto-resolve time, and targets in the images are example
 
 Expected output:
 
-- The status is `FAILED`, followed by the time and the reason.
+- The status is `FAILED`, followed by the time and the reason. This includes a job that failed because a Duo key was missing.
 - Datto RMM raises an alert with the priority set in the monitor. The full message is in the diagnostic section of the alert.
 
 ### Scenario 2: The next installation succeeds
@@ -84,6 +84,12 @@ Expected output:
 Expected output:
 
 - The status is `NOT RUN`, and no alert is raised.
+
+## Datto Variables
+
+| Variable Name | Type | Default | Description |
+| ------------- | ---- | ------- | ----------- |
+| *(None)* | - | - | This component has no variables. The interval, priority, and auto-resolve time are set in the monitoring policy. |
 
 ## Output
 
@@ -106,7 +112,7 @@ Expected output:
 
 - The monitor does not detect:
   - Duo that is missing because the installation never ran, or because it was removed later. Use [Check - DuoAuthForWinLogon](/docs/e835197f-1319-4f93-859d-672b5be27402) for that.
-  - Duo that is installed with missing or incorrect keys.
+  - Duo that is installed with incorrect keys, or with keys that were removed later.
   - An installation job that did not start or that timed out.
 
 ## Attachments
@@ -114,6 +120,11 @@ Expected output:
 - [Monitor - DuoAuthInstallFailure](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/monitor-duoauthinstallfailure.cpt)
 
 ## Changelog
+
+### 2026-12-29
+
+- Added the Datto Variables section
+- Clarified which Duo key problems raise an alert
 
 ### 2026-12-24
 
