@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -25,7 +25,7 @@ The agent requires .NET Framework 4.8. The component checks for it first, and ca
 - PowerShell 5.1 on a Windows device. The component must run as SYSTEM.
 - Access to `https://download.rapidfiretools.com` and the RapidFire Tools registration service. Access to `https://go.microsoft.com` and the Microsoft download servers is also needed when the component installs .NET Framework 4.8.
 
-This component is part of the solution [RapidFire Compliance Management - Datto](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
+This component is part of the solution [RapidFire Compliance Management](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
 
 ## Implementation
 
@@ -159,6 +159,6 @@ The value of `SiteToken` can be visible to people who can view the job. Use the 
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-29
 
 - Initial version of the document

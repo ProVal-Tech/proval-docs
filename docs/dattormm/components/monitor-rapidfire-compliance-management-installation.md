@@ -23,7 +23,7 @@ Add it to a monitoring policy and choose the interval there. On a device where t
 - [Deploy - RapidFire Compliance Management](/docs/7f73ac84-8e1d-4f1c-a09a-26367b519f52). The monitor reads the error log that this component saves on the device.
 - PowerShell 5.1 on a Windows device. The monitor must run as SYSTEM.
 
-This component is part of the solution [RapidFire Compliance Management - NinjaOne](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
+This component is part of the solution [RapidFire Compliance Management](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
 
 ## Implementation
 
