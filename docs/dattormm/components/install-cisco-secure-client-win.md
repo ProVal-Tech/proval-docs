@@ -34,14 +34,14 @@ Run it on demand, once per device, or again when you need to add modules. It is 
 1. Download the component [Install Cisco Secure Client [WIN]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-cisco-secure-client-win.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-  ![Image 1](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/template1.webp)  
+  ![Image 1](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/import.webp)  
 4. After Importing the component to the Datto RMM, make sure to add the component to the `PVAL` Group always.  
     - Steps to Add the component under `PVAL` Group.  
     i. Click on `Drop Down Icon`.  
     ii. Click on `Add to Group`.  
-    ![Image 2](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/Image1.webp)  
+    ![Image 2](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/Add-to-group.webp)  
     iii. Select the group as `PVAL`  
-    ![Image 3](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/image1.webp)
+    ![Image 3](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/PVAL-Add.webp)
 5. If you want to store values per client, go to each site's `Settings` > `Variables` and add the [site variables](#site-variables) you need.
 6. Open the component. Under `Variables` > `Global & Site`, select those site variables and save. Datto RMM does not send them to the device unless they are selected.
 
