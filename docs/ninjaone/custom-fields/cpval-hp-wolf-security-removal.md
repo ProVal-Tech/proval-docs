@@ -9,28 +9,24 @@ tags: ['custom-fields', 'hp', 'security', 'uninstallation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-25
+  date: 2026-12-29
 ---
 
 ## Summary
 
-This custom field controls the automatic removal of HP Wolf Security, HP Wolf Security - Console, and HP Security Update Service. Set it on an organization to cover its devices, or on a single device to make an exception.
+This custom field controls the automatic removal of HP Wolf Security, HP Wolf Security - Console, and HP Security Update Service. Set it on an organization to cover all of its devices. To exclude a location or a single device, set the field to `Disable` there.
 
 | Option | Result |
 | ------ | ------ |
 | `Uninstall` | The removal automation runs on devices where any of the components are found. |
 | `Disable` | No action is taken. HP Wolf Security stays installed and keeps running. |
-| Blank | No action is taken. |
+| Blank | No action is taken, unless a higher level is set to `Uninstall`. |
 
 ## Details
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL HP Wolf Security Removal` | `cpvalHpWolfSecurityRemoval` | `Uninstall` | `Organization, Device` | `Dropdown` | `No` | -- | `Uninstall, Disable` | `Yes` | `HP Wolf Security` |
-
-:::note  
-Leave the default value blank. A default of `Disable` could be applied to individual devices and stop the organization setting from reaching them.  
-:::
+| `cPVAL HP Wolf Security Removal` | `cpvalHpWolfSecurityRemoval` | `Uninstall` | `Organization, Location, Device` | `Dropdown` | `No` | -- | `Uninstall, Disable` | `Yes` | `HP Wolf Security` |
 
 ## Dependencies
 

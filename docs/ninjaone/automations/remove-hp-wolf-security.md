@@ -9,7 +9,7 @@ tags: ['hp', 'security', 'software', 'uninstallation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-25
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -39,7 +39,7 @@ The automation does not read or write this custom field. The compound conditions
 
 | Custom Field | Scope | Type | Description |
 | ------------ | ----- | ---- | ----------- |
-| [cPVAL HP Wolf Security Removal](/docs/20d70632-57fe-490b-b88d-e933c9b3bb50) | `Organization, Device` | `Dropdown` | Set to `Uninstall` to remove HP Wolf Security automatically. |
+| [cPVAL HP Wolf Security Removal](/docs/20d70632-57fe-490b-b88d-e933c9b3bb50) | `Organization, Location, Device` | `Dropdown` | Set to `Uninstall` to remove HP Wolf Security automatically. Set to `Disable` on a location or device to exclude it. |
 
 ## Dependencies
 
@@ -55,7 +55,9 @@ The automation does not read or write this custom field. The compound conditions
 ## Output
 
 - Activity Details
-- Uninstall logs on the device: `C:\Windows\Temp\HPWolf_<ProductCode>.log`
+- Uninstall logs on the device: `C:\ProgramData\_Automation\Script\Remove-HPWolf\HPWolf_<ProductCode>.log`
+
+The automation creates the log folder if it does not exist. Each component has its own log file.
 
 | Exit Code | Meaning |
 | --------- | ------- |
