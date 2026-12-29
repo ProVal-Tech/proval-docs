@@ -89,7 +89,6 @@ This component has no variables.
 | `Failure` | Duo was not removed. The message contains the reason. | `1` |
 
 - This component does not create log files on the device.
-- It does not update the UDF. Run [Check - DuoAuthForWinLogon](/docs/e835197f-1319-4f93-859d-672b5be27402) afterward to change it to `NOT PRESENT`.
 
 ## Attachments
 
