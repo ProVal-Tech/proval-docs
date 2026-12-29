@@ -124,7 +124,6 @@ You'll know it worked when the automation finishes successfully and the HP Wolf 
 ### Q: Why didn't the automation run on a device?
 
 > Check the following:
->
 > - The custom field is set to `Uninstall` for the device, its location, or its organization, and no `Disable` setting on the device or location overrides it.
 > - The device uses a policy that contains the compound condition.
 > - At least one HP Wolf component appears in the device's software list.
@@ -136,6 +135,6 @@ You'll know it worked when the automation finishes successfully and the HP Wolf 
 
 ## Changelog
 
-### 2026-12-25
+### 2026-12-29
 
 - Initial version of the document

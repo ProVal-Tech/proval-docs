@@ -20,13 +20,13 @@ This custom field controls the automatic removal of HP Wolf Security, HP Wolf Se
 | ------ | ------ |
 | `Uninstall` | The removal automation runs on devices where any of the components are found. |
 | `Disable` | No action is taken. HP Wolf Security stays installed and keeps running. |
-| Blank | No action is taken, unless a higher level is set to `Uninstall`. |
+| `Blank` | No action is taken, unless a higher level is set to `Uninstall`. |
 
 ## Details
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL HP Wolf Security Removal` | `cpvalHpWolfSecurityRemoval` | `Uninstall` | `Organization, Location, Device` | `Dropdown` | `No` | -- | `Uninstall, Disable` | `Yes` | `HP Wolf Security` |
+| `cPVAL HP Wolf Security Removal` | `cpvalHpWolfSecurityRemoval` | `Uninstall` | `Organization, Location, Device` | `Dropdown` | `No` | -- | `Uninstall`, `Disable` | `Yes` | `HP Wolf Security` |
 
 ## Dependencies
 
@@ -45,6 +45,6 @@ This custom field controls the automatic removal of HP Wolf Security, HP Wolf Se
 
 ## Changelog
 
-### 2026-12-25
+### 2026-12-29
 
 - Initial version of the document

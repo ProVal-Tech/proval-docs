@@ -9,7 +9,7 @@ tags: ['hp', 'monitoring', 'security', 'software', 'uninstallation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-25
+  date: 2026-12-29
 ---
 
 ## Summary
@@ -38,6 +38,6 @@ This compound condition finds Windows workstations where HP Wolf Security should
 
 ## Changelog
 
-### 2026-12-25
+### 2026-12-29
 
 - Initial version of the document

@@ -9,7 +9,7 @@ tags: ['hp', 'monitoring', 'security', 'software', 'uninstallation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-25
+  date: 2026-12-29
 ---
 
 ## Summary
@@ -42,6 +42,6 @@ The automation never restarts the server. If the output shows `REBOOT REQUIRED`,
 
 ## Changelog
 
-### 2026-12-25
+### 2026-12-29
 
 - Initial version of the document
