@@ -9,7 +9,7 @@ tags: ['cisco', 'installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -39,10 +39,10 @@ Run it on demand, once per device, or again when you need to add modules. It is 
     - Steps to Add the component under `PVAL` Group.  
     i. Click on `Drop Down Icon`.  
     ii. Click on `Add to Group`.  
-    ![Image 2](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/Add-to-group.webp)  
+    ![Image 2](../../../static/img/docs/cad55427-9b06-47c0-b675-6b2fb974c1c4/Image1.webp)  
     iii. Select the group as `PVAL`  
-    ![Image 3](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/PVAL-Add.webp)
-5. On each site, go to `Settings` > `Variables` and add the [site variables](#site-variables) you need.
+    ![Image 3](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/image1.webp)
+5. If you want to store values per client, go to each site's `Settings` > `Variables` and add the [site variables](#site-variables) you need.
 6. Open the component. Under `Variables` > `Global & Site`, select those site variables and save. Datto RMM does not send them to the device unless they are selected.
 
 `Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
@@ -51,7 +51,7 @@ Run it on demand, once per device, or again when you need to add modules. It is 
 
 The Quick Job images in this document are illustrations. The Datto RMM interface may look slightly different.
 
-![Image 4](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/sample-run.webp)
+- ![Image 4](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/sample-run.webp)
 
 ## Examples
 
@@ -68,74 +68,27 @@ Expected output:
 
 ### Scenario 2: Core VPN and DART
 
-Run with `InstallCoreVPN`, `ShowVPN`, and `InstallDART` ticked.
+Run with `InstallCoreVPN`, `ShowVPN`, and `InstallDART` ticked. The download URL comes from the site variable.
 
-![Image 5](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-core-vpn-dart.webp)
-
-Expected output:
-
-- Core VPN is installed and visible to the user, along with the Diagnostics and Reporting Tool.
-- The three Umbrella values are reported as blank. This is normal when Umbrella is not being installed.
-- The component reports:
-
-```text
-Parameters prepared successfully: -Core -DART -ShowVPN -Source "https://example.com/cisco_secure_client.zip"
-```
+- ![Image 5](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-core-vpn-dart.webp)
 
 ### Scenario 3: Umbrella using site variables
 
-Run with `InstallCoreVPN` and `InstallUmbrella` ticked and the text fields left blank. Use this to run one job across many clients, because each device gets the values from its own site.
+Run with `InstallCoreVPN` and `InstallUmbrella` ticked, and the text fields left blank. Each device gets the values from its own site, so one job can cover many clients.
 
-![Image 6](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-umbrella-site-variables.webp)
-
-Expected output:
-
-- Core VPN is installed but hidden from the user, along with the Umbrella module.
-- The component reports:
-
-```text
-Variable check:
-  DownloadURL: using site variable CiscoDownloadURL = https://example.com/cisco_secure_client.zip
-  UmbrellaUserID: using site variable CiscoUmbrellaUserID = 1234567
-  UmbrellaFingerprint: using site variable CiscoUmbrellaFingerprint = abc123def456
-  UmbrellaOrgID: using site variable CiscoUmbrellaOrgID = 2345678
-Parameters prepared successfully: -Core -Fingerprint "abc123def456" -OrgID "2345678" -Source "https://example.com/cisco_secure_client.zip" -Umbrella -UserID "1234567"
-```
+- ![Image 6](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-umbrella.webp)
 
 ### Scenario 4: All modules, hidden and locked down
 
-Run with `InstallAllModules`, `HideFromAddRemovePrograms`, and `LockdownServices` ticked.
+Run with `InstallAllModules`, `HideFromAddRemovePrograms`, and `LockdownServices` ticked, and the text fields left blank to use the site variables.
 
-![Image 7](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-all-modules.webp)
+- ![Image 7](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-all-modules.webp)
 
-Expected output:
-
-- All modules are installed, hidden from Add/Remove Programs, and their services are protected from changes.
-- The component reports:
-
-```text
-Parameters prepared successfully: -All -ARP -Fingerprint "abc123def456" -Lockdown -OrgID "2345678" -Source "https://example.com/cisco_secure_client.zip" -UserID "1234567"
-```
-
-### Scenario 5: Override site values for one job
+### Scenario 5: Umbrella using component variables
 
 Run with `InstallUmbrella` ticked, `DownloadURL = https://example.com/test.zip`, and `UmbrellaOrgID = 7654321`.
 
-![Image 8](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-override-one-job.webp)
-
-Expected output:
-
-- The two filled-in values are used for this job only. The blank fields still use the site variables.
-- The component reports:
-
-```text
-Variable check:
-  DownloadURL: using component variable DownloadURL = https://example.com/test.zip
-  UmbrellaUserID: using site variable CiscoUmbrellaUserID = 1234567
-  UmbrellaFingerprint: using site variable CiscoUmbrellaFingerprint = abc123def456
-  UmbrellaOrgID: using component variable UmbrellaOrgID = 7654321
-Parameters prepared successfully: -Fingerprint "abc123def456" -OrgID "7654321" -Source "https://example.com/test.zip" -Umbrella -UserID "1234567"
-```
+- ![Image 8](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/scenario-component-values.webp)
 
 ## Datto Variables
 
@@ -157,7 +110,7 @@ Parameters prepared successfully: -Fingerprint "abc123def456" -OrgID "7654321" -
 | `InstallThousandEyes` | Boolean | `false` | Installs the ThousandEyes Endpoint Agent module. |
 | `HideFromAddRemovePrograms` | Boolean | `false` | Hides the modules from Add/Remove Programs. |
 | `LockdownServices` | Boolean | `false` | Prevents changes to the Cisco Secure Client services, including by administrators. |
-| `ShowVariableValues` | Boolean | `true` | Prints the Umbrella values in the job output. When unticked, they appear as `********`. |
+
 | `DownloadURL` | String | Blank | URL of the Cisco Secure Client ZIP. Blank uses the `CiscoDownloadURL` site variable, then the attached or pre-staged ZIP. |
 | `UmbrellaUserID` | String | Blank | Umbrella user ID. Blank uses the `CiscoUmbrellaUserID` site variable. |
 | `UmbrellaFingerprint` | String | Blank | Umbrella fingerprint. Blank uses the `CiscoUmbrellaFingerprint` site variable. |
@@ -167,7 +120,7 @@ If both a component variable and its site variable have a value, the component v
 
 ### Site Variables
 
-Create these under the site's `Settings` > `Variables`. The names must match exactly.
+Create these under the site's `Settings` > `Variables`, then select them in the component. The names must match exactly.
 
 | Variable Name | Example | Value | Masked | Description |
 | ------------- | ------- | ----- | ------ | ----------- |
@@ -176,23 +129,13 @@ Create these under the site's `Settings` > `Variables`. The names must match exa
 | `CiscoUmbrellaOrgID` | `2345678` | `organizationId` from the client's `OrgInfo.json` | Yes | Umbrella organization ID. Needed for Umbrella or all modules. |
 | `CiscoDownloadURL` | `https://example.com/cisco_secure_client.zip` | Direct link to the ZIP | No | URL of the Cisco Secure Client ZIP. Not needed if the ZIP is attached to the component. |
 
-:::Important   
-While `ShowVariableValues` is ticked, masked site variables appear in plain text in the job output. Untick it once the values are confirmed. The download URL is always printed, so do not use a link that contains a password or access token.
-:::
+`Important` The Umbrella user ID, fingerprint, and organization ID always appear as `********` in the job output. The download URL is printed, so do not use a link that contains a password or access token.
 
 ## Output
 
 - Activity Log
-  - StdOut shows which variables were used, the parameters passed to the script, and the log entries from the run.
+  - StdOut shows the parameters passed to the script, and the log entries from the run.
   - StdErr shows the reason for a failure. The job exits with code `0` on success and `1` on failure.
-
-  With `ShowVariableValues` ticked, StdOut shows the Umbrella values:
-
-  ![Image 9](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/activity-log-values-shown.webp)
-
-  With `ShowVariableValues` unticked, the Umbrella values are hidden:
-
-  ![Image 10](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/activity-log-values-hidden.webp)
 
 - Script logs on the device:
   - `C:\ProgramData\_automation\script\Cisco Secure Client\Install-CiscoSecureClient-log.txt`
@@ -204,6 +147,6 @@ While `ShowVariableValues` is ticked, masked site variables appear in plain text
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-23
 
 - Initial version of the document
