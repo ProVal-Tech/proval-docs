@@ -9,7 +9,7 @@ tags: ['adobe', 'configuration', 'gpo', 'mdm', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-28
+  date: 2026-12-29
 ---
 
 ## Summary
@@ -42,11 +42,11 @@ The script writes this signed implementation file and runs it in 64-bit PowerShe
 
 ## Sample Run
 
-**Example 1:** Run the script without parameters. Acrobat is set as the default PDF application every time a user signs in, even if the user chose another application.
+**Example 1:** Run the script without parameters. Acrobat is set as the default PDF application.  Users can't permanently change it, because any change is reset the next time they sign in.
 
 ![Image](../../../static/img/docs/a1725b9a-63da-4e13-ac91-8cb163a88ae8/image.webp)
 
-**Example 2:** Set `AllowUserChange` to `1`. Acrobat is set once per user, and users can choose another application afterwards.
+**Example 2:** Set `AllowUserChange` to `1`. This sets Adobe as the default only once, at the user's next sign-in. After that, users can choose another application and their choice is kept.
 
 ![Image](../../../static/img/docs/a1725b9a-63da-4e13-ac91-8cb163a88ae8/image-1.webp)
 
@@ -59,7 +59,7 @@ The script writes this signed implementation file and runs it in 64-bit PowerShe
 | Name | Required | Example | Description |
 | ---- | -------- | ------- | ----------- |
 | `AllowUserChange` | False | `1` | `1` sets the default once per user, so users can choose another application afterwards. Requires Windows 11 22H2 (build 22621) or later. Leave blank or set to `0` to set it at every sign-in. |
-| `Remove` | False | `1` | `1` removes the configuration made by this script. Leave blank or set to `0` to set Acrobat as the default. |
+| `Remove` | False | `1` | `1` removes the configuration made by this script. PDF files still open in Adobe until the user selects another application in **Settings > Apps > Default apps**.  |
 
 :::note
 
@@ -119,6 +119,6 @@ For other messages, see [Troubleshooting](/docs/60474702-18e6-4ab1-abbb-be5a700b
 
 ## Changelog
 
-### 2026-12-28
+### 2026-12-29
 
 - Initial version of the document.
