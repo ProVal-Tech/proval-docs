@@ -23,26 +23,26 @@ Add it to a monitoring policy and choose the interval there. On a device where t
 - [Deploy - RapidFire Compliance Management](/docs/7f73ac84-8e1d-4f1c-a09a-26367b519f52). The monitor reads the error log that this component saves on the device.
 - PowerShell 5.1 on a Windows device. The monitor must run as SYSTEM.
 
-This component is part of the solution [RapidFire Compliance Management - Datto](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
+This component is part of the solution [RapidFire Compliance Management - NinjaOne](/docs/faa1f6d9-246a-4da6-afe3-69f4535b6807).
 
 ## Implementation
 
 1. Download the component [Monitor - RapidFire Compliance Management Installation](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/monitor-rapidfire-compliance-management-installation.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
-  ![Image 1](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/import.webp)
+  ![Image 1](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/import.webp)  
+4. Add the component to a monitoring policy as a component monitor. Set the interval, the alert priority, and any ticket or email response. See [Sample Run](#sample-run).  
+5. Turn on auto-resolve, so that the alert closes after a successful installation.  
 
-:::important
-For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
-:::
+`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
 
 ## Sample Run
 
-This component runs from a monitoring policy, not as a job. To set it up, follow these steps:
+In the monitoring policy, select this component as the component monitor. Then set the interval, the priority, and the auto-resolve time:
 
 1. Go to `Policies` > `Monitoring`, and click on `Create Policy`.  
   ![Image 2](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/monitoring.webp)  
-2. Enter the name `Monitor - RapidFire Compliance Management Installation` and a description.  
+2. Enter the name `xPVAL RapidFire Compliance Management Installation` and a description.  
 3. Select the scope. Use `Site` for one site, or `Global` for several sites. Leave the type as `Monitoring`.  
 4. In the `Monitors` section, click on `Add Monitor`.  
   ![Image 3](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/add-policy-name.webp)  
@@ -72,14 +72,14 @@ The interval, priority, auto-resolve time, and targets in the images are example
 Expected output:
 
 - The status is `FAILED`, followed by the time, the computer name with its Datto RMM device ID, and the reason.
-- Datto RMM raises an alert with the priority set in the monitor. The full error log is in the diagnostic section of the alert.
+- Datto RMM raises an alert. The full error log is in the diagnostic section of the alert.
 
 ### Scenario 2: The next installation succeeds
 
 Expected output:
 
 - The status returns to `OK`.
-- The alert closes after the auto-resolve time.
+- The alert closes if auto-resolve is turned on.
 
 ### Scenario 3: The installation is waiting
 
@@ -95,23 +95,17 @@ Expected output:
 
 - The status is `NOT RUN`, and no alert is raised.
 
-## Datto Variables
-
-This component has no variables.
-
 ## Output
 
-- When an installation fails, the alert appears under `Global` > `Alerts`. The alert message shows the status and the reason.
-- StdErr is not expected.
 - The monitor output contains one of the following statuses:
 
-| Status | Meaning | Exit Code | Alert |
-| ------ | ------- | --------- | ----- |
-| `OK` | The installation folder exists, and no failure is recorded. | `0` | No |
-| `NOT RUN` | The installation folder does not exist. The installation has not run on this device. | `0` | No |
-| `WAITING` | .NET Framework 4.8 is missing, or a restart is needed. | `0` | No |
-| `FAILED` | The last installation or registration failed, or a variable is missing or incorrect. | `1` | Yes |
-| `ERROR` | The monitor could not complete the check. | `1` | Yes |
+| Status | Meaning | Alert |
+| ------ | ------- | ----- |
+| `OK` | The installation folder exists, and no failure is recorded. | No |
+| `NOT RUN` | The installation folder does not exist. The installation has not run on this device. | No |
+| `WAITING` | .NET Framework 4.8 is missing, or a restart is needed. | No |
+| `FAILED` | The last installation or registration failed, or the installer key is missing or incorrect. | Yes |
+| `ERROR` | The monitor could not complete the check. | Yes |
 
 - The status is limited to 250 characters. The full reason is in the diagnostic section.
 
@@ -120,7 +114,6 @@ This component has no variables.
 
 - The monitor does not detect:
   - An agent that is missing because the installation never ran, or because it was removed later.
-  - A device where the deployment is disabled or excluded. The status is `OK` after the component has run there.
   - An installation job that did not start or that timed out.
 
 ## Attachments
