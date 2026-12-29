@@ -9,7 +9,7 @@ tags: ['antivirus', 'datto', 'deployment', 'installation', 'security', 'windows'
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-28
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -38,15 +38,21 @@ Run it once on each device that needs SentinelOne. It is safe to run again: if t
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/650ffb25-05ea-4baa-ac48-1bd5924c355b/PVAL.webp)
 5. Add the site variable `S1SiteKey` to each Datto RMM site under `Settings` > `Variables`, and enter that customer's SentinelOne site token. Save it as a masked variable.  
-6. If the component asks which site variables it can use, select `S1SiteKey`. Components that use explicit variable selection receive only the variables you select.
+6. Open the imported component. Under `Variables` > `Global & Site`, select `S1SiteKey` from any one site that has it, then save the component. You only need to select it once: Datto RMM matches the variable by name, and each device receives the value from its own site. If it isn't selected, the component may not receive the site token, even when the variable is set on the site.
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important   
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).  
+:::   
 
-`Important` Leave `S1SiteToken` blank when a job covers more than one customer. A token entered there is used for every device in the job, so all of them would register to one SentinelOne site.
+:::tip     
+Leave `S1SiteToken` component variable blank when a job covers more than one customer. A token entered there is used for every device in the job, so all of them would register to one SentinelOne site.  
+:::  
 
 ## Sample Run
 
-- ![Image 4](../../../static/img/docs/650ffb25-05ea-4baa-ac48-1bd5924c355b/sample-run.webp)
+Run the component without the component variable `S1SiteToken` to install the SentinelOne using the site variable `S1SiteKey`.  
+
+![Image 4](../../../static/img/docs/650ffb25-05ea-4baa-ac48-1bd5924c355b/sample-run.webp)
 
 ## Datto Variables
 
@@ -68,7 +74,9 @@ Run it once on each device that needs SentinelOne. It is safe to run again: if t
 - Installer log on the device:
   - `C:\ProgramData\_automation\script\SentinelOne\S1Install.log`
 
-`Important` The installer log can contain the site token in plain text. Remove the token before sharing the file.
+:::note   
+The installer log can contain the site token in plain text. Remove the token before sharing the file.  
+:::  
 
 ## Attachments
 
@@ -76,6 +84,6 @@ Run it once on each device that needs SentinelOne. It is safe to run again: if t
 
 ## Changelog
 
-### 2026-12-28
+### 2026-12-29
 
 - Initial version of the document

@@ -9,7 +9,7 @@ tags: ['antivirus', 'datto', 'deployment', 'installation', 'macos', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-28
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -27,7 +27,7 @@ Run it once on each Mac that needs SentinelOne. It is safe to run again: if the 
 
 ## Implementation
 
-1. Download the component [SentinelOne Agent Install [MAC]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/sentinelone-agent-install-macos.cpt) from the attachments.  
+1. Download the component [SentinelOne Agent Install [MAC]](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/sentinelone-deployment-macos.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
   ![Image 1](../../../static/img/docs/b6ff5c8c-2dcd-44f8-a719-f5f50400e508/import.webp)  
@@ -39,11 +39,15 @@ Run it once on each Mac that needs SentinelOne. It is safe to run again: if the 
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/b6ff5c8c-2dcd-44f8-a719-f5f50400e508/pval.webp)
 5. Add the site variable `S1SiteKey` to each Datto RMM site under `Settings` > `Variables`, and enter that customer's SentinelOne site token. Save it as a masked variable.  
-6. If the component asks which site variables it can use, select `S1SiteKey`. Components that use explicit variable selection receive only the variables you select.
+6. Open the imported component. Under `Variables` > `Global & Site`, select `S1SiteKey` from any one site that has it, then save the component. You only need to select it once: Datto RMM matches the variable by name, and each device receives the value from its own site. If it isn't selected, the component may not receive the site token, even when the variable is set on the site.
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important   
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).  
+:::   
 
-`Important` Leave `S1SiteToken` blank when a job covers more than one customer. A token entered there is used for every device in the job, so all of them would register to one SentinelOne site.
+:::tip     
+Leave `S1SiteToken` component variable blank when a job covers more than one customer. A token entered there is used for every device in the job, so all of them would register to one SentinelOne site.  
+:::  
 
 ## Sample Run
 
@@ -51,7 +55,9 @@ Run it once on each Mac that needs SentinelOne. It is safe to run again: if the 
 
 ## Datto Variables
 
-`Note The component variable and the site variable have different names. The component variable is S1SiteToken and the site variable is S1SiteKey. Create each one with the exact name shown in this document, including capital letters, and do not use the same name for both.`
+:::note  
+The component variable and the site variable have different names. The component variable is S1SiteToken and the site variable is S1SiteKey. Create each one with the exact name shown in this document, including capital letters, and do not use the same name for both.   
+:::
 
 ### Component Variable
 
@@ -77,6 +83,6 @@ Run it once on each Mac that needs SentinelOne. It is safe to run again: if the 
 
 ## Changelog
 
-### 2026-12-28
+### 2026-12-29
 
 - Initial version of the document
