@@ -111,7 +111,7 @@ Expected output:
   - `C:\ProgramData\_Automation\Script\Install-DuoAuthForWinLogon\Install-DuoAuthForWinLogon-error.txt`
 
 - The monitor does not detect:
-  - Duo that is missing because the installation never ran, or because it was removed later. Use [Check - DuoAuthForWinLogon](/docs/e835197f-1319-4f93-859d-672b5be27402) for that.
+  - Duo that is missing because the installation never ran, or because it was removed later. To find these devices, check the list of installed software of the device in Datto RMM.
   - Duo that is installed with incorrect keys, or with keys that were removed later.
   - An installation job that did not start or that timed out.
 
@@ -125,6 +125,7 @@ Expected output:
 
 - Added the Datto Variables section
 - Clarified which Duo key problems raise an alert
+- Removed the reference to the check component
 
 ### 2026-12-24
 
