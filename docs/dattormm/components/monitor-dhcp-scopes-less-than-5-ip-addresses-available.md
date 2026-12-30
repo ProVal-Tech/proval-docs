@@ -5,7 +5,7 @@ title: 'DHCP Scope(s) < 5 IP Addresses Available'
 title_meta: 'DHCP Scope(s) < 5 IP Addresses Available'
 keywords: ['dhcp', 'scope', 'ip-address', 'failover', 'monitor', 'alert']
 description: 'Raises an alert when an active DHCP scope has 5 or fewer free IP addresses.'
-tags: ['Datto', 'Monitoring']
+tags: ['datto', 'alerting']
 draft: false
 unlisted: false
 last_update:
