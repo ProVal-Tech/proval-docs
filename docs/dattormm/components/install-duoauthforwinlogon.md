@@ -38,7 +38,7 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
     ii. Click `Add to Group`.  
     ![Image 2](../../../static/img/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1/add-to-group.webp)  
     iii. Select `PVAL`, and click `Add`.  
-    ![Image 3](../../../static/img/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1/PVAL.Webp)
+    ![Image 3](../../../static/img/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1/PVAL.webp)
 
 :::important For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
 :::
