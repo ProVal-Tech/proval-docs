@@ -1,12 +1,12 @@
 ---
 id: 'fa312249-8427-4a7c-bd38-c41e89a55421'
 slug: /fa312249-8427-4a7c-bd38-c41e89a55421
-title: 'Get - ESULicenseActivationDetection'
-title_meta: 'Get - ESULicenseActivationDetection'
+title: 'ESU License Activation Detection'
+title_meta: 'ESU License Activation Detection'
 keywords: ['esu', 'extended-security-updates', 'windows-10', '22h2', 'license', 'activation', 'udf']
 description: 'Detects whether a Windows 10 22H2 device has an active Extended Security Updates (ESU) license and saves the status to a Datto RMM user-defined field (UDF).'
 tags: ['windows', 'update']
-draft: false
+draft: true
 unlisted: false
 last_update:
   date: 2026-12-30
@@ -25,7 +25,7 @@ Run it as a scheduled job, for example once a week, to keep the UDF current. On 
 
 ## Implementation
 
-1. Download the component [Get - ESULicenseActivationDetection](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/get-esu-license-activation-detection.cpt) from the attachments.  
+1. Download the component [ESU License Activation Detection](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/esu-license-activation-detection.cpt) from the attachments.  
 2. After downloading the file, click on the `Import` button in the Datto RMM interface.  
 3. Select the component just downloaded and add it to the Datto RMM interface.  
   ![Image 1](../../../static/img/docs/fa312249-8427-4a7c-bd38-c41e89a55421/Import.webp)  
@@ -57,14 +57,11 @@ Run with user parameter `udfNumber = 25`.
 
 ![Scenario 2](../../../static/img/docs/fa312249-8427-4a7c-bd38-c41e89a55421/scenario-2.webp)
 
-
 ### Scenario 3: `udfNumber` Left Blank or Invalid
 
 Run with `udfNumber` left blank, or set to anything other than a number from 1 to 300.
 
 ![Scenario 3](../../../static/img/docs/fa312249-8427-4a7c-bd38-c41e89a55421/scenario-3.webp)
-
-
 
 ## Datto Variables
 
@@ -91,7 +88,7 @@ Run with `udfNumber` left blank, or set to anything other than a number from 1 t
 
 ## Attachments
 
-- [Get - ESULicenseActivationDetection](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/get-esu-license-activation-detection.cpt)
+- [ESU License Activation Detection](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/esu-license-activation-detection.cpt)
 
 ## Changelog
 
