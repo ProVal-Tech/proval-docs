@@ -9,14 +9,14 @@ tags: ['active-directory', 'azure', 'identity', 'mdm', 'provisioning', 'windows'
 draft: false
 unlisted: false
 last_update:
-  date: 2026-11-17
+  date: 2026-12-30
 ---
 
 ## Purpose
 
 This solution moves Windows workstations from an on-premises Active Directory domain to Microsoft Entra ID, then enrolls them in Microsoft Intune. Every step runs from NinjaOne, so no one needs to visit the computer.
 
-The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) automation removes the computer from its domain. The [Entra Provisioning Package](/docs/0ad6a640-bcd2-4d87-8c7d-ace30dbf7044) file transfer copies an Entra ID bulk enrollment provisioning package (`.ppkg`), created in Windows Configuration Designer, to the computer. The [Join Computer to Entra](/docs/c6612702-1dff-47e5-91b7-9ad4fa237f22) automation applies the package to join the computer to the tenant. Computers that don't enroll in Intune during the join are enrolled with [Intune Enrollment for Entra Joined Devices](/docs/d2a82e06-3756-4c0e-a88c-ef4c80092cca).
+The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) automation removes the computer from its domain with the account saved in the [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) and [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) custom fields. The [Entra Provisioning Package](/docs/0ad6a640-bcd2-4d87-8c7d-ace30dbf7044) file transfer copies an Entra ID bulk enrollment provisioning package (`.ppkg`), created in Windows Configuration Designer, to the computer. The [Join Computer to Entra](/docs/c6612702-1dff-47e5-91b7-9ad4fa237f22) automation applies the package to join the computer to the tenant. Computers that don't enroll in Intune during the join are enrolled with [Intune Enrollment for Entra Joined Devices](/docs/d2a82e06-3756-4c0e-a88c-ef4c80092cca).
 
 **Platform:** `NinjaOne`
 
@@ -25,7 +25,8 @@ The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6
 - **Fully remote** – The NinjaOne agent doesn't depend on the domain, so the computer stays online and manageable in NinjaOne throughout the migration.
 - **One package for many computers** – A single provisioning package joins every computer of a client to its tenant until the package's bulk token expires.
 - **Nothing changes until the checks pass** – Before applying the package, the join automation confirms the Windows edition, that the computer has left the domain, that no rename is waiting on a restart and that Entra ID can be reached.
-- **Safe to run again** – Domain removal does nothing on a computer that isn't joined to a domain. The join skips a computer that's already Entra joined and reports its tenant.
+- **Safe to run again** – Domain removal changes nothing on a computer that isn't joined to a domain, although it still needs the password field to be set. The join skips a computer that's already Entra joined and reports its tenant.
+- **Domain credentials set once** – The domain account and password are saved in custom fields for the whole client, so no one types them in for each computer.
 - **Protects the bulk token** – The join automation deletes its working copy of the package after every run and hides any query string, such as a SAS token, from its output.
 - **Intune enrollment fallback** – A computer that didn't enroll in Intune during the join can be enrolled with one automation.
 
@@ -34,6 +35,7 @@ The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6
 - **User profiles aren't migrated** – The first Entra ID sign-in creates a new Windows profile. The old domain profile stays on disk under `C:\Users`, but its desktop, documents, browser data and app settings don't appear in the new profile. Move user data with OneDrive Known Folder Move or a profile migration tool before you start.
 - **Domain sign-in stops after the first restart** – Once the computer leaves the domain, domain accounts, including cached logons, can't sign in. Users sign in with their Entra ID account, such as `user@contoso.com`, after the join.
 - **A local administrator password is required** – Until the join finishes, a local administrator account is the only way to sign in at the computer. If LAPS manages that password in Active Directory, read it before you start, because it isn't updated after the computer leaves the domain.
+- **Domain credentials are stored in NinjaOne** – Automations that run on a computer can read the password field. Use an account that's only allowed to remove computers from the domain, and clear both custom fields when the migration is finished.
 - **Two restarts per computer** – One after the domain removal and one after the join. Agree a time with the user.
 - **Group Policy stops applying** – Drive mappings, printers, security settings and software delivered by Group Policy stop with the domain. Recreate what's needed in Intune before you migrate.
 - **Users are standard users** – Entra ID users who sign in to a computer joined with a bulk enrollment package aren't local administrators.
@@ -49,7 +51,7 @@ The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6
 
 
 1. Before the migration, a technician creates a bulk enrollment provisioning package in Windows Configuration Designer and uploads it to the [Entra Provisioning Package](/docs/0ad6a640-bcd2-4d87-8c7d-ace30dbf7044) file transfer.
-2. [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) removes the computer from its domain, moves it to `WORKGROUP`, disables its computer account in Active Directory and restarts it.
+2. [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) reads the domain account from the custom fields, removes the computer from its domain, moves it to `WORKGROUP`, disables its computer account in Active Directory and restarts it.
 3. The [Entra Provisioning Package](/docs/0ad6a640-bcd2-4d87-8c7d-ace30dbf7044) file transfer copies the package to `C:\ProgramData\_automation\script\Entra`.
 4. [Join Computer to Entra](/docs/c6612702-1dff-47e5-91b7-9ad4fa237f22) runs its checks, applies the package and waits up to 5 minutes for the join. It deletes its working copy of the package and reports the tenant.
 5. The computer is restarted and the user signs in with their Entra ID account. When Windows automatic enrollment is set up, the computer enrolls in Intune on its own.
@@ -90,11 +92,18 @@ The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6
 - Windows PowerShell 5.1
 - Network access to a domain controller for the domain removal
 - Access on TCP port 443 to `login.microsoftonline.com`, `enterpriseregistration.windows.net` and `enrollment.manage.microsoft.com`
-- A domain account allowed to remove computers from the domain
+- A domain account allowed to remove computers from the domain, saved in the custom fields in [Step 3](#step-3-create-the-custom-fields)
 - The password of a local administrator account
 - User data backed up or moved to OneDrive, and the BitLocker recovery key saved if BitLocker is on
 
 ## Associated Content
+
+### Custom Fields
+
+| Name | Level | Type | Purpose |
+|---|---|---|---|
+| [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) | `Organization`, `Location`, `Device` | Text | Domain account used to remove the computer from its domain. |
+| [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) | `Organization`, `Location`, `Device` | Secure | Password of the domain account. |
 
 ### Automations
 
@@ -154,7 +163,14 @@ Create the package in Windows Configuration Designer, on the computer described 
 Windows Configuration Designer doesn't encrypt its project files, and the package contains the bulk token. Keep the project folder and the `.ppkg` file somewhere secure, and delete them when the migration is finished.
 :::
 
-### Step 3: Create the Automations
+### Step 3: Create the Custom Fields
+
+Create the two custom fields. Then set both on the client's organization, using a domain account that's allowed to remove computers from the domain. If a location or computer needs a different account, set both fields there instead.
+
+- [Custom Field: cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a)
+- [Custom Field: cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674)
+
+### Step 4: Create the Automations
 
 Create the three automations and set each to run as `System`.
 
@@ -162,7 +178,7 @@ Create the three automations and set each to run as `System`.
 - [Automation: Join Computer to Entra](/docs/c6612702-1dff-47e5-91b7-9ad4fa237f22)
 - [Automation: Intune Enrollment for Entra Joined Devices](/docs/d2a82e06-3756-4c0e-a88c-ef4c80092cca)
 
-### Step 4: Create the File Transfer
+### Step 5: Create the File Transfer
 
 Create the file transfer and upload `EntraBulkEnrollment.ppkg` from Step 2. For more than one client, create one file transfer per client, such as `Entra Provisioning Package - Contoso`, each with that client's package. When a token expires, upload the new package to the same file transfer.
 
@@ -183,7 +199,7 @@ Follow these steps for each computer. Migrate one test computer first, and confi
 
 ### Step 2: Remove the Computer from the Domain
 
-Run the automation with a domain account that's allowed to remove computers, and select **Restart Computer**. Wait for the computer to come back online in NinjaOne.
+Confirm that [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) and [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) are set for the computer. Then run the automation with **Restart Computer** selected. Wait for the computer to come back online in NinjaOne.
 
 - [Automation: Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6)
 
@@ -219,6 +235,13 @@ You'll know it worked when `dsregcmd /status` on the computer shows `AzureAdJoin
 > - The account is in the Intune MDM user scope.
 > - The account signs in with a password or a certificate, and isn't a federated account in a staged rollout.
 > - The `Microsoft.Azure.SyncFabric` service principal exists in the tenant.
+
+### Q: The domain removal fails. What should I check?
+
+> - If the message is `Password is empty`, set [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) on the organization, location or device.
+> - [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) and the password belong to the same account, and a location or device value isn't replacing the organization's value.
+> - The account is allowed to remove computers from the domain.
+> - The computer can reach a domain controller.
 
 ### Q: The join automation fails with "The computer is still joined to the domain". Why?
 
@@ -262,6 +285,10 @@ You'll know it worked when `dsregcmd /status` on the computer shows `AzureAdJoin
 > Users joined with a bulk enrollment package are standard users. Grant rights through Intune, or give the user the **Microsoft Entra Joined Device Local Administrator** role in Entra ID, which applies to every Entra joined computer in the tenant.
 
 ## Changelog
+
+### 2026-12-30
+
+- Added the cPVAL Domain Admin Username and cPVAL Domain Admin Password custom fields, which now provide the credentials for the domain removal.
 
 ### 2026-11-17
 
