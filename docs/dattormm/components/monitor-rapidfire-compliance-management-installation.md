@@ -9,7 +9,7 @@ tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-29
 ---
 
 ## Overview
@@ -34,7 +34,9 @@ This component is part of the solution [RapidFire Compliance Management](/docs/f
 4. Add the component to a monitoring policy as a component monitor. Set the interval, the alert priority, and any ticket or email response. See [Sample Run](#sample-run).  
 5. Turn on auto-resolve, so that the alert closes after a successful installation.  
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::note
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
 ## Sample Run
 
@@ -63,37 +65,7 @@ In the monitoring policy, select this component as the component monitor. Then s
 12. Under `Enabled`, select `Enabled`, and then click on `Save and deploy now`.  
   ![Image 8](../../../static/img/docs/49061200-8d18-41ef-ab0e-143fe353b240/save-monitor.webp)
 
-The interval, priority, auto-resolve time, and targets in the images are examples. The policy in the last image is still set to `Disabled`. Select `Enabled` to start monitoring.
-
-## Examples
-
-### Scenario 1: The last installation failed
-
-Expected output:
-
-- The status is `FAILED`, followed by the time, the computer name with its Datto RMM device ID, and the reason.
-- Datto RMM raises an alert. The full error log is in the diagnostic section of the alert.
-
-### Scenario 2: The next installation succeeds
-
-Expected output:
-
-- The status returns to `OK`.
-- The alert closes if auto-resolve is turned on.
-
-### Scenario 3: The installation is waiting
-
-.NET Framework 4.8 is missing, or the device must be restarted before the agent can be installed.
-
-Expected output:
-
-- The status is `WAITING`, followed by the time and the reason. No alert is raised.
-
-### Scenario 4: The installation has not run
-
-Expected output:
-
-- The status is `NOT RUN`, and no alert is raised.
+The interval, priority, auto-resolve time, and targets in the images are examples.
 
 ## Output
 
@@ -104,7 +76,7 @@ Expected output:
 | `OK` | The installation folder exists, and no failure is recorded. | No |
 | `NOT RUN` | The installation folder does not exist. The installation has not run on this device. | No |
 | `WAITING` | .NET Framework 4.8 is missing, or a restart is needed. | No |
-| `FAILED` | The last installation or registration failed, or the installer key is missing or incorrect. | Yes |
+| `FAILED` | The last installation or registration failed, or a variable is missing or incorrect. | Yes |
 | `ERROR` | The monitor could not complete the check. | Yes |
 
 - The status is limited to 250 characters. The full reason is in the diagnostic section.
@@ -122,6 +94,6 @@ Expected output:
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-29
 
 - Initial version of the document
