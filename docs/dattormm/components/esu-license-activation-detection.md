@@ -6,7 +6,7 @@ title_meta: 'ESU License Activation Detection'
 keywords: ['esu', 'extended-security-updates', 'windows-10', '22h2', 'license', 'activation', 'udf']
 description: 'Detects whether a Windows 10 22H2 device has an active Extended Security Updates (ESU) license and saves the status to a Datto RMM user-defined field (UDF).'
 tags: ['windows', 'update']
-draft: true
+draft: false
 unlisted: false
 last_update:
   date: 2026-12-30
