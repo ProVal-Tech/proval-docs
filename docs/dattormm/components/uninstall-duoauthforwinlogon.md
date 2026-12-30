@@ -76,11 +76,7 @@ This component has no variables.
 
 ## Output
 
-- Activity Log. Example output:
-
-  ```text
-  Success: Duo Authentication for Windows Logon was removed.
-  ```
+- Activity Log.
 
 | Output Starts With | Meaning | Exit Code |
 | ------------------ | ------- | --------- |

@@ -75,7 +75,7 @@ These variables are optional. Use them to give each site its own Duo keys, inste
 |---|---|---|---|
 | [DuoIKEY](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1#duo-keys) | Site | String | Integration key of the Duo RDP application. |
 | [DuoSKEY](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1#duo-keys) | Site | String | Secret key of the Duo RDP application. |
-| [DuoHOST](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1#duo-keys) | Site | String | Duo API hostname. |
+| [DuoAPIHost](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1#duo-keys) | Site | String | Duo API hostname. |
 
 ### Monitor
 
@@ -87,7 +87,7 @@ These variables are optional. Use them to give each site its own Duo keys, inste
 
 ### Step 1: Import the components
 
-Import the three components, and add each one to the `PVAL` group.
+Import the three components, and add [Component: Install - DuoAuthForWinLogon](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1) to the `PVAL` group.
 
 - [Component: Install - DuoAuthForWinLogon](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1)
 - [Component: Monitor - DuoAuthInstallFailure](/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa)
@@ -97,7 +97,7 @@ Import the three components, and add each one to the `PVAL` group.
 
 Choose one of the following:
 
-- **Site variables** – Create `DuoIKEY`, `DuoSKEY`, and `DuoHOST` on each site, and select them in the installation component. Use this when each site has its own Duo application, or when you schedule the installation.
+- **Site variables** – Create `DuoIKEY`, `DuoSKEY`, and `DuoAPIHost` on each site, and select them in the installation component. Use this when each site has its own Duo application, or when you schedule the installation.
 - **Component variables** – Enter `IKEY`, `SKEY`, and `DUOHOST` each time you run the job.
 
 See [Duo Keys](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1#duo-keys).
@@ -152,5 +152,13 @@ You'll know it worked when the installation job succeeds, the monitor shows `OK`
 ## Changelog
 
 ### 2026-12-30
+
+- Renamed the site variable for the API hostname to `DuoAPIHost`
+
+### 2026-12-29
+
+- Removed the check component and the user-defined field from the solution
+
+### 2026-12-24
 
 - Initial version of the document
