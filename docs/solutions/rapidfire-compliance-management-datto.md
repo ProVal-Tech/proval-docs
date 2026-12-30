@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-30
 ---
 
 ## Purpose
@@ -146,6 +146,6 @@ You'll know it worked when the job reports `successfully installed and registere
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-30
 
 - Initial version of the document

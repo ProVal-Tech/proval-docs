@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-29
+  date: 2026-12-30
 ---
 
 ## Overview
@@ -178,6 +178,10 @@ Quick Job settings:
 
 `RapidFireNETFrameworkInstall` is `false` or blank, and `NETFrameworkInstall` is unticked.
 
+Expected output:
+
+- Nothing is installed
+
 ### Scenario 6: The installer key is not valid
 
 Expected output:
@@ -231,6 +235,6 @@ The value of `SiteToken` can be visible to people who can view the job. Use the 
 
 ## Changelog
 
-### 2026-12-29
+### 2026-12-30
 
 - Initial version of the document

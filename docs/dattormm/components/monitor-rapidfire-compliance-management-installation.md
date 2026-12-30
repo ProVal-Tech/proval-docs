@@ -9,7 +9,7 @@ tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-29
+  date: 2026-12-30
 ---
 
 ## Overview
@@ -94,6 +94,6 @@ The interval, priority, auto-resolve time, and targets in the images are example
 
 ## Changelog
 
-### 2026-12-29
+### 2026-12-30
 
 - Initial version of the document
