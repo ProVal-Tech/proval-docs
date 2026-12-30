@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-30
 ---
 
 ## Overview
@@ -41,13 +41,17 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
     iii. Select the group as `PVAL`.  
     ![Image 3](../../../static/img/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1/image1.webp)
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
-`Important` Before the first rollout:
+:::tip   
+
+Before the first rollout:
 
 - Run the component on one test device, and confirm that you can sign in with Duo. A silent installation does not verify the keys, and incorrect keys can block Windows logons.
 - Check on the test device that the options you selected, such as `FAILOPEN` and `RDPONLY`, took effect.
 - Run it in a maintenance window. Installing Duo may require a restart, and the component does not suppress one.
+:::
 
 ## Duo Keys
 
@@ -133,7 +137,7 @@ Expected output:
 Expected output:
 
 - The reason is written to both StdOut and StdErr, and the exit code is `1`.
-- The reason is saved on the device for the monitor [Monitor - DuoAuthInstallFailure](/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa).
+- The reason is saved on the device for the [Monitor - DuoAuthInstallFailure](/docs/5b64ba90-9bb7-437e-ae34-ba35ee4f07fa).
 
 ## Datto Variables
 
@@ -168,9 +172,11 @@ For the installer options, `Not Set` or an empty value means that the option is 
 | `DuoSKEY` |   | `True` |
 | `DuoHOST` |   | `True` |
 
-`Important` The secret key can be visible to people who can view the job or the site settings. Limit who has access to them.
+:::note  The secret key can be visible to people who can view the job or the site settings. Limit who has access to them.  :::
 
-`Important` The Duo default for `FAILOPEN` differs between versions, and an update can change the current setting. Fail closed blocks logons when Duo cannot be reached. Fail open can let a user bypass Duo by disconnecting the network.
+:::important   
+The Duo default for `FAILOPEN` differs between versions, and an update can change the current setting. Fail closed blocks logons when Duo cannot be reached. Fail open can let a user bypass Duo by disconnecting the network.   
+:::
 
 ## Output
 
@@ -193,6 +199,6 @@ For the installer options, `Not Set` or an empty value means that the option is 
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-30
 
 - Initial version of the document

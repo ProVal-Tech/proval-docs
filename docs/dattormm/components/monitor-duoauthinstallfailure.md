@@ -9,7 +9,7 @@ tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-29
+  date: 2026-12-30
 ---
 
 ## Overview
@@ -121,12 +121,6 @@ Expected output:
 
 ## Changelog
 
-### 2026-12-29
-
-- Added the Datto Variables section
-- Clarified which Duo key problems raise an alert
-- Removed the reference to the check component
-
-### 2026-12-24
+### 2026-12-30
 
 - Initial version of the document
