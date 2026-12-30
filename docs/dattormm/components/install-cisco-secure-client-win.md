@@ -43,7 +43,7 @@ Run it on demand, once per device, or again when you need to add modules. It is 
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/PVAL-Add.webp)
 5. If you want to store values per client, go to each site's `Settings` > `Variables` and add the [site variables](#site-variables) you need.
-6. Open the imported component. Under `Variables` > `Global & Site`, select the [site variables](#site-variables) from any one site that has it, then save the component. You only need to select it once: Datto RMM matches the variable by name, and each device receives the value from its own site. If it isn't selected, the component may not receive the site token, even when the variable is set on the site.
+6. Open the imported component. Under `Variables` > `Global & Site`, select the [site variables](#site-variables) from primary site that has it, then save the component. You only need to select it once: Datto RMM matches the variable by name, and each device receives the value from its own site. If it isn't selected, the component may not receive the site token, even when the variable is set on the site.
 
 :::important   
 For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).   
