@@ -3,13 +3,13 @@ id: '415d205d-a94d-466d-b6f5-9465329aa9a4'
 slug: /415d205d-a94d-466d-b6f5-9465329aa9a4
 title: 'ImmyBot Required Apps - NinjaOne'
 title_meta: 'ImmyBot Required Apps - NinjaOne'
-keywords: ['immybot', 'required-apps', 'software-deployment', 'autofix', 'remediation', 'security-tools', 'ninjaone', 'ticket']
+keywords: ['immybot', 'required-apps', 'software-deployment', 'autofix', 'remediation', 'security-tools', 'ninjaone', 'ticket', 'windows-service']
 description: 'Checks Windows devices for the apps they must have, has ImmyBot install any that are missing with the deployment that applies to the device, and opens a ConnectWise Manage ticket when an install fails.'
 tags: ['solution', 'windows', 'ticketing', 'api']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-01
+  date: 2026-12-30
 ---
 
 ## Purpose
@@ -24,6 +24,7 @@ ImmyBot doesn't need scheduled maintenance for this. It runs only the missing it
 
 - **Rules at every level** – Set the required apps once at the system level, then add, remove or replace them for a client, a location or a single device.
 - **Flexible app matching** – Each app is a regular expression matched against the names of the installed programs, so one rule covers every version and edition.
+- **Service checks** – An app that Programs and Features doesn't list, such as ThreatLocker, can be checked by its Windows service instead.
 - **ImmyBot deployments** – A missing app is installed with the ImmyBot deployment that applies to the device, whether it deploys a software or a task, with all its settings.
 - **Workstations, servers or both** – Each rule applies to workstations, servers or all Windows devices.
 - **Verified installs** – After ImmyBot finishes, the device checks that the app is installed before it records a success.
@@ -34,18 +35,19 @@ ImmyBot doesn't need scheduled maintenance for this. It runs only the missing it
 
 - **ImmyBot credentials reach every device** – The autofix reads the ImmyBot API credentials from secure custom fields while it runs on a device. They're never written to disk or to the output, but a compromised device could capture them during a run. Use an app registration dedicated to this solution, so you can rotate or revoke its secret on its own, and rotate the secret regularly.
 - **ImmyBot API rate limit** – The ImmyBot API allows 120 requests per minute for the whole instance, shared with every other integration that uses it. Each autofix makes a few requests when it starts and about one a minute while ImmyBot works, so roughly 100 devices installing at once reach the limit. Throttled requests are retried, and a device that still fails waits 24 hours. Add a new app for one organization first rather than at the system level.
-- **A deployment is required** – Having the software or task in the ImmyBot Library isn't enough. An app is only installed through a deployment under **Deployments** in ImmyBot that applies to the device, by tenant, tag, filter or the computer itself. Without one, the app is recorded as failed with the reason `No applicable deployment`.
+- **An install deployment is required** – Having the software or task in the ImmyBot Library isn't enough. An app is only installed through a deployment under **Deployments** in ImmyBot that installs it and applies to the device, by tenant, tag, filter or the computer itself. Without a deployment for the device, the app is recorded as failed with the reason `No applicable deployment`. When the deployment that wins for the device uninstalls or ignores the app, the reason is `No install deployment`.
 - **One app at a time** – The apps missing on a device install one after another, and the autofix waits up to 30 minutes for each.
 - **No restarts** – Reboots are suppressed. An app that needs a restart finishes setting up at the device's next restart.
 - **Machine-wide installs only** – An app installed for a single user isn't detected.
+- **A stopped service counts as installed** – A service rule only checks that the Windows service exists, not that it's running.
 - **The device must be in ImmyBot** – A device without the ImmyBot agent can't be found in ImmyBot, so its missing apps are recorded as failed.
 - **Windows only** – ImmyBot manages Windows devices only. Macs and Linux devices aren't checked.
 
 ## How It Works
 
 1. **Rules:** a technician lists the required apps in [cPVAL ImmyBot Required Apps System](/docs/783d695e-453a-4b67-a163-e4698c72f887), and changes them where needed in [cPVAL ImmyBot Required Apps Organization](/docs/30fa7fa7-ace5-46be-9fb1-a18c8615cf21), [cPVAL ImmyBot Required Apps Location](/docs/1cce13d9-6bdb-4877-b88d-91d8f8179f4d) and [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a).
-2. **Check:** every hour, the Autofix compound conditions run [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) on devices that have at least one rule. It combines the levels, keeps the rules for the device type, compares them with the installed programs, and writes the missing apps to [cPVAL ImmyBot Missing Apps](/docs/f8aef85d-ddc9-43a0-9c76-44b32b46caa3).
-3. **Install:** when an app is missing, the compound condition runs [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012). It finds the device in ImmyBot, runs the software or task of each missing app with the deployment that applies to the device, waits for ImmyBot to finish, checks that the app is installed, and records the outcome in [cPVAL ImmyBot Remediation Result](/docs/7182229d-abb6-4e49-9d5b-6ba5e8c2ad6b).
+2. **Check:** every hour, the Autofix compound conditions run [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) on devices that have at least one rule. It combines the levels, keeps the rules for the device type, compares them with the installed programs and Windows services, and writes the missing apps to [cPVAL ImmyBot Missing Apps](/docs/f8aef85d-ddc9-43a0-9c76-44b32b46caa3).
+3. **Install:** when an app is missing, the compound condition runs [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012). It finds the device in ImmyBot, runs the software or task of each missing app with the install deployment that applies to the device, waits for ImmyBot to finish, checks that the app is installed, and records the outcome in [cPVAL ImmyBot Remediation Result](/docs/7182229d-abb6-4e49-9d5b-6ba5e8c2ad6b).
 4. **Ticket (optional):** every hour, the Install Failure compound conditions run the detection script on devices whose last outcome is `Failed`. They open a ConnectWise Manage ticket with the [ImmyBot Install Failure](/docs/b1175c05-ef30-4f1c-b286-4a844b20b30e) template, listing each failed app. The ticket closes once the app is installed.
 
 ```mermaid
@@ -65,41 +67,71 @@ flowchart LR
 Each of the four Required Apps custom fields holds one rule per line:
 
 ```text
-App name (regex) => ImmyBot software or task name => Wks/Svr/Win
+App or service name (regex) => ImmyBot software or task name => Wks/Svr/Win
 ```
 
 | Column | What to Enter |
 | ------ | ------------- |
-| App name | A regular expression matched, without regard to case, against the names of the installed programs as Programs and Features shows them. Escape special characters, for example `Notepad\+\+`. |
-| ImmyBot software or task name | The name of the software or task as ImmyBot shows it, entered as plain text without backslashes. It needs a deployment in ImmyBot, as described in [Step 4](#step-4-check-the-immybot-deployments). When a local and a global item share the name, the local one is used. When a software and a task share it, the software is used. |
-| Wks/Svr/Win | `Wks` for workstations, `Svr` for servers including domain controllers, `Win` for both. |
+| App or service name | A regular expression matched, without regard to case, against the names of the installed programs as Programs and Features shows them. Escape special characters, for example `Notepad\+\+`. In a [service rule](#service-rules), it's matched against the service names instead. |
+| ImmyBot software or task name | The name of the software or task as ImmyBot shows it, entered as plain text without backslashes. It needs an install deployment in ImmyBot, as described in [Step 4](#step-4-check-the-immybot-deployments). When several items share the name, the first one with an install deployment is used, in this order: local software, global software, local task, global task. |
+| Wks/Svr/Win | `Wks` for workstations, `Svr` for servers including domain controllers, `Win` for both. It can be left out in [device rules](#device-rules) only. |
+| Svc (optional) | Add `=> Svc` to check a Windows service instead of an installed program. |
 
 The characters `=>` separate the columns, so they can't be used inside a column. Blank lines are ignored.
+
+### Service Rules
+
+Some apps, such as ThreatLocker, aren't listed in Programs and Features. End their rule with `=> Svc` to check for a Windows service instead:
+
+```text
+ThreatLockerService => ThreatLocker => Win => Svc
+```
+
+- Enter the **Service name** that the service's properties show in **Services**, not its display name.
+- The rule only has to match part of the service name. Use `^` and `$` to match the whole name, for example `^ThreatLockerService$`.
+- Escape a `$` that's part of the name, for example `MSSQL\$PROD`.
+- The app counts as installed when the service exists, whether it's running or stopped.
+
+### Device Rules
+
+[cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a) belongs to one device, so its rules can leave out `Wks/Svr/Win`. All of these are valid there, but not at the other levels:
+
+```text
+Mozilla Firefox => Firefox
+Mozilla Firefox => Firefox => Remove
+ThreatLockerService => ThreatLocker => Svc
+```
+
+An operating system that's given still applies. A `Svr` rule is ignored on a workstation, and the detection output shows a warning.
+
+### Levels
 
 The levels are combined from the top down: System, then Organization, then Location, then Device.
 
 - A field whose first line is `override` discards the rules of every level above it.
-- Otherwise, each line adds a rule, or removes the rule with the same app name when it ends with `=> Remove`. `=> Add` is the default and can be left off.
-- A rule whose app name matches a rule from a level above replaces that rule.
+- Otherwise, each line adds a rule, or removes the rule with the same app or service name when it ends with `=> Remove`. `=> Add` is the default and can be left off.
+- A rule with the same app or service name as a rule from a level above replaces that rule.
 
 ### Example
 
 | Level | Rules |
 | ----- | ----- |
-| System | `^Atakama => Atakama => Wks`<br/>`Adobe Acrobat => Adobe Acrobat => Win`<br/>`Notepad\+\+ => Notepad++ => Wks` |
+| System | `^Atakama => Atakama => Wks`<br/>`Adobe Acrobat => Adobe Acrobat => Win`<br/>`Notepad\+\+ => Notepad++ => Wks`<br/>`ThreatLockerService => ThreatLocker => Win => Svc` |
 | Organization | `Mozilla Firefox => Firefox => Svr => Add`<br/>`Notepad\+\+ => Notepad++ => Wks => Remove` |
 | Location | `override`<br/>`^HeidiSQL => HeidiSQL => Wks` |
+| Device, a workstation at that location | `^HeidiSQL => HeidiSQL => Remove`<br/>`ThreatLockerService => ThreatLocker => Svc` |
 
 With these rules:
 
-- The workstations of that organization require Atakama and Adobe Acrobat.
-- The servers of that organization require Adobe Acrobat and Firefox.
+- The workstations of that organization require Atakama, Adobe Acrobat and ThreatLocker.
+- The servers of that organization require Adobe Acrobat, Firefox and ThreatLocker.
 - The workstations at that location require only HeidiSQL, and its servers require nothing.
+- The device requires only ThreatLocker, which is checked by its Windows service.
 
 ## Prerequisites
 
 - An ImmyBot instance, with the ImmyBot agent installed on the devices to check.
-- An ImmyBot deployment for each required app under **Deployments**, targeting the devices that need it by tenant, tag, filter or computer. A software or task that's only in the ImmyBot Library isn't enough.
+- An ImmyBot deployment that installs each required app, under **Deployments**, targeting the devices that need it by tenant, tag, filter or computer. A software or task that's only in the ImmyBot Library isn't enough.
 - A Microsoft Entra ID app registration added to ImmyBot as an admin user, created in [Step 1](#step-1-create-the-immybot-api-app-registration).
 - HTTPS access from the devices to `login.microsoftonline.com` and to your ImmyBot instance.
 - ConnectWise Manage connected to NinjaOne, for tickets only.
@@ -282,7 +314,9 @@ Set the four credential fields at the system level with the values from Step 1.
 
 ### Step 4: Check the ImmyBot deployments
 
-For each app you'll require, open **Deployments** in ImmyBot and make sure a deployment of its software or task targets the devices that need it, by tenant, tag, filter or computer. A software or task that's only in the ImmyBot **Library** isn't installed, and the app is recorded as failed with the reason `No applicable deployment`.
+For each app you'll require, open **Deployments** in ImmyBot and make sure a deployment that installs its software or task targets the devices that need it, by tenant, tag, filter or computer. A software or task that's only in the ImmyBot **Library** isn't installed, and the app is recorded as failed with the reason `No applicable deployment`.
+
+Also check for deployments that uninstall or ignore the app. A computer or person deployment wins over a single-tenant deployment, which wins over a cross-tenant deployment. When the winning deployment doesn't install the app, the app is recorded as failed with the reason `No install deployment`. To install it on that device anyway, add an install deployment for the computer.
 
 Every install uses the settings of that deployment, such as license keys and site tokens. Note the exact name ImmyBot shows for each software or task, because the rules use it.
 
@@ -292,6 +326,10 @@ Add both automations to the NinjaOne automation library with **Run as** set to `
 
 - [Automation: ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842)
 - [Automation: ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012)
+
+:::note
+If you set up this solution before 2026-12-30, update both automations before you add a service rule or a device rule without an operating system. The earlier versions don't accept them.
+:::
 
 ### Step 6: Create the ticket template (optional)
 
@@ -342,17 +380,25 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 > Use the name of the program as Programs and Features shows it. The app name is a regular expression that only has to match part of the name, without regard to case, so `Adobe Acrobat` also matches `Adobe Acrobat (64-bit)`. Start it with `^` to match the beginning of the name, and escape special characters with a backslash, for example `Notepad\+\+` for Notepad++.
 
+### Q: How do I require an app that Programs and Features doesn't list?
+
+> Check its Windows service instead. Open the service in **Services**, copy its **Service name**, not its display name, and end the rule with `=> Svc`, for example `ThreatLockerService => ThreatLocker => Win => Svc`. The app counts as installed when the service exists, whether it's running or stopped.
+
+### Q: Can I leave out Wks, Svr or Win?
+
+> Only in [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a), because its rules belong to one device. For example, `Mozilla Firefox => Firefox => Remove` is valid there. At the other levels, every rule needs one of them.
+
 ### Q: What should the ImmyBot name be?
 
-> The name of the software or task exactly as ImmyBot shows it, as plain text without backslashes, for example `Adobe Acrobat/Reader`. Only the app name is a regular expression. When a local and a global item share the name, the local one is used, and when a software and a task share it, the software is used.
+> The name of the software or task exactly as ImmyBot shows it, as plain text without backslashes, for example `Adobe Acrobat/Reader`. Only the app or service name is a regular expression. When several items share the name, the first one with an install deployment is used, in this order: local software, global software, local task, global task.
 
 ### Q: Is the software or task in the ImmyBot Library enough?
 
-> No. It also needs a deployment under **Deployments** in ImmyBot that applies to the device, by tenant, tag, filter or the computer itself. The install uses that deployment's settings, so an app is never installed without the license keys or parameters it needs.
+> No. It also needs a deployment under **Deployments** in ImmyBot that installs it and applies to the device, by tenant, tag, filter or the computer itself. The install uses that deployment's settings, so an app is never installed without the license keys or parameters it needs.
 
 ### Q: How do I remove a system rule for one client?
 
-> Add the rule to [cPVAL ImmyBot Required Apps Organization](/docs/30fa7fa7-ace5-46be-9fb1-a18c8615cf21) with `=> Remove` at the end, for example `^Atakama => Atakama => Wks => Remove`. Only the app name has to match the system rule.
+> Add the rule to [cPVAL ImmyBot Required Apps Organization](/docs/30fa7fa7-ace5-46be-9fb1-a18c8615cf21) with `=> Remove` at the end, for example `^Atakama => Atakama => Wks => Remove`. Only the app or service name has to match the system rule.
 
 ### Q: How do I replace all the rules for one client, location or device?
 
@@ -364,13 +410,29 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 ### Q: Which ImmyBot deployment is used?
 
-> The deployment that ImmyBot picks for the device, the same one it would apply during maintenance. Its settings, such as license keys and site tokens, are used for the install.
+> The deployment that ImmyBot picks for the device, the same one it would apply during maintenance, as long as it installs the app. Its settings, such as license keys and site tokens, are used for the install.
 
 ### Q: What if an app has several deployments, for example a cross-tenant, a single-tenant and a computer deployment?
 
 > The app is installed once, with the deployment that wins for the device in ImmyBot. A computer or person deployment wins over a single-tenant deployment, which wins over a cross-tenant deployment, so here the computer deployment's version, parameters and license are used. Deployments that target other tenants or other computers are ignored.
 >
-> If the winning deployment uninstalls the app or excludes the device, ImmyBot doesn't install it, and the app is recorded as `Failed` with ImmyBot's reason. The ImmyBot session of the install shows which deployment was used.
+> The ImmyBot session of the install shows which deployment was used.
+
+### Q: What if ImmyBot has both an install and an uninstall deployment for an app?
+
+> The one that wins for the device decides:
+>
+> | Deployments That Apply | Result |
+> | ---------------------- | ------ |
+> | Only an uninstall | `Failed`, and nothing runs. |
+> | Install for the computer, uninstall for its tenant | The app is installed. |
+> | Install for the tenant, uninstall cross-tenant | The app is installed. |
+> | Uninstall for the tenant, install cross-tenant | `Failed`, and nothing runs. |
+> | Both at the same level | ImmyBot decides. When the uninstall wins, the app is recorded as `Failed`. |
+>
+> ImmyBot also decides when a deployment targets a tag, filter script, group or person, because only ImmyBot knows whether it applies to the device. Deployments that ignore the app, only update or audit it, or exclude the device count as an uninstall here.
+>
+> The reason for these failures is `No install deployment`. To install the app, add an install deployment for the computer, or change the deployment that wins.
 
 ### Q: What happens when no deployment applies to the device?
 
@@ -393,12 +455,12 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 > | Status | Meaning |
 > | ------ | ------- |
 > | `Success` | ImmyBot installed the app and the device found it. |
-> | `Failed` | The install failed, or the device didn't find the app afterwards. It's tried again 24 hours later. |
+> | `Failed` | The app wasn't installed, or the device didn't find it afterwards. It's tried again 24 hours later. |
 > | `Resolved` | The app failed earlier and is installed now, for example by a later try or by hand. |
 
 ### Q: Where do I see why an install failed?
 
-> In the activity output of [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012) on the device. It shows the reason for each app, such as `No applicable deployment`, the result ImmyBot reported or a sign-in problem, and the ImmyBot session ID.
+> In the activity output of [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012) on the device. It shows the reason for each app, such as `No applicable deployment` or `No install deployment`, the result ImmyBot reported or a sign-in problem, and the ImmyBot session ID.
 
 ### Q: What's in the ticket?
 
@@ -410,7 +472,7 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 ### Q: ImmyBot reported success, but the result says Failed. Why?
 
-> The device checked for the app after ImmyBot finished and found no installed program matching the app name. Compare the app name of the rule with the name Programs and Features shows, and correct the rule.
+> The device checked for the app after ImmyBot finished and found no installed program matching the app name, or no service matching the service name. Compare the name in the rule with the one Programs and Features shows, or with the **Service name** in **Services**, and correct the rule.
 
 ### Q: How are the ImmyBot credentials protected?
 
@@ -426,7 +488,7 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 ### Q: The detection fails with a line that is not a valid rule. What should I check?
 
-> The output names the custom field and the line. Each rule needs an app name, an ImmyBot name and `Wks`, `Svr` or `Win`, separated by `=>`, optionally followed by `=> Add` or `=> Remove`. The app name must also be a valid regular expression.
+> The output names the custom field and the line. Each rule needs an app or service name, an ImmyBot name and `Wks`, `Svr` or `Win`, separated by `=>`, optionally followed by `=> Svc`, `=> Add` or `=> Remove`. Only [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a) can leave out `Wks`, `Svr` or `Win`. The app or service name must also be a valid regular expression. The ImmyBot name is always needed, so `Firefox => Remove` isn't a valid rule.
 
 ### Q: The autofix fails at authentication. What should I check?
 
@@ -436,7 +498,7 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 
 > Check these:
 >
-> 1. One of the four Required Apps fields that apply to the device holds a rule for its type, `Wks` or `Svr`, or `Win`.
+> 1. One of the four Required Apps fields that apply to the device holds a rule for its type, `Wks` or `Svr`, or `Win`. For a service rule, check that `Svr` wasn't typed instead of `Svc`.
 > 2. The device's agent policy includes the Autofix compound condition for its type.
 > 3. [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) and [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012) exist under those exact names and run as `System`.
 > 4. The **Check** script variable is `Autofix` in the Autofix compound conditions and `Ticket` in the Install Failure compound conditions.
@@ -444,6 +506,15 @@ You'll know it worked when, within about an hour, [cPVAL ImmyBot Missing Apps](/
 > 6. The device's activity log shows the result of [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842), which says why nothing needed to run.
 
 ## Changelog
+
+### 2026-12-30
+
+- Added service rules, which check a Windows service instead of an installed program, for apps such as ThreatLocker that Programs and Features doesn't list.
+- Made the operating system optional in [cPVAL ImmyBot Required Apps Device](/docs/945a4b34-c808-4387-b024-0b3a752df91a).
+- Limited installs to ImmyBot deployments that install the app. Otherwise, the app is recorded as failed with the reason `No install deployment`.
+- When several ImmyBot items share a name, the first one with an install deployment is now used.
+- Fixed deployments not being found in some ImmyBot instances, which recorded apps as failed with the reason `No applicable deployment`.
+- Added FAQs on service rules, rules without an operating system, and install and uninstall deployments for the same app.
 
 ### 2026-12-01
 

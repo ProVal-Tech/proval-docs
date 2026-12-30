@@ -9,7 +9,7 @@ tags: ['custom-fields', 'ticketing', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-01
+  date: 2026-12-30
 ---
 
 ## Summary
@@ -25,9 +25,10 @@ Adobe Acrobat => Adobe Acrobat => Success => 2026-12-01 14:05:12
 | Status | Meaning |
 | ------ | ------- |
 | `Success` | ImmyBot installed the app and the device found it. |
-| `Failed` | The install failed, or the device didn't find the app afterwards. It's tried again 24 hours after the time shown. |
+| `Failed` | The app wasn't installed, or the device didn't find it afterwards. It's tried again 24 hours after the time shown. |
 | `Resolved` | The app failed earlier and is installed now, for example by a later try or by hand. |
 
+- An app checked by its Windows service is listed by the service name of its rule, for example `ThreatLockerService => ThreatLocker => Success => 2026-12-30 14:05:12`.
 - An app that's no longer required is dropped from the field.
 - The [ImmyBot Required Apps - Install Failure [Windows Servers]](/docs/92075cc4-d2c4-4d04-bef0-3c5fc959e951) and [ImmyBot Required Apps - Install Failure [Windows Workstations]](/docs/5d907931-3dad-4918-8af5-48437539e765) compound conditions open a ticket while it contains `Outcome => Failed`.
 
@@ -63,6 +64,11 @@ Adobe Acrobat => Adobe Acrobat => Success => 2026-12-01 14:05:12
 ![cPVAL ImmyBot Remediation Result](../../../static/img/docs/7182229d-abb6-4e49-9d5b-6ba5e8c2ad6b/image1.webp)
 
 ## Changelog
+
+### 2026-12-30
+
+- Added how apps checked by their Windows service are listed.
+- Updated the meaning of `Failed`.
 
 ### 2026-12-01
 
