@@ -9,7 +9,7 @@ tags: ['active-directory', 'domain', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -38,7 +38,7 @@ Removes the computer from its domain with the account saved in the custom fields
 
 | Name | Calculated Name | Example | Accepted Values | Required | Default | Type | Description |
 | ---- | --------------- | ------- | --------------- | -------- | ------- | ---- | ----------- |
-| Restart Computer | restartComputer | `True` | `True/False` | False | False | Checkbox | Restarts the computer straight after it is removed from the domain. If it is not selected, the change takes effect at the next restart. |
+| Restart | restart | `True` | `True/False` | False | False | Checkbox | Restarts the computer straight after it is removed from the domain. If it is not selected, the change takes effect at the next restart. |
 
 ## Custom Fields
 
@@ -49,7 +49,7 @@ Removes the computer from its domain with the account saved in the custom fields
 
 ## Scenarios
 
-- **Computer joined to a domain:** the automation removes it from the domain, moves it to `WORKGROUP` and disables its computer account in Active Directory. It restarts the computer if **Restart Computer** is selected.
+- **Computer joined to a domain:** the automation removes it from the domain, moves it to `WORKGROUP` and disables its computer account in Active Directory. It restarts the computer if **Restart** is selected.
 - **Computer not joined to a domain:** nothing is changed and the automation finishes successfully, as long as [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) has a value.
 - **Password field empty:** nothing is changed and the automation fails with `Password is empty`. This is checked first, even on a computer that isn't joined to a domain.
 - **Removal fails:** for example because of a missing username, a wrong password or no access to a domain controller. Nothing is changed and the automation shows as failed with the reason.
@@ -67,13 +67,13 @@ Removes the computer from its domain with the account saved in the custom fields
 ## Output
 
 - Activity Details
-- The computer removed from its Active Directory domain, and restarted if **Restart Computer** is selected
+- The computer removed from its Active Directory domain, and restarted if **Restart** is selected
 
 ## Changelog
 
-### 2026-12-30
+### 2026-12-31
 
-- The domain account and password are now read from the cPVAL Domain Admin Username and cPVAL Domain Admin Password custom fields. The Domain Admin Username and Domain Admin Password script variables were removed.
+- The domain account and password are now read from the `cPVAL Domain Admin Username` and `cPVAL Domain Admin Password` custom fields. The Domain Admin Username and Domain Admin Password script variables were removed.
 
 ### 2026-11-17
 

@@ -109,7 +109,7 @@ The [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6
 
 | Name | Purpose |
 |---|---|
-| [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) | Removes the computer from its Active Directory domain, moves it to `WORKGROUP`, disables its computer account and restarts it when **Restart Computer** is selected. |
+| [Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6) | Removes the computer from its Active Directory domain, moves it to `WORKGROUP`, disables its computer account and restarts it when **Restart** is selected. |
 | [Join Computer to Entra](/docs/c6612702-1dff-47e5-91b7-9ad4fa237f22) | Checks the computer is ready, applies the provisioning package to join it to Entra ID and deletes its working copy of the package. |
 | [Intune Enrollment for Entra Joined Devices](/docs/d2a82e06-3756-4c0e-a88c-ef4c80092cca) | Enrolls an Entra joined computer in Intune when it didn't enroll during the join. Needs a user signed in with an Entra ID account. |
 
@@ -147,17 +147,17 @@ Create the package in Windows Configuration Designer, on the computer described 
 
 4. On **Set up network**, leave **Set up network** set to **Off**. The computers already have a network connection.
 5. On **Account Management**, select **Enroll in Azure AD**.
-6. Enable **Refresh AAD Credentials**, it will ask to join to your EntraID credentials. Fill in the credentials.
-6. Set **Bulk Token Expiry** to a date that covers the migration, up to 90 days ahead.
-7. Select **Get Bulk Token** and sign in with the administrator account, using its password or a certificate.
+6. Set **Refresh AAD credentials** to **Yes**. If you're asked to sign in, enter your Entra ID credentials.
+7. Set **Bulk Token Expiry** to a date that covers the migration, up to 90 days ahead.
+8. Select **Get Bulk Token** and sign in with the administrator account, using its password or a certificate.
 
 ![Image](../../static/img/docs/7264fd6b-4957-473f-9d3e-75471c0fce73/image2.webp)
 
-8. On **Stay signed in to all your apps**, select **No, sign in to this app only**. Otherwise, the computer you're using becomes managed by the client's organization.
-9. When the page shows that the bulk token was fetched successfully, select **Next**.
-10. On **Add applications** and **Add certificates**, add nothing and select **Next**.
-11. On **Finish**, set **Protect your package** to **No**. The automation applies the package without user interaction, so it can't enter a password.
-12. Select **Create**. When the package is built, select the link at the bottom of the page to open its folder. You only need `EntraBulkEnrollment.ppkg`.
+9. On **Stay signed in to all your apps**, select **No, sign in to this app only**. Otherwise, the computer you're using becomes managed by the client's organization.
+10. When the page shows that the bulk token was fetched successfully, select **Next**.
+11. On **Add applications** and **Add certificates**, add nothing and select **Next**.
+12. On **Finish**, set **Protect your package** to **No**. The automation applies the package without user interaction, so it can't enter a password.
+13. Select **Create**. When the package is built, select the link at the bottom of the page to open its folder. You only need `EntraBulkEnrollment.ppkg`.
 
 :::warning
 Windows Configuration Designer doesn't encrypt its project files, and the package contains the bulk token. Keep the project folder and the `.ppkg` file somewhere secure, and delete them when the migration is finished.
@@ -199,7 +199,7 @@ Follow these steps for each computer. Migrate one test computer first, and confi
 
 ### Step 2: Remove the Computer from the Domain
 
-Confirm that [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) and [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) are set for the computer. Then run the automation with **Restart Computer** selected. Wait for the computer to come back online in NinjaOne.
+Confirm that [cPVAL Domain Admin Username](/docs/39dd7e65-1b9a-4eac-9e91-2ffbdb213b8a) and [cPVAL Domain Admin Password](/docs/9743642b-7c25-4678-87da-8f1e18d1a674) are set for the computer. Then run the automation with **Restart** selected. Wait for the computer to come back online in NinjaOne.
 
 - [Automation: Local Machine - Domain - Remove](/docs/1e5fb8ca-bf85-447d-8add-f583af6b64d6)
 

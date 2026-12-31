@@ -9,7 +9,7 @@ tags: ['active-directory', 'custom-fields', 'domain', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Summary
@@ -44,6 +44,6 @@ Automations that run on a computer can read this field. Use an account that's on
 
 ## Changelog
 
-### 2026-12-30
+### 2026-12-31
 
 - Initial version of the document
