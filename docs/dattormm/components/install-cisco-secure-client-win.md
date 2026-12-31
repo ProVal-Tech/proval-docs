@@ -9,7 +9,7 @@ tags: ['cisco', 'installation', 'software', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -48,7 +48,7 @@ Save the downloaded file as `cisco_secure_client.zip`, without extracting it. Af
 
 If the file is not attached to the component, upload it to your own file server with public access instead. Cisco does not provide a public download URL for the installer. See [Host the Installer on Your Own File Server](#host-the-installer-on-your-own-file-server).
 
-It is mandatory to attach the file with the exact name `cisco_secure_client.zip` to use the component. If Windows hides file extensions, make sure the file is not saved as `cisco_secure_client.zip.zip`.
+It is mandatory to attach the file with the exact name `cisco_secure_client.zip` to use the component. If Windows hides file extensions, make sure the file is not saved as `cisco_secure_client.zip`.
 
 ## Implementation
 
@@ -66,7 +66,9 @@ It is mandatory to attach the file with the exact name `cisco_secure_client.zip`
     iii. Select the group as `PVAL`  
     ![Image 5](../../../static/img/docs/99064e0c-d951-4a85-a597-a0d50e0a8f2c/PVAL-Add.webp)
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important     
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).  
+:::
 
 ### Attach the Installer to the Component
 
@@ -88,7 +90,9 @@ Use this option only when the installer is not attached to the component.
 2. Copy the direct download link, for example `https://files.example.com/cisco_secure_client.zip`. Open it in a private browser window. The download must start without a sign-in or preview page.
 3. Enter the link in the `DownloadURL` component variable when you schedule the job, or save it in the `CiscoDownloadURL` site variable.
 
-`Important` Anyone who has a public link can download the file, and the link is printed in the job output. Do not use a link that contains a password or access token.
+:::important      
+Anyone who has a public link can download the file, and the link is printed in the job output. Do not use a link that contains a password or access token.  
+:::
 
 ### Set Up the Umbrella Site Variables
 
@@ -116,7 +120,7 @@ Run with all variables left at their defaults.
 Expected output:
 
 - Nothing is installed, because no module is selected by default.
-- The job fails with `No modules were selected. Tick InstallAllModules or at least one module variable.`
+- The job fails with `No modules were selected`. Tick `InstallAllModules` or at least one module variable.
 
 ### Scenario 2: Core VPN and DART
 
@@ -180,12 +184,11 @@ Parameters prepared successfully: -Fingerprint "********" -OrgID "********" -Sou
 
 ## Installer Source Order
 
-The component uses the first of these it finds. If there is none, the job fails with `No installer source was found`.
+The component uses the first of these it finds. If there is none, the job fails with `No installer source was found`. The precedence is as given below:
 
 1. `DownloadURL` component variable
-2. `CiscoDownloadURL` site variable
-3. `cisco_secure_client.zip` attached to the component under `Files`
-4. `C:\ProgramData\_automation\script\Cisco Secure Client\cisco_secure_client.zip` already on the device
+2. `cisco_secure_client.zip` attached to the component under `Files`
+3. `CiscoDownloadURL` site variable
 
 ## Datto Variables
 
@@ -225,7 +228,9 @@ Create these under the site's `Settings` > `Variables`, then select them in the 
 | `CiscoUmbrellaOrgID` | `2345678` | `organizationId` from the client's `OrgInfo.json` | Yes | Umbrella organization ID. Needed for Umbrella or all modules. |
 | `CiscoDownloadURL` | `https://files.example.com/cisco_secure_client.zip` | Direct download link on your own file server | No | Only needed when the installer is not attached to the component. |
 
-`Important` The Umbrella user ID, fingerprint, and organization ID always appear as `********` in the job output. The download URL is printed.
+:::note   
+The Umbrella user ID, fingerprint, and organization ID always appear as `********` in the job output. The download URL is printed.   
+:::
 
 ## Output
 
@@ -243,6 +248,6 @@ Create these under the site's `Settings` > `Variables`, then select them in the 
 
 ## Changelog
 
-### 2026-12-23
+### 2026-12-31
 
 - Initial version of the document
