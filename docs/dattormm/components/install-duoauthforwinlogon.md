@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -186,6 +186,6 @@ Use these when each site has its own Duo keys. The component uses them only when
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-31
 
 - Initial version of the document

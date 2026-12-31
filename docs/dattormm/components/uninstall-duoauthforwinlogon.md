@@ -9,7 +9,7 @@ tags: ['datto', 'security', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-24
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -38,9 +38,9 @@ This component is part of the solution [Install - DUOAuthForWinLogon - Datto](/d
     iii. Select the group as `PVAL`.  
     ![Image 3](../../../static/img/docs/bccd0f42-12eb-432e-8cce-13c4ad8ab940/image1.webp)
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
-
-`Important` Set the site variable `DuoInstall` to `Disable`, or remove the device from the installation job, before you run this component. Otherwise [Install - DuoAuthForWinLogon](/docs/28c27e50-70cd-4f4d-b2b8-856057bb24c1) can install Duo again.
+:::important   
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::
 
 ## Sample Run
 
@@ -92,6 +92,6 @@ This component has no variables.
 
 ## Changelog
 
-### 2026-12-24
+### 2026-12-31
 
 - Initial version of the document

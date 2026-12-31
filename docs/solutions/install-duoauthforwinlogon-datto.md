@@ -9,7 +9,7 @@ tags: ['datto', 'installation', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Purpose
@@ -151,14 +151,6 @@ You'll know it worked when the installation job succeeds, the monitor shows `OK`
 
 ## Changelog
 
-### 2026-12-30
-
-- Renamed the site variable for the API hostname to `DuoAPIHost`
-
-### 2026-12-29
-
-- Removed the check component and the user-defined field from the solution
-
-### 2026-12-24
+### 2026-12-31
 
 - Initial version of the document

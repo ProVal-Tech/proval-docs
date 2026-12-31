@@ -9,7 +9,7 @@ tags: ['datto', 'alerting', 'security']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -121,6 +121,6 @@ Expected output:
 
 ## Changelog
 
-### 2026-12-30
+### 2026-12-31
 
 - Initial version of the document
