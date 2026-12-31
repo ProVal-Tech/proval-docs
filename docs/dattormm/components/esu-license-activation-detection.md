@@ -9,7 +9,7 @@ tags: ['windows', 'update']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-30
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -37,7 +37,10 @@ Run it as a scheduled job, for example once a week, to keep the UDF current. On 
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/fa312249-8427-4a7c-bd38-c41e89a55421/image1.webp)
 
-`Important` For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
+:::important   
+For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).   
+:::
+
 
 ## Sample Run
 
@@ -84,7 +87,9 @@ Run with `udfNumber` left blank, or set to anything other than a number from 1 t
 
 - Script logs on the device: none. This component does not create log files.
 
-`Note` The UDF does not show which ESU year is licensed, but the Activity Log does, for example `ESU Activated (Year 1)`. Year 1 coverage ended in October 2026, so a device showing only `Year 1` is no longer covered.
+:::note  
+The UDF does not show which ESU year is licensed, but the Activity Log does, for example `ESU Activated (Year 1)`. Year 1 coverage ended in October 2026, so a device showing only `Year 1` is no longer covered.   
+:::
 
 ## Attachments
 
@@ -92,6 +97,6 @@ Run with `udfNumber` left blank, or set to anything other than a number from 1 t
 
 ## Changelog
 
-### 2026-12-30
+### 2026-12-31
 
 - Initial version of the document
