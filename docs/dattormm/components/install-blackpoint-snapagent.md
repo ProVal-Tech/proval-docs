@@ -9,7 +9,7 @@ tags: ['installation', 'application', 'security', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-22
+  date: 2026-12-31
 ---
 
 ## Overview
@@ -42,7 +42,8 @@ Run it once per device. The component does not check whether the agent is alread
     iii. Select the group as `PVAL`  
     ![Image 3](../../../static/img/docs/e7f0cd1d-36e8-4109-8d76-f3248150a0b7/image1.webp)
 5. Set the component timeout to at least 10 minutes. Verifying the installation can take more than 5 minutes.
-6. Create the [Site Variables](#site-variables) for each client.
+6. Create the [Site Variables](#site-variables) for the primary site first, then for each remaining client site as required.
+7. Open the imported component. Under `Variables` > `Global & Site`, select `BPCustomerID` and `BPAuthenticationToken` from the primary site, then save the component. You only need to select them once: Datto RMM matches the variables by name, and each device receives the values from its own site. If they aren't selected, the component may not receive the values, even when the variables are set on the site.
 
 :::important  
 For detailed instructions on importing a Datto component, see [Workflow for Implementing Engineers](https://github.com/ProVal-Tech/datto-rmm#-workflow-for-implementing-engineers).
@@ -51,7 +52,8 @@ For detailed instructions on importing a Datto component, see [Workflow for Impl
 ## Site Variables
 
 - Go to `Site` > `All Sites` > `Select the site` > `Settings` > `Variables` > `Add Variable`
-- Create the below Site Variables
+- Create the below Site Variables on every client site, using the same names on each site
+- Select both variables in the component, as described in step 7 of [Implementation](#implementation)
 
 | Name | Example | Description |
 | ---- | ------- | ----------- |
@@ -93,7 +95,7 @@ Expected output:
 
 ### Scenario 3: Missing Customer ID or Authentication Token
 
-Run with a value missing from both the component variable and the site variable.
+Run with a value missing from both the component variable and the site variable. This can also happen when the site variable is set on the site but not selected in the component under `Variables` > `Global & Site`.
 
 Expected output:
 
@@ -115,6 +117,10 @@ Expected output:
 - [Install BlackPoint SnapAgent](https://github.com/ProVal-Tech/datto-rmm/blob/main/components/install-blackpoint-snapagent.cpt)
 
 ## Changelog
+
+### 2026-12-31
+
+- Added the steps to create the site variables on the primary site first and select them in the component
 
 ### 2026-12-22
 
