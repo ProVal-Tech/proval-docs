@@ -4,17 +4,19 @@ slug: /8aef258f-fba2-45ae-9fc9-31940fe270ce
 title: 'Drive Error and Raid Failure'
 title_meta: 'Drive Error and Raid Failure'
 keywords: ['connectwise manage', 'ticket template', 'disk', 'raid', 'drive error']
-description: 'ConnectWise Manage ticket template used by the Drive Error and Raid Failure - Servers condition, so drive error tickets get their own settings instead of the Default template.'
+description: 'ConnectWise Manage ticket template used by the Drive Error and Raid Failure - Servers condition.'
 tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-21
+  date: 2026-12-31
 ---
 
 ## Overview
 
-This ConnectWise Manage ticket template is used by the [Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) condition. When the condition raises an alert, because the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation returned result code `1`, NinjaOne creates the ConnectWise Manage ticket from this template instead of the Default template. Drive error tickets stay separate from other alerts, so their board, status, type and priority can be customized without affecting anything else.
+The [Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e) condition uses this ConnectWise Manage ticket template when it finds drive errors.
+
+It is used instead of the Default template. This lets you choose the board, status, type and priority for drive error tickets without changing the tickets of other alerts.
 
 ## Requirement
 
