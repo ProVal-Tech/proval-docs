@@ -9,7 +9,7 @@ tags: ['custom-fields', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-01
+  date: 2026-12-30
 ---
 
 ## Summary
@@ -17,11 +17,12 @@ last_update:
 Changes the required apps of the [ImmyBot Required Apps - NinjaOne](/docs/415d205d-a94d-466d-b6f5-9465329aa9a4) solution for the Windows devices of one location. It holds one rule per line, in the same format as [cPVAL ImmyBot Required Apps System](/docs/783d695e-453a-4b67-a163-e4698c72f887):
 
 ```text
-App name (regex) => ImmyBot software or task name => Wks/Svr/Win
+App or service name (regex) => ImmyBot software or task name => Wks/Svr/Win
 ```
 
-- Each line adds a rule, or replaces the system or organization rule with the same app name.
-- A line ending in `=> Remove` removes the rule with the same app name from the levels above. Only the app name has to match.
+- Each line adds a rule, or replaces the system or organization rule with the same app or service name.
+- Add `=> Svc` after the operating system to check a Windows service instead of an installed program.
+- A line ending in `=> Remove` removes the rule with the same app or service name from the levels above. Only that name has to match.
 - A first line of `override` discards every system and organization rule for this location.
 
 :::note
@@ -56,6 +57,10 @@ App name (regex) => ImmyBot software or task name => Wks/Svr/Win
 ![cPVAL ImmyBot Required Apps Location](../../../static/img/docs/1cce13d9-6bdb-4877-b88d-91d8f8179f4d/image1.webp)
 
 ## Changelog
+
+### 2026-12-30
+
+- Added service rules, which end with `=> Svc`.
 
 ### 2026-12-01
 

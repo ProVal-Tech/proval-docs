@@ -9,13 +9,14 @@ tags: ['custom-fields', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-01
+  date: 2026-12-30
 ---
 
 ## Summary
 
 Lists the required apps missing on the device that [ImmyBot Required Apps - Autofix](/docs/07979387-82dc-48b9-8967-0ee115d57012) installs next, one `App name => ImmyBot name` line per app. [ImmyBot Required Apps - Detection](/docs/efccbfc0-b870-4323-883a-a85894590842) writes it at every hourly check, and the autofix reads it.
 
+- A line that ends with `=> Svc` is an app checked by its Windows service, for example `ThreatLockerService => ThreatLocker => Svc`.
 - An app whose last install failed less than 24 hours ago isn't listed until those 24 hours have passed.
 - The field is cleared when no required app is missing.
 
@@ -48,6 +49,10 @@ Lists the required apps missing on the device that [ImmyBot Required Apps - Auto
 ![cPVAL ImmyBot Missing Apps](../../../static/img/docs/f8aef85d-ddc9-43a0-9c76-44b32b46caa3/image1.webp)
 
 ## Changelog
+
+### 2026-12-30
+
+- Added the format of apps checked by their Windows service.
 
 ### 2026-12-01
 
