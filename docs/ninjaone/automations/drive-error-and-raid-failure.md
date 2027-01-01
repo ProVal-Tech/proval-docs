@@ -1,8 +1,8 @@
 ---
 id: 'b592c941-008e-4963-9fac-758aaf295497'
 slug: /b592c941-008e-4963-9fac-758aaf295497
-title: 'Drive Error and Raid Failures'
-title_meta: 'Drive Error and Raid Failures'
+title: 'Drive Error and Raid Failure'
+title_meta: 'Drive Error and Raid Failure'
 keywords: ['disk', 'raid', 'drive error', 'bad block', 'controller error', 'event log']
 description: 'Checks the Windows System event log for drive and RAID errors logged since its last run.'
 tags: ['disk', 'windows']
