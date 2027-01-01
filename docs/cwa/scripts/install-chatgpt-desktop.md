@@ -9,7 +9,7 @@ tags: ['application', 'installation', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-31
+  date: 2027-01-01
 ---
 
 ## Summary
@@ -42,6 +42,6 @@ If ChatGPT is already installed for all users, the script makes no changes.
 
 ## Changelog
 
-### 2026-12-31
+### 2027-01-01
 
 - Initial version of the document
