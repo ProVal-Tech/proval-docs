@@ -9,7 +9,7 @@ tags: ['windows', 'application', 'software']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-31
+  date: 2027-01-01
 ---
 
 ## Summary
@@ -55,7 +55,7 @@ Normal execution of the script
 
 ## Changelog
 
-### 2026-12-31
+### 20267-01-01
 
 - Updated the shortcut creation to target 'C:\Windows\explorer.exe' with the 'shell:AppsFolder\MicrosoftCorporationII.Windows365_8wekyb3d8bbwe!Windows365' argument, so the desktop shortcut resolves the app by its application ID and survives Windows App updates instead of breaking on the versioned install path.
 - Added icon handling so the shortcut keeps the genuine Windows App icon: the script stages a copy of the installed 'Windows365.exe' in its own execution directory (C:\ProgramData\_Automation\Script\WindowsApp) and points the shortcut's IconLocation at that stable copy, with fallbacks to the installed executable path and then the default icon if staging is not possible.
