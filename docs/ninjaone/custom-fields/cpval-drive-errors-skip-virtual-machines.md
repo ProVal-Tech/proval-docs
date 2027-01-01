@@ -4,23 +4,35 @@ slug: /a2858624-4268-4e86-b1df-0943a5b2cfb3
 title: 'cPVAL Drive Errors Skip Virtual Machines'
 title_meta: 'cPVAL Drive Errors Skip Virtual Machines'
 keywords: ['disk', 'raid', 'virtual machine']
-description: 'When set to Enable, the Drive Error and Raid Failure automation skips virtual machines and reports them as healthy.'
+description: 'Sets whether the Drive Error and Raid Failure automation skips virtual machines.'
 tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-21
+  date: 2026-12-31
 ---
 
 ## Summary
 
-Controls whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation skips virtual machines. `Enable` skips them and reports them as healthy; `Disable` checks every machine. An empty value counts as `Disable`. Virtual machines are recognized from the device's manufacturer and model (for example Hyper-V, VMware, VirtualBox, KVM/QEMU, Xen, Nutanix and cloud virtual machines). Set it at the organization level and override it on a location or device with the opposite option. The automation's Skip Virtual Machines script variable overrides this field when it is set to `Enable` or `Disable`.
+Sets whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation skips virtual machines.
+
+- `Enable` = skip virtual machines and report them as healthy.
+- `Disable` = check every machine.
+- Empty = same as `Disable`.
+
+Virtual machines are recognized from the device's manufacturer and model, for example Hyper-V, VMware, VirtualBox, KVM/QEMU, Xen and Nutanix.
+
+Set it on the organization. To use a different value for one site or device, set it on that location or device.
+
+:::note  
+If the automation's **Skip Virtual Machines** script variable is set, it is used instead of this field.  
+:::
 
 ## Details
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL Drive Errors Skip Virtual Machines` | `cpvalDriveErrorsSkipVirtualMachines` | Enable | `System, Organization, Location, Device` | `Drop-down` | No | -- | `Enable, Disable` | Yes | Drive Errors and RAID Failures |
+| `cPVAL Drive Errors Skip Virtual Machines` | `cpvalDriveErrorsSkipVirtualMachines` | Enable | `System, Organization, Location, Device` | `Drop-down` | No | -- | `Enable, Disable` | Yes | `Drive Error and Raid Failure` |
 
 ## Dependencies
 
@@ -36,6 +48,10 @@ Controls whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fa
 ![Image1](../../../static/img/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3/virtual.webp)
 
 ## Changelog
+
+### 2026-12-31
+
+- Simplified the document and updated the screenshot.
 
 ### 2026-12-21
 

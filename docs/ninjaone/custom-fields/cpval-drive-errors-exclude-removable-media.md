@@ -4,23 +4,35 @@ slug: /b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d
 title: 'cPVAL Drive Errors Exclude Removable Media'
 title_meta: 'cPVAL Drive Errors Exclude Removable Media'
 keywords: ['disk', 'raid', 'removable media', 'usb']
-description: 'When set to Enable, the Drive Error and Raid Failure automation ignores drive errors from disks attached by USB, SD, MMC or FireWire.'
+description: 'Sets whether the Drive Error and Raid Failure automation ignores errors from USB, SD, MMC and FireWire disks.'
 tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-21
+  date: 2026-12-31
 ---
 
 ## Summary
 
-Controls whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation ignores drive errors from disks that are attached by USB, SD, MMC or FireWire and are still connected. `Enable` ignores them and lists them in the automation's output; `Disable` reports them. An empty value counts as `Disable`. Set it at the organization level and override it on a location or device with the opposite option. The automation's Exclude Removable Media script variable overrides this field when it is set to `Enable` or `Disable`.
+Sets whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation ignores errors from USB, SD, MMC and FireWire disks that are still attached.
+
+- `Enable` = ignore these errors.
+- `Disable` = report these errors.
+- Empty = same as `Disable`.
+
+For disks that were unplugged, use [cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93).
+
+Set it on the organization. To use a different value for one site or device, set it on that location or device.
+
+:::note  
+If the automation's **Exclude Removable Media** script variable is set, it is used instead of this field.  
+:::
 
 ## Details
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL Drive Errors Exclude Removable Media` | `cpvalDriveErrorsExcludeRemovableMedia` | Enable | `System, Organization, Location, Device` | `Drop-down` | No | -- | `Enable, Disable` | Yes | Drive Errors and RAID Failures |
+| `cPVAL Drive Errors Exclude Removable Media` | `cpvalDriveErrorsExcludeRemovableMedia` | Enable | `System, Organization, Location, Device` | `Drop-down` | No | -- | `Enable, Disable` | Yes | `Drive Error and Raid Failure` |
 
 ## Dependencies
 
@@ -36,6 +48,10 @@ Controls whether the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fa
 ![Image1](../../../static/img/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d/removable.webp)
 
 ## Changelog
+
+### 2026-12-31
+
+- Simplified the document and updated the screenshot.
 
 ### 2026-12-21
 
