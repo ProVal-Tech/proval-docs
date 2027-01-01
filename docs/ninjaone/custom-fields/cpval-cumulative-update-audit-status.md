@@ -9,7 +9,7 @@ tags: ['compliance', 'patching', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-01-07
+  date: 2027-01-01
 ---
 
 ## Summary
@@ -18,9 +18,9 @@ Shows the most recently installed Windows Cumulative Update. Useful for verifyin
 
 ## Details
 
-| Label | Field Name | Definition Scope | Type | Required | Default Value | Technician Permission | Automation Permission | API Permission | Description | Tool Tip | Footer Text |
-| ----- | ---- | ---------------- | ---- | -------- | ------------- | --------------------- | --------------------- | -------------- | ----------- | -------- | ----------- |
-|cPVAL Cumulative Update Audit Status| cpvalCumulativeUpdateAuditStatus| Device | Text | No | |Read Only | Read_Write | Read_Write |Shows the most recently installed Windows Cumulative Update. Useful for verifying patch status and update compliance. | Current Cumulative Update| |
+| Label | Field Name | Definition Scope | Type | Required | Default Value | Technician Permission | Automation Permission | API Permission | Custom Tab |
+| ----- | ---- | ---------------- | ---- | -------- | ------------- | --------------------- | --------------------- | -------------- |-------------- |
+|cPVAL Cumulative Update Audit Status| cpvalCumulativeUpdateAuditStatus| Device | Text | No | |Read Only | Read_Write | Read_Write | Default Fields |
 
 ## Dependencies
 
@@ -33,6 +33,10 @@ Shows the most recently installed Windows Cumulative Update. Useful for verifyin
 [Custom Field Configuration](https://github.com/ProVal-Tech/ninjarmm/blob/main/custom-fields/cpval-cumulative-update-audit-status.toml)
 
 ## Changelog
+
+### 2027-01-01
+
+- Document updated with the latest configuration
 
 ### 2025-08-13
 

@@ -9,7 +9,7 @@ tags: ['compliance', 'patching', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-31
+  date: 2027-01-01
 ---
 
 ## Overview
@@ -77,7 +77,7 @@ The result starts with one of these values:
 
 ## Changelog
 
-### 2026-12-31
+### 2027-01-01
 
 - Fixed an older update being reported for devices with a recent out-of-band update that could not download the latest update history.
 - The script now verifies the hash and the code signature of the [Get-LatestInstalledCU](/docs/81d82975-889b-49e4-b229-36d4f162a4ff) script before running it. Devices need access to `contentrepo.net` on every run.
