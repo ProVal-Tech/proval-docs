@@ -30,7 +30,7 @@ This condition runs the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-
 - [Custom Field: cPVAL Drive Errors Skip Virtual Machines](/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3)
 - [Custom Field: cPVAL Drive Errors Exclude Removable Media](/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d)
 - [Custom Field: cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93)
-- [Custom Field: cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
+- [Custom Field: cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
 - [CW Manage Ticket Template: Drive Error and Raid Failure](/docs/8aef258f-fba2-45ae-9fc9-31940fe270ce)
 - [Solution: Drive Error and Raid Failure - NinjaOne](/docs/f77489aa-f239-481f-9394-7572d4b09de7)
 
@@ -43,7 +43,7 @@ This condition runs the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-
 ### 2026-12-31
 
 - Removed Lookback Minutes. It no longer has to match the run interval.
-- Added the [cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) custom field as a dependency.
+- Added the [cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) custom field as a dependency.
 - Added the condition settings.
 
 ### 2026-12-21

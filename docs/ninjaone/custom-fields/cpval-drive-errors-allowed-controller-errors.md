@@ -4,23 +4,31 @@ slug: /ce8294c6-49f9-4467-b144-27a21e4f3f8b
 title: 'cPVAL Drive Errors Allowed Controller Errors'
 title_meta: 'cPVAL Drive Errors Allowed Controller Errors'
 keywords: ['disk', 'raid', 'controller error', 'threshold']
-description: 'Sets how many disk controller errors are allowed in the lookback window before the Drive Error and Raid Failure automation reports them.'
+description: 'Sets how many disk controller errors are allowed since the last run before the Drive Error and Raid Failure automation reports them.'
 tags: ['disk', 'windows']
 draft: false
 unlisted: false
 last_update:
-  date: 2026-12-21
+  date: 2026-12-31
 ---
 
 ## Summary
 
-Sets how many disk controller errors (System event log, source `disk`, Event ID 11) a device can log within the lookback window before the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation reports them. Accepts a whole number from `0` to `99999`; `0` reports the first controller error. The automation uses this value only when its Allowed Controller Errors script variable is empty.
+Sets how many disk controller errors (Event ID 11) a device can log before the [Drive Error and Raid Failure](/docs/b592c941-008e-4963-9fac-758aaf295497) automation reports them. The automation counts the errors logged since its last run.
+
+- Enter a whole number from `0` to `99999`.
+- `0` = alert on the first error.
+- `20` = alert when there are more than 20 errors.
+
+:::note  
+A value is required, either here or in the automation's **Allowed Controller Errors** script variable. The script variable is used first when both are set.  
+:::
 
 ## Details
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL Drive Errors Allowed Controller Errors` | `cpvalDriveErrorsAllowedControllerErrors` | 20 | `System, Organization, Location, Device` | `Integer` | No | -- | -- | Yes | `Drive Errors and RAID Failures` |
+| `cPVAL Drive Errors Allowed Controller Errors` | `cpvalDriveErrorsAllowedControllerErrors` | 20 | `System, Organization, Location, Device` | `Integer` | No | -- | -- | Yes | `Drive Error and Raid Failure` |
 
 ## Dependencies
 
@@ -36,6 +44,11 @@ Sets how many disk controller errors (System event log, source `disk`, Event ID 
 ![Image1](../../../static/img/docs/ce8294c6-49f9-4467-b144-27a21e4f3f8b/controller.webp)
 
 ## Changelog
+
+### 2026-12-31
+
+- Errors are now counted since the last run.
+- Simplified the document.
 
 ### 2026-12-21
 

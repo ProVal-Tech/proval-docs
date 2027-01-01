@@ -1,8 +1,8 @@
 ---
 id: 'b592c941-008e-4963-9fac-758aaf295497'
 slug: /b592c941-008e-4963-9fac-758aaf295497
-title: 'Drive Error and Raid Failure'
-title_meta: 'Drive Error and Raid Failure'
+title: 'Drive Error and Raid Failures'
+title_meta: 'Drive Error and Raid Failures'
 keywords: ['disk', 'raid', 'drive error', 'bad block', 'controller error', 'event log']
 description: 'Checks the Windows System event log for drive and RAID errors logged since its last run.'
 tags: ['disk', 'windows']
@@ -51,7 +51,7 @@ Leave these empty to use the custom field values.
 | [cPVAL Drive Errors Skip Virtual Machines](/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3) | System, Organization, Location, Device | Drop-down | Skips virtual machines. |
 | [cPVAL Drive Errors Exclude Removable Media](/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d) | System, Organization, Location, Device | Drop-down | Ignores errors from USB, SD, MMC and FireWire disks. |
 | [cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93) | System, Organization, Location, Device | Drop-down | Ignores errors from disks that are no longer attached. |
-| [cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) | Device | Text | Time of the last run. Filled in by the automation. Do not edit it. |
+| [cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) | Device | Text | Time of the last run. Filled in by the automation. Do not edit it. |
 
 ## Dependencies
 
@@ -60,7 +60,7 @@ Leave these empty to use the custom field values.
 - [Custom Field: cPVAL Drive Errors Skip Virtual Machines](/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3)
 - [Custom Field: cPVAL Drive Errors Exclude Removable Media](/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d)
 - [Custom Field: cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93)
-- [Custom Field: cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
+- [Custom Field: cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
 - [Condition: Drive Error and Raid Failure - Servers](/docs/4e712e69-4c89-4909-bdc6-e318cf27df3e)
 - [Solution: Drive Error and Raid Failure - NinjaOne](/docs/f77489aa-f239-481f-9394-7572d4b09de7)
 
@@ -77,7 +77,7 @@ The result is shown in the device's **Activities**. No files are saved on the de
 ### 2026-12-31
 
 - Removed the Lookback Minutes script variable and custom field. The automation now checks the events logged since its last run.
-- Added the [cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) custom field to store the last run time.
+- Added the [cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) custom field to store the last run time.
 - Removed the log files. Nothing is saved on the device.
 - Updated the output messages.
 

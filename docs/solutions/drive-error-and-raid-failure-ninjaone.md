@@ -32,7 +32,7 @@ It is made of one automation, six custom fields, one condition and one ConnectWi
 ### Important Caveats & Behavior
 
 - **Two values are required** – Set Allowed Controller Errors and Allowed Bad Blocks. If either is missing, the check does not run.
-- **Do not edit Last Runtime** – The automation fills in this field. If it is empty, the last 1 hour is checked.
+- **Do not edit LastRuntime** – The automation fills in this field. If it is empty, the last 1 hour is checked.
 - **Manual runs count as a check** – The condition does not check the same events again after a manual run.
 - **Exclude Disconnected Disks can hide a failed disk** – A failed internal disk can also show as disconnected. Set this to `Disable` for devices with standalone internal disks or software RAID.
 - **RAID controller logs are not read** – A degraded array is reported only when Windows also logs a disk error for it. Use the RAID vendor's own monitoring for array health.
@@ -63,7 +63,7 @@ It is made of one automation, six custom fields, one condition and one ConnectWi
 
 ### Custom Fields
 
-These fields appear on the **Drive Errors and RAID Failures** tab.
+These fields appear on the **Drive Errors and RAID Failure** tab.
 
 | Name | Level | Type | Purpose |
 |---|---|---|---|
@@ -72,7 +72,7 @@ These fields appear on the **Drive Errors and RAID Failures** tab.
 | [cPVAL Drive Errors Skip Virtual Machines](/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3) | System, Organization, Location, Device | Drop-down | Enable skips virtual machines. |
 | [cPVAL Drive Errors Exclude Removable Media](/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d) | System, Organization, Location, Device | Drop-down | Enable ignores errors from drives attached by USB, SD, MMC or FireWire. |
 | [cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93) | System, Organization, Location, Device | Drop-down | Enable ignores errors from disks that are no longer attached. |
-| [cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) | Device | Text | Stores the time of the last run. Filled in by the automation. |
+| [cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e) | Device | Text | Stores the time of the last run. Filled in by the automation. |
 
 ### Condition
 
@@ -90,18 +90,18 @@ These fields appear on the **Drive Errors and RAID Failures** tab.
 
 ### Step 1: Create the custom fields
 
-Create the six custom fields at **Administration > Devices > Device Custom Fields** and add them to the **Drive Errors and RAID Failures** tab. Set the Automation permission to **Read/Write** for Last Runtime and **Read Only** for the other five.
+Create the six custom fields at **Administration > Devices > Device Custom Fields** and add them to the **Drive Errors and RAID Failure** tab. Set the Automation permission to **Read/Write** for LastRuntime and **Read Only** for the other five.
 
 - [Custom Field: cPVAL Drive Errors Allowed Controller Errors](/docs/ce8294c6-49f9-4467-b144-27a21e4f3f8b)
 - [Custom Field: cPVAL Drive Errors Allowed Bad Blocks](/docs/c701ccfc-1890-424a-b9c7-6c6f335497fa)
 - [Custom Field: cPVAL Drive Errors Skip Virtual Machines](/docs/a2858624-4268-4e86-b1df-0943a5b2cfb3)
 - [Custom Field: cPVAL Drive Errors Exclude Removable Media](/docs/b9179baa-5e3f-4aa2-8bb5-b433ea7fc36d)
 - [Custom Field: cPVAL Drive Errors Exclude Disconnected Disks](/docs/6a13596a-81c3-429f-89da-cf4c13b84d93)
-- [Custom Field: cPVAL Drive Errors Last Runtime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
+- [Custom Field: cPVAL Drive Errors LastRuntime](/docs/80d05cab-37af-4bac-a129-463fed671d6e)
 
 ### Step 2: Set the values for each client
 
-On each organization's **Drive Errors and RAID Failures** tab, set Allowed Controller Errors and Allowed Bad Blocks (for example `20`), and set each exclusion to `Enable` or `Disable`. Override any value on a location or device where it should differ. Leave Last Runtime empty.
+On each organization's **Drive Errors and RAID Failure** tab, set Allowed Controller Errors and Allowed Bad Blocks (for example `20`), and set each exclusion to `Enable` or `Disable`. Override any value on a location or device where it should differ. Leave LastRuntime empty.
 
 ### Step 3: Import the automation
 
@@ -125,7 +125,7 @@ Import the condition and add it to the agent policies for your Windows servers. 
 
 Run the automation on one physical server from the device's **Run Automation** menu.
 
-You'll know it worked when the last line of the output starts with `Success:` and cPVAL Drive Errors Last Runtime has a value on that device. If the server has drive errors, the last line starts with `Failure: Drive Error Detected on` instead.
+You'll know it worked when the last line of the output starts with `Success:` and cPVAL Drive Errors LastRuntime has a value on that device. If the server has drive errors, the last line starts with `Failure: Drive Error Detected on` instead.
 
 ## FAQ
 
@@ -137,7 +137,7 @@ You'll know it worked when the last line of the output starts with `Success:` an
 
 ### Q: The output says the time of this check could not be saved. What should I check?
 
-> Make sure cPVAL Drive Errors Last Runtime is a Text field and its Automation permission is Read/Write.
+> Make sure cPVAL Drive Errors LastRuntime is a Text field and its Automation permission is Read/Write.
 
 ### Q: A server logged a few errors but no alert was raised. Why?
 
@@ -152,7 +152,7 @@ You'll know it worked when the last line of the output starts with `Success:` an
 ### 2026-12-31
 
 - Removed cPVAL Drive Errors Lookback Minutes. Each check now covers the time since the last run.
-- Added cPVAL Drive Errors Last Runtime.
+- Added cPVAL Drive Errors LastRuntime.
 - Removed the log files from the device.
 - Simplified the document.
 

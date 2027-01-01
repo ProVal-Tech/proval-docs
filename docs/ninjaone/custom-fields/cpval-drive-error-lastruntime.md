@@ -1,8 +1,8 @@
 ---
 id: '80d05cab-37af-4bac-a129-463fed671d6e'
 slug: /80d05cab-37af-4bac-a129-463fed671d6e
-title: 'cPVAL Drive Errors Last Runtime'
-title_meta: 'cPVAL Drive Errors Last Runtime'
+title: 'cPVAL Drive Errors LastRuntime'
+title_meta: 'cPVAL Drive Errors LastRuntime'
 keywords: ['disk', 'raid', 'last run', 'event log']
 description: 'Stores the time of the last Drive Error and Raid Failure check, so the next check continues from there.'
 tags: ['disk', 'windows']
@@ -23,7 +23,7 @@ Stores the time of the last [Drive Error and Raid Failure](/docs/b592c941-008e-4
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL Drive Errors Last Runtime` | `cpvalDriveErrorsLastRuntime` | 2026-11-17 12:22:11 | `Device` | `Text` | No | -- | -- | No | `Drive Errors and RAID Failures` |
+| `cPVAL Drive Errors LastRuntime` | `cpvalDriveErrorsLastRuntime` | 2026-11-17 12:22:11 | `Device` | `Text` | No | -- | -- | No | `Drive Errors and RAID Failure` |
 
 ## Dependencies
 
