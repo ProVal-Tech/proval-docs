@@ -23,7 +23,7 @@ Stores the time of the last [Drive Error and Raid Failure](/docs/b592c941-008e-4
 
 | Label | Field Name | Example | Definition Scope | Type | Required | Default Value | Dropdown Options | Editable | Custom Field Tab |
 | ----- | ---------- | ------- | ---------------- | ---- | -------- | ------------- | ---------------- | -------- | ---------------- |
-| `cPVAL Drive Errors LastRuntime` | `cpvalDriveErrorsLastRuntime` | 2026-11-17 12:22:11 | `Device` | `Text` | No | -- | -- | No | `Drive Errors and RAID Failure` |
+| `cPVAL Drive Errors LastRuntime` | `cpvalDriveErrorsLastRuntime` | 2026-11-17 12:22:11 | `Device` | `Text` | No | -- | -- | No | `Drive Error and RAID Failure` |
 
 ## Dependencies
 

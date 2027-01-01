@@ -63,7 +63,7 @@ It is made of one automation, six custom fields, one condition and one ConnectWi
 
 ### Custom Fields
 
-These fields appear on the **Drive Errors and RAID Failure** tab.
+These fields appear on the **Drive Error and RAID Failure** tab.
 
 | Name | Level | Type | Purpose |
 |---|---|---|---|
@@ -90,7 +90,7 @@ These fields appear on the **Drive Errors and RAID Failure** tab.
 
 ### Step 1: Create the custom fields
 
-Create the six custom fields at **Administration > Devices > Device Custom Fields** and add them to the **Drive Errors and RAID Failure** tab. Set the Automation permission to **Read/Write** for LastRuntime and **Read Only** for the other five.
+Create the six custom fields at **Administration > Devices > Device Custom Fields** and add them to the **Drive Error and RAID Failure** tab. Set the Automation permission to **Read/Write** for LastRuntime and **Read Only** for the other five.
 
 - [Custom Field: cPVAL Drive Errors Allowed Controller Errors](/docs/ce8294c6-49f9-4467-b144-27a21e4f3f8b)
 - [Custom Field: cPVAL Drive Errors Allowed Bad Blocks](/docs/c701ccfc-1890-424a-b9c7-6c6f335497fa)
@@ -101,7 +101,7 @@ Create the six custom fields at **Administration > Devices > Device Custom Field
 
 ### Step 2: Set the values for each client
 
-On each organization's **Drive Errors and RAID Failure** tab, set Allowed Controller Errors and Allowed Bad Blocks (for example `20`), and set each exclusion to `Enable` or `Disable`. Override any value on a location or device where it should differ. Leave LastRuntime empty.
+On each organization's **Drive Error and RAID Failure** tab, set Allowed Controller Errors and Allowed Bad Blocks (for example `20`), and set each exclusion to `Enable` or `Disable`. Override any value on a location or device where it should differ. Leave LastRuntime empty.
 
 ### Step 3: Import the automation
 
